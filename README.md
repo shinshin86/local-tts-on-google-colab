@@ -19,7 +19,7 @@ Supported engines:
 | Irodori-TTS-Large | Works on L4 (3.29B; INT8 weight-only default; all four modes verified; ~7.3 GiB VRAM observed) | Japanese | Conditional (Gemma Terms) |
 | Irodori-TTS-Lite | Works (GPU required, ~1GB VRAM, int4-quantized) | Japanese | OK |
 | Irodori-TTS-MF | Works on L4 (GPU required, 4-step generation) | Japanese | OK |
-| Irodori-TTS-v5 | Colab verification pending (GPU required; official v5-Small, 1.19B) | Japanese | OK |
+| Irodori-TTS-v5 | Works on T4 (GPU required; official v5-Small, 1.19B; ~7.5 GiB VRAM observed) | Japanese | OK |
 | Piper | Works | English (default) / multilingual | Not with defaults (default voice is research-only) |
 | Piper-Plus | Works | Japanese / English / Chinese and 6 languages | OK |
 | Qwen3-TTS | Works (GPU required) | Japanese / English / Chinese and 10 languages | OK |
@@ -1853,6 +1853,8 @@ How the OpenAI request maps to v5:
 - `speed` (0.25–4.0) becomes the inverse duration scale; `seed` (non-OpenAI) makes a result reproducible.
 
 Guidance scales use the upstream defaults (text 3, reference 5, Voice 3, Style 5, tags 5) and 40 sampling steps (`IRODORI_V5_NUM_STEPS`). The FP32 checkpoint is about 4.75 GB. Lower-memory torchao variants are published at [`Aratako/Irodori-TTS-v5-Small-Quantized`](https://huggingface.co/Aratako/Irodori-TTS-v5-Small-Quantized) (for example `Aratako/Irodori-TTS-v5-Small-Quantized/int8-weight-only`); this wrapper has not verified them. The upstream runtime applies the SilentCipher watermark to the output, and this wrapper does not disable it. Code, weights, and the default codec are MIT-licensed; the model card prohibits impersonating real people without consent, deepfakes, and misinformation.
+
+The default configuration was verified end to end on a Colab Tesla T4 runtime through a public `trycloudflare` endpoint. Plain TTS, tagged text, Voice Design with a Style caption, `speed=1.5` (5.24 s → 3.48 s), Voice Clone, and Clone with a Style caption all returned HTTP 200 with valid 48 kHz mono WAV files, and Whisper transcripts matched the input text without the tags being read aloud. Unconfigured `clone`, an unknown voice, and `clone` combined with `voice_caption` returned HTTP 400. Requests took about 4–10 seconds after the model was loaded, and GPU memory usage was about 7.5 GiB. The clone reference was an original synthetic voice produced by Voice Design; no real person's voice was used.
 
 ### Irodori-TTS-Lite
 

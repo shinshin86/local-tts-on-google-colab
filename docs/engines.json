@@ -1782,8 +1782,8 @@
     {
       "id": "Irodori-TTS-v5",
       "title": "Irodori-TTS-v5 (official v5-Small, 1.19B Japanese TTS, GPU required)",
-      "status": "Colab verification pending (GPU required; official v5-Small, 1.19B)",
-      "status_ja": "Colab 検証待ち（GPU 必須、公式 v5-Small・約11.9億パラメータ）",
+      "status": "Works on T4 (GPU required; official v5-Small, 1.19B; ~7.5 GiB VRAM observed)",
+      "status_ja": "T4 で動作確認済み（GPU 必須、公式 v5-Small・約11.9億パラメータ、VRAM 約7.5GiB）",
       "languages": "Japanese",
       "languages_ja": "日本語",
       "description": "An independent engine for the official [`Aratako/Irodori-TTS-v5-Small`](https://huggingface.co/Aratako/Irodori-TTS-v5-Small) (about 1.19B parameters, 48 kHz). v5 reworks the conditioning: the single v4 caption is split into a **Voice caption** (who speaks: age, gender, pitch, timbre) and a **Style caption** (how the utterance is delivered), emoji controls are replaced by **tags written inside the text**, and one generation can be up to 60 seconds long. Upstream reports better reading accuracy and voice-cloning similarity than v4.1-Small and v4-Large.",

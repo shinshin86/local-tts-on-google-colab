@@ -19,7 +19,7 @@ Google Colab 上で選択したローカル TTS を一時的に OpenAI 互換 `/
 | Irodori-TTS-Large | L4 で動作確認済み（3.29B、デフォルトは INT8 weight-only、4モード検証済み、使用VRAM約7.3GiB） | 日本語 | 条件付き（Gemma規約） |
 | Irodori-TTS-Lite | 動作OK（GPU 必須、VRAM ~1GB、int4 量子化） | 日本語 | OK |
 | Irodori-TTS-MF | L4 で動作確認済み（GPU 必須、通常 4 回の高速生成） | 日本語 | OK |
-| Irodori-TTS-v5 | Colab 検証待ち（GPU 必須、公式 v5-Small・約11.9億パラメータ） | 日本語 | OK |
+| Irodori-TTS-v5 | T4 で動作確認済み（GPU 必須、公式 v5-Small・約11.9億パラメータ、VRAM 約7.5GiB） | 日本語 | OK |
 | Piper | 動作OK | 英語（デフォルト）/ 多言語 | 既定は不可（既定音声が研究用途のみ） |
 | Piper-Plus | 動作OK | 日本語 / 英語 / 中国語 他 6言語 | OK |
 | Qwen3-TTS | 動作OK (GPU必須) | 日本語 / 英語 / 中国語 他 10言語 | OK |
@@ -1854,6 +1854,8 @@ OpenAI 形式のリクエストとの対応:
 - `speed`（0.25〜4.0）は duration scale の逆数に変換します。`seed`（OpenAI 仕様外）を指定すると同じ結果を再現できます。
 
 guidance scale は上流の既定値（text 3、参照 5、Voice 3、Style 5、タグ 5）、サンプリングは40ステップ（`IRODORI_V5_NUM_STEPS`）です。FP32 チェックポイントは約4.75GBです。省メモリ用の torchao 量子化版が [`Aratako/Irodori-TTS-v5-Small-Quantized`](https://huggingface.co/Aratako/Irodori-TTS-v5-Small-Quantized) で公開されています（例: `Aratako/Irodori-TTS-v5-Small-Quantized/int8-weight-only`）が、このラッパーでは未検証です。出力には上流ランタイムが SilentCipher ウォーターマークを適用し、ラッパー側で無効化はしません。コード・重み・既定コーデックはいずれも MIT です。モデルカードは、本人の同意がない声の模倣、ディープフェイク、誤情報への利用を禁じています。
+
+既定設定は Colab の Tesla T4 ランタイムで、公開 `trycloudflare` URL 経由で確認しました。通常 TTS、タグ入りテキスト、Style caption 付き Voice Design、`speed=1.5`（5.24秒 → 3.48秒）、Voice Clone、Style caption 付き Clone はいずれも HTTP 200 で有効な 48kHz モノラル WAV を返しました。Whisper の書き起こしは入力テキストと一致し、タグは読み上げられていません。clone 未設定時の `clone`、未知の voice、`clone` と `voice_caption` の併用は HTTP 400 を返しました。モデル読み込み後のリクエストは約4〜10秒、GPU メモリ使用量は約7.5GiB でした。クローンの参照音声には Voice Design で作ったオリジナルの合成音声を使い、実在の人物の声は使っていません。
 
 ### Irodori-TTS-Lite
 
