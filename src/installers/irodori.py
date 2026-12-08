@@ -29,6 +29,7 @@ def install_runtime(
     instructions_enabled: bool = True,
     prompt_flag: str = "--irodori-prompt-wav",
     upstream_ref: str = IRODORI_V4_UPSTREAM_REF,
+    extra_env: dict[str, str] | None = None,
 ) -> dict:
     repo_dir = settings.engines_dir / engine_dir_name
     ensure_git_clone("https://github.com/Aratako/Irodori-TTS", repo_dir)
@@ -38,7 +39,7 @@ def install_runtime(
         # specific commit for v4-Large, the v5 release for v5).
         run(["git", "fetch", "--depth", "1", "origin", upstream_ref], cwd=str(repo_dir))
         run(["git", "checkout", "--detach", "FETCH_HEAD"], cwd=str(repo_dir))
-    if app_source not in {"src/apps/irodori_app.py"}:
+    if app_source not in {"src/apps/irodori_app.py", "src/apps/irodori_v5_app.py"}:
         write_text(
             repo_dir / "irodori_app_shared.py",
             settings.read_repo_text("src/apps/irodori_app.py"),
@@ -72,6 +73,7 @@ def install_runtime(
         "IRODORI_INSTRUCTIONS_ENABLED": "1" if instructions_enabled else "0",
         "IRODORI_PROMPT_FLAG": prompt_flag,
         "OPENAI_MODEL_ID": settings.openai_model_id or checkpoint,
+        **(extra_env or {}),
     }
     log_path = settings.log_dir / log_filename
     proc = popen(

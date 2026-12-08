@@ -46,6 +46,7 @@
       "Irodori-TTS-Large",
       "Irodori-TTS-Lite",
       "Irodori-TTS-MF",
+      "Irodori-TTS-v5",
       "KittenTTS",
       "KittenTTS-2",
       "Kokoro",
@@ -1775,6 +1776,94 @@
             "clone"
           ],
           "flag": "--irodori-mf-default-voice"
+        }
+      ]
+    },
+    {
+      "id": "Irodori-TTS-v5",
+      "title": "Irodori-TTS-v5 (official v5-Small, 1.19B Japanese TTS, GPU required)",
+      "status": "Colab verification pending (GPU required; official v5-Small, 1.19B)",
+      "status_ja": "Colab 検証待ち（GPU 必須、公式 v5-Small・約11.9億パラメータ）",
+      "languages": "Japanese",
+      "languages_ja": "日本語",
+      "description": "An independent engine for the official [`Aratako/Irodori-TTS-v5-Small`](https://huggingface.co/Aratako/Irodori-TTS-v5-Small) (about 1.19B parameters, 48 kHz). v5 reworks the conditioning: the single v4 caption is split into a **Voice caption** (who speaks: age, gender, pitch, timbre) and a **Style caption** (how the utterance is delivered), emoji controls are replaced by **tags written inside the text**, and one generation can be up to 60 seconds long. Upstream reports better reading accuracy and voice-cloning similarity than v4.1-Small and v4-Large.",
+      "description_ja": "公式の [`Aratako/Irodori-TTS-v5-Small`](https://huggingface.co/Aratako/Irodori-TTS-v5-Small)（約11.9億パラメータ、48kHz）を使う独立エンジンです。v5 では条件の与え方が変わりました。v4 の caption は **Voice caption**（誰が話すか: 年齢・性別・音域・声質）と **Style caption**（どう話すか）の2つに分かれ、絵文字による演技制御は **テキスト内のタグ** に置き換わりました。1回の生成で最大60秒まで出力できます。上流の報告では、読みの正確さとクローンの類似度が v4.1-Small・v4-Large を上回っています。",
+      "notes": [
+        "- `voice=\"default\"`: no reference. Set `IRODORI_V5_VOICE_CAPTION` (or send `voice_caption` per request) to design the voice from a description; leave it empty for an unconstrained voice.",
+        "- `voice=\"clone\"`: clones `IRODORI_V5_PROMPT_WAV` (no transcript needed; ~30 s of clean speech recommended). Cannot be combined with a Voice caption.",
+        "- `instructions` is the Style caption (how the utterance is delivered). Tags inside `input` steer delivery: `[calm, measured narration]`, `[soft sigh]`, `<whisper>...</whisper>`. Emoji controls from v4.1 are gone.",
+        "- License: MIT for code, v5 weights, and codec. SilentCipher watermarking and the model card's ethical-use restrictions remain in effect."
+      ],
+      "notes_ja": [
+        "- ライセンス: コードは MIT (Aratako/Irodori-TTS)、モデル重みは MIT (`Aratako/Irodori-TTS-v5-Small`、`Aratako/Irodori-TTS-v5-Small-Quantized`。コーデック `Aratako/Semantic-DACVAE-Japanese-32dim` も MIT)。商用利用: OK。 備考: モデルカードで同意のない声の模倣・ディープフェイク・誤情報を禁止。SilentCipher ウォーターマークを維持"
+      ],
+      "prefix": "IRODORI_V5",
+      "params": [
+        {
+          "name": "IRODORI_V5_HF_CHECKPOINT",
+          "default": "Aratako/Irodori-TTS-v5-Small",
+          "type": "string",
+          "flag": "--irodori-v5-hf-checkpoint"
+        },
+        {
+          "name": "IRODORI_V5_CODEC_REPO",
+          "default": "Aratako/Semantic-DACVAE-Japanese-32dim",
+          "type": "string",
+          "flag": "--irodori-v5-codec-repo"
+        },
+        {
+          "name": "IRODORI_V5_MODEL_PRECISION",
+          "default": "fp32",
+          "type": "select",
+          "options": [
+            "fp32",
+            "bf16"
+          ],
+          "flag": "--irodori-v5-model-precision"
+        },
+        {
+          "name": "IRODORI_V5_CODEC_PRECISION",
+          "default": "fp32",
+          "type": "select",
+          "options": [
+            "fp32",
+            "bf16"
+          ],
+          "flag": "--irodori-v5-codec-precision"
+        },
+        {
+          "name": "IRODORI_V5_NUM_STEPS",
+          "default": 40,
+          "type": "integer",
+          "flag": "--irodori-v5-num-steps"
+        },
+        {
+          "name": "IRODORI_V5_PROMPT_WAV",
+          "default": "",
+          "type": "string",
+          "flag": "--irodori-v5-prompt-wav"
+        },
+        {
+          "name": "IRODORI_V5_DEFAULT_VOICE",
+          "default": "default",
+          "type": "select",
+          "options": [
+            "default",
+            "clone"
+          ],
+          "flag": "--irodori-v5-default-voice"
+        },
+        {
+          "name": "IRODORI_V5_VOICE_CAPTION",
+          "default": "",
+          "type": "string",
+          "flag": "--irodori-v5-voice-caption"
+        },
+        {
+          "name": "IRODORI_V5_DEFAULT_INSTRUCTIONS",
+          "default": "",
+          "type": "string",
+          "flag": "--irodori-v5-default-instructions"
         }
       ]
     },

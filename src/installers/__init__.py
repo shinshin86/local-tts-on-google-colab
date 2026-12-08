@@ -23,6 +23,7 @@ from .irodori_anime import install as install_irodori_anime
 from .irodori_lite import install as install_irodori_lite
 from .irodori_large import install as install_irodori_large
 from .irodori_mf import install as install_irodori_mf
+from .irodori_v5 import install as install_irodori_v5
 from .kitten_tts import install as install_kitten_tts
 from .kitten_tts2 import install as install_kitten_tts2
 from .qwen3_tts import install as install_qwen3_tts
@@ -94,6 +95,7 @@ INSTALLERS = {
     "Irodori-TTS-Lite": install_irodori_lite,
     "Irodori-TTS-Large": install_irodori_large,
     "Irodori-TTS-MF": install_irodori_mf,
+    "Irodori-TTS-v5": install_irodori_v5,
     "KittenTTS": install_kitten_tts,
     "KittenTTS-2": install_kitten_tts2,
     "Kokoro": install_kokoro,

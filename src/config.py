@@ -95,6 +95,19 @@ class Settings:
     irodori_mf_codec_precision: str = "fp32"
     irodori_mf_prompt_wav: str = ""
     irodori_mf_default_voice: str = "default"
+    # Official Irodori-TTS v5-Small (separate Voice / Style captions, tags).
+    # Runs on the v5 upstream runtime pinned in src/installers/irodori_v5.py.
+    irodori_v5_hf_checkpoint: str = "Aratako/Irodori-TTS-v5-Small"
+    irodori_v5_codec_repo: str = "Aratako/Semantic-DACVAE-Japanese-32dim"
+    irodori_v5_model_precision: str = "fp32"
+    irodori_v5_codec_precision: str = "fp32"
+    irodori_v5_num_steps: int = 40
+    irodori_v5_prompt_wav: str = ""
+    irodori_v5_default_voice: str = "default"
+    # Voice caption for voice="default" (Voice Design); empty = unconstrained voice.
+    irodori_v5_voice_caption: str = ""
+    # Default Style caption, used when a request omits `instructions`.
+    irodori_v5_default_instructions: str = ""
     # Third-party anime-style fine-tune of Irodori-TTS-v4.1-Small.
     irodori_anime_hf_checkpoint: str = "phasefield-audio/Irodori-TTS-v4.1-Anime"
     irodori_anime_codec_repo: str = "Aratako/Semantic-DACVAE-Japanese-32dim"
