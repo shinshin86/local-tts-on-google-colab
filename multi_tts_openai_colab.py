@@ -11,7 +11,7 @@ REPO_URL = "https://github.com/shinshin86/local-tts-on-google-colab.git"  #@para
 REPO_REF = "main"  #@param {type:"string"}
 WORKDIR = "/content/local-tts-on-google-colab"  #@param {type:"string"}
 
-ENGINE = "Kokoro"  #@param ["Audio8-TTS", "Bark", "Breeze-TTS-2", "ChatTTS", "Chatterbox", "CosyVoice2", "CosyVoice3", "CSM-1B", "Dia", "dots.tts", "drama3-small", "DramaBox", "F5-TTS", "FireRedTTS2", "Fish-Speech", "GPT-SoVITS", "Higgs-Audio-v2", "Higgs-Audio-v3", "IndexTTS2", "IndexTTS-2.5", "Irodori-TTS", "Irodori-TTS-Anime", "Irodori-TTS-Large", "Irodori-TTS-Lite", "Irodori-TTS-MF", "KittenTTS", "KittenTTS-2", "Kokoro", "Kokoro-ONNX", "Kyutai-TTS", "LFM2.5-Audio-JP", "Magpie-TTS", "MaskGCT", "MeloTTS", "Ming-omni-TTS", "MioTTS", "MisoTTS", "MOSS-TTS-Nano", "MOSS-TTS-v1.5", "MOSS-TTS-Local-v1.5", "NeuTTS", "OmniVoice", "OpenVoice-V2", "Orpheus-TTS", "OuteTTS", "Phonon", "Piper", "Piper-Plus", "Pocket-TTS", "Qwen3-TTS", "Sarashina-TTS", "Scenema", "Sine-Wave-TTS", "Spark-TTS", "speech.cpp", "Style-Bert-VITS2", "StyleTTS2", "Supertonic", "TinyTTS", "tiny-voca", "VibeVoice-Realtime", "VoxCPM2", "Voxtral-TTS", "Vyvo-Multilingual", "ZeroTTS", "Zonos", "ZONOS2", "ZONOS3-Mini"]
+ENGINE = "Kokoro"  #@param ["Audio8-TTS", "Bark", "Breeze-TTS-2", "ChatTTS", "Chatterbox", "CosyVoice2", "CosyVoice3", "CSM-1B", "Dia", "dots.tts", "drama3-small", "DramaBox", "F5-TTS", "FireRedTTS2", "Fish-Speech", "GPT-SoVITS", "Higgs-Audio-v2", "Higgs-Audio-v3", "IndexTTS2", "IndexTTS-2.5", "Irodori-TTS", "Irodori-TTS-Anime", "Irodori-TTS-Large", "Irodori-TTS-Lite", "Irodori-TTS-MF", "Irodori-TTS-v5", "KittenTTS", "KittenTTS-2", "Kokoro", "Kokoro-ONNX", "Kyutai-TTS", "LFM2.5-Audio-JP", "Magpie-TTS", "MaskGCT", "MeloTTS", "Ming-omni-TTS", "MioTTS", "MisoTTS", "MOSS-TTS-Nano", "MOSS-TTS-v1.5", "MOSS-TTS-Local-v1.5", "NeuTTS", "OmniVoice", "OpenVoice-V2", "Orpheus-TTS", "OuteTTS", "Phonon", "Piper", "Piper-Plus", "Pocket-TTS", "Qwen3-TTS", "Sarashina-TTS", "Scenema", "Sine-Wave-TTS", "Spark-TTS", "speech.cpp", "Style-Bert-VITS2", "StyleTTS2", "Supertonic", "TinyTTS", "tiny-voca", "VibeVoice-Realtime", "VoxCPM2", "Voxtral-TTS", "Vyvo-Multilingual", "ZeroTTS", "Zonos", "ZONOS2", "ZONOS3-Mini"]
 EXPOSE_PUBLIC_URL = True  #@param {type:"boolean"}
 TEST_TEXT = "こんにちは。これは OpenAI 互換 TTS の動作確認です。"  #@param {type:"string"}
 TEST_SPEED = 1.0  #@param {type:"number"}
@@ -109,6 +109,22 @@ IRODORI_MF_MODEL_PRECISION = "fp32"  #@param ["fp32", "bf16"]
 IRODORI_MF_CODEC_PRECISION = "fp32"  #@param ["fp32", "bf16"]
 IRODORI_MF_PROMPT_WAV = ""  #@param {type:"string"}
 IRODORI_MF_DEFAULT_VOICE = "default"  #@param ["default", "clone"]
+
+#@markdown ---
+#@markdown Irodori-TTS-v5 (official v5-Small, 1.19B Japanese TTS, GPU required)
+#@markdown - `voice="default"`: no reference. Set `IRODORI_V5_VOICE_CAPTION` (or send `voice_caption` per request) to design the voice from a description; leave it empty for an unconstrained voice.
+#@markdown - `voice="clone"`: clones `IRODORI_V5_PROMPT_WAV` (no transcript needed; ~30 s of clean speech recommended). Cannot be combined with a Voice caption.
+#@markdown - `instructions` is the Style caption (how the utterance is delivered). Tags inside `input` steer delivery: `[calm, measured narration]`, `[soft sigh]`, `<whisper>...</whisper>`. Emoji controls from v4.1 are gone.
+#@markdown - License: MIT for code, v5 weights, and codec. SilentCipher watermarking and the model card's ethical-use restrictions remain in effect.
+IRODORI_V5_HF_CHECKPOINT = "Aratako/Irodori-TTS-v5-Small"  #@param {type:"string"}
+IRODORI_V5_CODEC_REPO = "Aratako/Semantic-DACVAE-Japanese-32dim"  #@param {type:"string"}
+IRODORI_V5_MODEL_PRECISION = "fp32"  #@param ["fp32", "bf16"]
+IRODORI_V5_CODEC_PRECISION = "fp32"  #@param ["fp32", "bf16"]
+IRODORI_V5_NUM_STEPS = 40  #@param {type:"integer"}
+IRODORI_V5_PROMPT_WAV = ""  #@param {type:"string"}
+IRODORI_V5_DEFAULT_VOICE = "default"  #@param ["default", "clone"]
+IRODORI_V5_VOICE_CAPTION = ""  #@param {type:"string"}
+IRODORI_V5_DEFAULT_INSTRUCTIONS = ""  #@param {type:"string"}
 
 #@markdown ---
 #@markdown Irodori-TTS-Anime (third-party fine-tune, GPU required)
@@ -881,6 +897,24 @@ def build_bootstrap_command(workdir: Path) -> list[str]:
         IRODORI_MF_PROMPT_WAV,
         "--irodori-mf-default-voice",
         IRODORI_MF_DEFAULT_VOICE,
+        "--irodori-v5-hf-checkpoint",
+        IRODORI_V5_HF_CHECKPOINT,
+        "--irodori-v5-codec-repo",
+        IRODORI_V5_CODEC_REPO,
+        "--irodori-v5-model-precision",
+        IRODORI_V5_MODEL_PRECISION,
+        "--irodori-v5-codec-precision",
+        IRODORI_V5_CODEC_PRECISION,
+        "--irodori-v5-num-steps",
+        str(IRODORI_V5_NUM_STEPS),
+        "--irodori-v5-prompt-wav",
+        IRODORI_V5_PROMPT_WAV,
+        "--irodori-v5-default-voice",
+        IRODORI_V5_DEFAULT_VOICE,
+        "--irodori-v5-voice-caption",
+        IRODORI_V5_VOICE_CAPTION,
+        "--irodori-v5-default-instructions",
+        IRODORI_V5_DEFAULT_INSTRUCTIONS,
         "--irodori-anime-hf-checkpoint",
         IRODORI_ANIME_HF_CHECKPOINT,
         "--irodori-anime-codec-repo",

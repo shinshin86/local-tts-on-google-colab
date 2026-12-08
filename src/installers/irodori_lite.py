@@ -5,6 +5,8 @@ import os
 from src.config import Settings
 from src.runtime import ensure_git_clone, popen, run, uv_pip_install, write_text
 
+from .irodori import IRODORI_V4_UPSTREAM_REF
+
 
 def install(settings: Settings) -> dict:
     # Irodori-TTS-Lite is a monkey-patch over upstream irodori_tts.inference_runtime,
@@ -12,6 +14,9 @@ def install(settings: Settings) -> dict:
     # surface; Lite's patch() rewires from_key to load int4 safetensors.
     repo_dir = settings.engines_dir / "Irodori-TTS-Lite"
     ensure_git_clone("https://github.com/Aratako/Irodori-TTS", repo_dir)
+    # Lite patches the v4-era InferenceRuntime; upstream main is v5-only now.
+    run(["git", "fetch", "--depth", "1", "origin", IRODORI_V4_UPSTREAM_REF], cwd=str(repo_dir))
+    run(["git", "checkout", "--detach", "FETCH_HEAD"], cwd=str(repo_dir))
     write_text(repo_dir / "app.py", settings.read_repo_text("src/apps/irodori_lite_app.py"))
     run(["uv", "sync"], cwd=str(repo_dir))
     python_bin = repo_dir / ".venv" / "bin" / "python"

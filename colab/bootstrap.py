@@ -63,6 +63,19 @@ def parse_args():
     parser.add_argument(
         "--irodori-mf-default-voice", default="default", choices=["default", "clone"]
     )
+    parser.add_argument("--irodori-v5-hf-checkpoint", default="Aratako/Irodori-TTS-v5-Small")
+    parser.add_argument(
+        "--irodori-v5-codec-repo", default="Aratako/Semantic-DACVAE-Japanese-32dim"
+    )
+    parser.add_argument("--irodori-v5-model-precision", default="fp32")
+    parser.add_argument("--irodori-v5-codec-precision", default="fp32")
+    parser.add_argument("--irodori-v5-num-steps", type=int, default=40)
+    parser.add_argument("--irodori-v5-prompt-wav", default="")
+    parser.add_argument(
+        "--irodori-v5-default-voice", default="default", choices=["default", "clone"]
+    )
+    parser.add_argument("--irodori-v5-voice-caption", default="")
+    parser.add_argument("--irodori-v5-default-instructions", default="")
     parser.add_argument(
         "--irodori-anime-hf-checkpoint",
         default="phasefield-audio/Irodori-TTS-v4.1-Anime",
@@ -488,6 +501,15 @@ def main():
         irodori_mf_codec_precision=args.irodori_mf_codec_precision,
         irodori_mf_prompt_wav=args.irodori_mf_prompt_wav,
         irodori_mf_default_voice=args.irodori_mf_default_voice,
+        irodori_v5_hf_checkpoint=args.irodori_v5_hf_checkpoint,
+        irodori_v5_codec_repo=args.irodori_v5_codec_repo,
+        irodori_v5_model_precision=args.irodori_v5_model_precision,
+        irodori_v5_codec_precision=args.irodori_v5_codec_precision,
+        irodori_v5_num_steps=args.irodori_v5_num_steps,
+        irodori_v5_prompt_wav=args.irodori_v5_prompt_wav,
+        irodori_v5_default_voice=args.irodori_v5_default_voice,
+        irodori_v5_voice_caption=args.irodori_v5_voice_caption,
+        irodori_v5_default_instructions=args.irodori_v5_default_instructions,
         irodori_anime_hf_checkpoint=args.irodori_anime_hf_checkpoint,
         irodori_anime_codec_repo=args.irodori_anime_codec_repo,
         irodori_anime_model_precision=args.irodori_anime_model_precision,

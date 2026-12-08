@@ -19,6 +19,7 @@ Supported engines:
 | Irodori-TTS-Large | Works on L4 (3.29B; INT8 weight-only default; all four modes verified; ~7.3 GiB VRAM observed) | Japanese | Conditional (Gemma Terms) |
 | Irodori-TTS-Lite | Works (GPU required, ~1GB VRAM, int4-quantized) | Japanese | OK |
 | Irodori-TTS-MF | Works on L4 (GPU required, 4-step generation) | Japanese | OK |
+| Irodori-TTS-v5 | Works on T4 (GPU required; official v5-Small, 1.19B; ~7.5 GiB VRAM observed) | Japanese | OK |
 | Piper | Works | English (default) / multilingual | Not with defaults (default voice is research-only) |
 | Piper-Plus | Works | Japanese / English / Chinese and 6 languages | OK |
 | Qwen3-TTS | Works (GPU required) | Japanese / English / Chinese and 10 languages | OK |
@@ -143,7 +144,7 @@ REPO_URL = "https://github.com/shinshin86/local-tts-on-google-colab.git"  #@para
 REPO_REF = "main"  #@param {type:"string"}
 WORKDIR = "/content/local-tts-on-google-colab"  #@param {type:"string"}
 
-ENGINE = "Kokoro"  #@param ["Audio8-TTS", "Bark", "Breeze-TTS-2", "ChatTTS", "Chatterbox", "CosyVoice2", "CosyVoice3", "CSM-1B", "Dia", "dots.tts", "drama3-small", "DramaBox", "F5-TTS", "FireRedTTS2", "Fish-Speech", "GPT-SoVITS", "Higgs-Audio-v2", "Higgs-Audio-v3", "IndexTTS2", "IndexTTS-2.5", "Irodori-TTS", "Irodori-TTS-Anime", "Irodori-TTS-Large", "Irodori-TTS-Lite", "Irodori-TTS-MF", "KittenTTS", "KittenTTS-2", "Kokoro", "Kokoro-ONNX", "Kyutai-TTS", "LFM2.5-Audio-JP", "Magpie-TTS", "MaskGCT", "MeloTTS", "Ming-omni-TTS", "MioTTS", "MisoTTS", "MOSS-TTS-Nano", "MOSS-TTS-v1.5", "MOSS-TTS-Local-v1.5", "NeuTTS", "OmniVoice", "OpenVoice-V2", "Orpheus-TTS", "OuteTTS", "Phonon", "Piper", "Piper-Plus", "Pocket-TTS", "Qwen3-TTS", "Sarashina-TTS", "Scenema", "Sine-Wave-TTS", "Spark-TTS", "speech.cpp", "Style-Bert-VITS2", "StyleTTS2", "Supertonic", "TinyTTS", "tiny-voca", "VibeVoice-Realtime", "VoxCPM2", "Voxtral-TTS", "Vyvo-Multilingual", "ZeroTTS", "Zonos", "ZONOS2", "ZONOS3-Mini"]
+ENGINE = "Kokoro"  #@param ["Audio8-TTS", "Bark", "Breeze-TTS-2", "ChatTTS", "Chatterbox", "CosyVoice2", "CosyVoice3", "CSM-1B", "Dia", "dots.tts", "drama3-small", "DramaBox", "F5-TTS", "FireRedTTS2", "Fish-Speech", "GPT-SoVITS", "Higgs-Audio-v2", "Higgs-Audio-v3", "IndexTTS2", "IndexTTS-2.5", "Irodori-TTS", "Irodori-TTS-Anime", "Irodori-TTS-Large", "Irodori-TTS-Lite", "Irodori-TTS-MF", "Irodori-TTS-v5", "KittenTTS", "KittenTTS-2", "Kokoro", "Kokoro-ONNX", "Kyutai-TTS", "LFM2.5-Audio-JP", "Magpie-TTS", "MaskGCT", "MeloTTS", "Ming-omni-TTS", "MioTTS", "MisoTTS", "MOSS-TTS-Nano", "MOSS-TTS-v1.5", "MOSS-TTS-Local-v1.5", "NeuTTS", "OmniVoice", "OpenVoice-V2", "Orpheus-TTS", "OuteTTS", "Phonon", "Piper", "Piper-Plus", "Pocket-TTS", "Qwen3-TTS", "Sarashina-TTS", "Scenema", "Sine-Wave-TTS", "Spark-TTS", "speech.cpp", "Style-Bert-VITS2", "StyleTTS2", "Supertonic", "TinyTTS", "tiny-voca", "VibeVoice-Realtime", "VoxCPM2", "Voxtral-TTS", "Vyvo-Multilingual", "ZeroTTS", "Zonos", "ZONOS2", "ZONOS3-Mini"]
 EXPOSE_PUBLIC_URL = True  #@param {type:"boolean"}
 TEST_TEXT = "こんにちは。これは OpenAI 互換 TTS の動作確認です。"  #@param {type:"string"}
 TEST_SPEED = 1.0  #@param {type:"number"}
@@ -241,6 +242,22 @@ IRODORI_MF_MODEL_PRECISION = "fp32"  #@param ["fp32", "bf16"]
 IRODORI_MF_CODEC_PRECISION = "fp32"  #@param ["fp32", "bf16"]
 IRODORI_MF_PROMPT_WAV = ""  #@param {type:"string"}
 IRODORI_MF_DEFAULT_VOICE = "default"  #@param ["default", "clone"]
+
+#@markdown ---
+#@markdown Irodori-TTS-v5 (official v5-Small, 1.19B Japanese TTS, GPU required)
+#@markdown - `voice="default"`: no reference. Set `IRODORI_V5_VOICE_CAPTION` (or send `voice_caption` per request) to design the voice from a description; leave it empty for an unconstrained voice.
+#@markdown - `voice="clone"`: clones `IRODORI_V5_PROMPT_WAV` (no transcript needed; ~30 s of clean speech recommended). Cannot be combined with a Voice caption.
+#@markdown - `instructions` is the Style caption (how the utterance is delivered). Tags inside `input` steer delivery: `[calm, measured narration]`, `[soft sigh]`, `<whisper>...</whisper>`. Emoji controls from v4.1 are gone.
+#@markdown - License: MIT for code, v5 weights, and codec. SilentCipher watermarking and the model card's ethical-use restrictions remain in effect.
+IRODORI_V5_HF_CHECKPOINT = "Aratako/Irodori-TTS-v5-Small"  #@param {type:"string"}
+IRODORI_V5_CODEC_REPO = "Aratako/Semantic-DACVAE-Japanese-32dim"  #@param {type:"string"}
+IRODORI_V5_MODEL_PRECISION = "fp32"  #@param ["fp32", "bf16"]
+IRODORI_V5_CODEC_PRECISION = "fp32"  #@param ["fp32", "bf16"]
+IRODORI_V5_NUM_STEPS = 40  #@param {type:"integer"}
+IRODORI_V5_PROMPT_WAV = ""  #@param {type:"string"}
+IRODORI_V5_DEFAULT_VOICE = "default"  #@param ["default", "clone"]
+IRODORI_V5_VOICE_CAPTION = ""  #@param {type:"string"}
+IRODORI_V5_DEFAULT_INSTRUCTIONS = ""  #@param {type:"string"}
 
 #@markdown ---
 #@markdown Irodori-TTS-Anime (third-party fine-tune, GPU required)
@@ -1013,6 +1030,24 @@ def build_bootstrap_command(workdir: Path) -> list[str]:
         IRODORI_MF_PROMPT_WAV,
         "--irodori-mf-default-voice",
         IRODORI_MF_DEFAULT_VOICE,
+        "--irodori-v5-hf-checkpoint",
+        IRODORI_V5_HF_CHECKPOINT,
+        "--irodori-v5-codec-repo",
+        IRODORI_V5_CODEC_REPO,
+        "--irodori-v5-model-precision",
+        IRODORI_V5_MODEL_PRECISION,
+        "--irodori-v5-codec-precision",
+        IRODORI_V5_CODEC_PRECISION,
+        "--irodori-v5-num-steps",
+        str(IRODORI_V5_NUM_STEPS),
+        "--irodori-v5-prompt-wav",
+        IRODORI_V5_PROMPT_WAV,
+        "--irodori-v5-default-voice",
+        IRODORI_V5_DEFAULT_VOICE,
+        "--irodori-v5-voice-caption",
+        IRODORI_V5_VOICE_CAPTION,
+        "--irodori-v5-default-instructions",
+        IRODORI_V5_DEFAULT_INSTRUCTIONS,
         "--irodori-anime-hf-checkpoint",
         IRODORI_ANIME_HF_CHECKPOINT,
         "--irodori-anime-codec-repo",
@@ -1802,6 +1837,24 @@ The default checkpoint is the official `int8-weight-only` variant from [`Aratako
 An independent engine entry for the official [`Aratako/Irodori-TTS-v4.1-Small-MF`](https://huggingface.co/Aratako/Irodori-TTS-v4.1-Small-MF), a faster variant of v4.1-Small that normally generates speech in four processing steps. Set `IRODORI_MF_PROMPT_WAV` and select `voice="clone"` to use a reference voice; no transcript is required. Without a reference, `voice="default"` keeps text-only generation. `/v1/voices` lists `clone` only when a reference WAV is configured. The optional `instructions` field is mapped to the checkpoint's caption condition for Voice Design or style-controlled cloning.
 
 The code, model weights, and default DACVAE codec are MIT-licensed. SilentCipher watermarking and the upstream restrictions against unauthorized impersonation and misleading deepfakes remain in effect. The default path was verified on an NVIDIA L4 runtime: the public `trycloudflare` endpoint returned HTTP 200 with a valid 48 kHz mono WAV.
+
+### Irodori-TTS-v5
+
+An independent engine for the official [`Aratako/Irodori-TTS-v5-Small`](https://huggingface.co/Aratako/Irodori-TTS-v5-Small) (about 1.19B parameters, 48 kHz). v5 reworks the conditioning: the single v4 caption is split into a **Voice caption** (who speaks: age, gender, pitch, timbre) and a **Style caption** (how the utterance is delivered), emoji controls are replaced by **tags written inside the text**, and one generation can be up to 60 seconds long. Upstream reports better reading accuracy and voice-cloning similarity than v4.1-Small and v4-Large.
+
+Upstream `main` now loads v5 checkpoints only, so this engine pins the v5 release commit of [Aratako/Irodori-TTS](https://github.com/Aratako/Irodori-TTS), while the v4.1-and-earlier engines (`Irodori-TTS`, `Irodori-TTS-MF`, `Irodori-TTS-Anime`, `Irodori-TTS-Lite`) are pinned to the upstream `v4` tag.
+
+How the OpenAI request maps to v5:
+
+- `voice="default"`: no reference audio. If a Voice caption is set (startup `IRODORI_V5_VOICE_CAPTION`, or the non-OpenAI request field `voice_caption`), the voice is designed from that description; otherwise the voice is unconstrained and changes from run to run. A caption does not pin one speaker either; to keep a designed voice, save a result you like and use it as the clone reference.
+- `voice="clone"`: clones `IRODORI_V5_PROMPT_WAV`. No transcript is needed; upstream recommends about 30 seconds of clean speech. A Voice caption cannot be combined with a reference (HTTP 400).
+- `instructions`: the Style caption (falls back to `IRODORI_V5_DEFAULT_INSTRUCTIONS`; send `""` to suppress the default).
+- Tags in `input`: free-form English tags such as `[calm, measured narration]`, `[soft sigh]`, `[brief pause]`, and the scoped tags `<soft>`, `<whisper>`, `<slow>`, `<fast>`, `<forceful>`, `<emphasis>`, `<stress>`. Upstream notes that untagged text tends to come out flat; see its [inference guide](https://github.com/Aratako/Irodori-TTS/blob/main/docs/inference.md).
+- `speed` (0.25–4.0) becomes the inverse duration scale; `seed` (non-OpenAI) makes a result reproducible.
+
+Guidance scales use the upstream defaults (text 3, reference 5, Voice 3, Style 5, tags 5) and 40 sampling steps (`IRODORI_V5_NUM_STEPS`). The FP32 checkpoint is about 4.75 GB. Lower-memory torchao variants are published at [`Aratako/Irodori-TTS-v5-Small-Quantized`](https://huggingface.co/Aratako/Irodori-TTS-v5-Small-Quantized) (for example `Aratako/Irodori-TTS-v5-Small-Quantized/int8-weight-only`); this wrapper has not verified them. The upstream runtime applies the SilentCipher watermark to the output, and this wrapper does not disable it. Code, weights, and the default codec are MIT-licensed; the model card prohibits impersonating real people without consent, deepfakes, and misinformation.
+
+The default configuration was verified end to end on a Colab Tesla T4 runtime through a public `trycloudflare` endpoint. Plain TTS, tagged text, Voice Design with a Style caption, `speed=1.5` (5.24 s → 3.48 s), Voice Clone, and Clone with a Style caption all returned HTTP 200 with valid 48 kHz mono WAV files, and Whisper transcripts matched the input text without the tags being read aloud. Unconfigured `clone`, an unknown voice, and `clone` combined with `voice_caption` returned HTTP 400. Requests took about 4–10 seconds after the model was loaded, and GPU memory usage was about 7.5 GiB. The clone reference was an original synthetic voice produced by Voice Design; no real person's voice was used.
 
 ### Irodori-TTS-Lite
 
@@ -2622,6 +2675,7 @@ The license for each engine is as follows. When using them, always check each pr
 | Irodori-TTS-Large | MIT (Aratako/Irodori-TTS) | Gemma Terms of Use (`Aratako/Irodori-TTS-v4-Large` and quantized variants) | Conditional | Commercial use is not prohibited. Redistribution and hosted-service operation must comply with the Gemma terms and prohibited-use policy. Model-specific restrictions also prohibit unauthorized impersonation and misleading speech. SilentCipher watermarking remains enabled |
 | Irodori-TTS-Lite | MIT | MIT (`kizuna-intelligence/Irodori-TTS-Lite-int4`, `kizuna-intelligence/Irodori-TTS-500M-v3-int4`) | OK | int4-quantized runtime over Irodori-TTS. Triton kernel requires Linux + CUDA. `fused_int4_linear.py` vendored from OneCompression (Fujitsu Ltd., MIT) |
 | Irodori-TTS-MF | MIT (Aratako/Irodori-TTS) | MIT (`Aratako/Irodori-TTS-v4.1-Small-MF`) | OK | Official faster v4.1-Small variant; normally uses four generation steps. Ethical restrictions and SilentCipher watermarking remain in effect |
+| Irodori-TTS-v5 | MIT (Aratako/Irodori-TTS) | MIT (`Aratako/Irodori-TTS-v5-Small`, `Aratako/Irodori-TTS-v5-Small-Quantized`; codec `Aratako/Semantic-DACVAE-Japanese-32dim` MIT) | OK | Model card prohibits impersonation without consent, deepfakes, and misinformation. SilentCipher watermarking remains in effect |
 | Piper | GPL-3.0 | MIT | Caution | The default voice `en_US-lessac-medium` is trained on the Blizzard 2013 dataset (Lessac Technologies), which is research-only and prohibits commercial use |
 | Piper-Plus | MIT | MIT | OK | |
 | Qwen3-TTS | Apache 2.0 | Apache 2.0 | OK | |
@@ -2744,6 +2798,10 @@ This repository itself is intended for short-term operational verification and t
   https://github.com/kizuna-intelligence/Irodori-TTS-Lite
 - Irodori-TTS v4.1-Small-MF weights
   https://huggingface.co/Aratako/Irodori-TTS-v4.1-Small-MF
+- Irodori-TTS v5-Small weights
+  https://huggingface.co/Aratako/Irodori-TTS-v5-Small
+- Irodori-TTS v5-Small quantized weights
+  https://huggingface.co/Aratako/Irodori-TTS-v5-Small-Quantized
 - ZeroTTS
   https://github.com/zeroweight-ai/ZeroTTS
 - ZeroTTS weights
