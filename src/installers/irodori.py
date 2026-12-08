@@ -5,6 +5,11 @@ import os
 from src.config import Settings
 from src.runtime import ensure_git_clone, popen, run, uv_pip_install, write_text
 
+# Upstream main became v5-only on 2026-12-08 ("Release Irodori-TTS v5 Small").
+# The v4.1-and-earlier runtime that every v1-v4.1 checkpoint here needs lives at
+# the `v4` tag, so pin it instead of tracking main.
+IRODORI_V4_UPSTREAM_REF = "v4"
+
 
 def install_runtime(
     settings: Settings,
@@ -23,17 +28,17 @@ def install_runtime(
     default_instructions: str = "",
     instructions_enabled: bool = True,
     prompt_flag: str = "--irodori-prompt-wav",
-    upstream_ref: str = "",
+    upstream_ref: str = IRODORI_V4_UPSTREAM_REF,
 ) -> dict:
     repo_dir = settings.engines_dir / engine_dir_name
     ensure_git_clone("https://github.com/Aratako/Irodori-TTS", repo_dir)
     if upstream_ref:
-        # v4-Large needs the upstream runtime revision that added T5Gemma 2
-        # and torchao checkpoint support. Pin it so reused Colab workspaces do
-        # not silently run an older, incompatible clone.
+        # Pin the upstream runtime so reused Colab workspaces do not silently
+        # run an older or newer, incompatible clone (v4 tag for v1-v4.1, a
+        # specific commit for v4-Large, the v5 release for v5).
         run(["git", "fetch", "--depth", "1", "origin", upstream_ref], cwd=str(repo_dir))
         run(["git", "checkout", "--detach", "FETCH_HEAD"], cwd=str(repo_dir))
-    if app_source != "src/apps/irodori_app.py":
+    if app_source not in {"src/apps/irodori_app.py"}:
         write_text(
             repo_dir / "irodori_app_shared.py",
             settings.read_repo_text("src/apps/irodori_app.py"),
