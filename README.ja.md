@@ -10,6 +10,7 @@ Google Colab 上で選択したローカル TTS を一時的に OpenAI 互換 `/
 
 | エンジン | Colab 動作確認 | 言語 | 商用利用 |
 |---|---|---|---|
+| ACE-Music-V1-Flash | Colab L4 で動作確認済み（公開URL経由で確認。GPU 必須、VRAM 約15GB。**TTS ではなく音楽生成**で、`input` に曲の説明、`lyrics` に歌詞を書く。曲の長さは既定で60秒まで。T4 は未確認。**別契約なしで第三者に音楽生成サービスとして提供することは不可**） | 日本語・英語を含む30言語の歌、またはインストゥルメンタル | 条件付き（年間売上50万ドル超、または音楽生成をサービスとして提供する場合は別契約） |
 | Audio8-TTS | Preview・Realistic Air ともに Colab L4 で動作確認済み（GPU、Realistic Air の VRAM は約 2.6 GB） | Preview は11言語、Realistic Air は23言語。いずれも日本語対応 | OK |
 | Breeze-TTS-2 | L4 で動作確認済み（eager経路、約8.9GB VRAM、4モード検証済み） | 英語 / 中国語 | セルフホストでは不可 |
 | Kokoro | 動作OK | 日本語 / 英語 / 中国語 他 | OK |
@@ -145,7 +146,7 @@ REPO_URL = "https://github.com/shinshin86/local-tts-on-google-colab.git"  #@para
 REPO_REF = "main"  #@param {type:"string"}
 WORKDIR = "/content/local-tts-on-google-colab"  #@param {type:"string"}
 
-ENGINE = "Kokoro"  #@param ["Audio8-TTS", "Bark", "Breeze-TTS-2", "ChatTTS", "Chatterbox", "CosyVoice2", "CosyVoice3", "CSM-1B", "Dia", "dots.tts", "drama3-small", "DramaBox", "F5-TTS", "FireRedTTS2", "Fish-Speech", "GPT-SoVITS", "Higgs-Audio-v2", "Higgs-Audio-v3", "IndexTTS2", "IndexTTS-2.5", "Irodori-TTS", "Irodori-TTS-Anime", "Irodori-TTS-Large", "Irodori-TTS-Lite", "Irodori-TTS-MF", "Irodori-TTS-v5", "KittenTTS", "KittenTTS-2", "Kokoro", "Kokoro-ONNX", "Kyutai-TTS", "LFM2.5-Audio-JP", "Magpie-TTS", "MaskGCT", "MeloTTS", "Ming-omni-TTS", "MioTTS", "MisoTTS", "MOSS-TTS-Nano", "MOSS-TTS-v1.5", "MOSS-TTS-Local-v1.5", "NeuTTS", "OmniVoice", "OpenVoice-V2", "Orpheus-TTS", "OuteTTS", "Phonon", "Piper", "Piper-Plus", "Pocket-TTS", "Qwen3-TTS", "Sarashina-TTS", "Scenema", "Sine-Wave-TTS", "Spark-TTS", "speech.cpp", "Style-Bert-VITS2", "StyleTTS2", "Supertonic", "TinyTTS", "tiny-voca", "VibeVoice-Realtime", "VoxCPM2", "Voxtral-TTS", "Vyvo-Multilingual", "ZeroTTS", "Zonos", "ZONOS2", "ZONOS3-Mini"]
+ENGINE = "Kokoro"  #@param ["ACE-Music-V1-Flash", "Audio8-TTS", "Bark", "Breeze-TTS-2", "ChatTTS", "Chatterbox", "CosyVoice2", "CosyVoice3", "CSM-1B", "Dia", "dots.tts", "drama3-small", "DramaBox", "F5-TTS", "FireRedTTS2", "Fish-Speech", "GPT-SoVITS", "Higgs-Audio-v2", "Higgs-Audio-v3", "IndexTTS2", "IndexTTS-2.5", "Irodori-TTS", "Irodori-TTS-Anime", "Irodori-TTS-Large", "Irodori-TTS-Lite", "Irodori-TTS-MF", "Irodori-TTS-v5", "KittenTTS", "KittenTTS-2", "Kokoro", "Kokoro-ONNX", "Kyutai-TTS", "LFM2.5-Audio-JP", "Magpie-TTS", "MaskGCT", "MeloTTS", "Ming-omni-TTS", "MioTTS", "MisoTTS", "MOSS-TTS-Nano", "MOSS-TTS-v1.5", "MOSS-TTS-Local-v1.5", "NeuTTS", "OmniVoice", "OpenVoice-V2", "Orpheus-TTS", "OuteTTS", "Phonon", "Piper", "Piper-Plus", "Pocket-TTS", "Qwen3-TTS", "Sarashina-TTS", "Scenema", "Sine-Wave-TTS", "Spark-TTS", "speech.cpp", "Style-Bert-VITS2", "StyleTTS2", "Supertonic", "TinyTTS", "tiny-voca", "VibeVoice-Realtime", "VoxCPM2", "Voxtral-TTS", "Vyvo-Multilingual", "ZeroTTS", "Zonos", "ZONOS2", "ZONOS3-Mini"]
 EXPOSE_PUBLIC_URL = True  #@param {type:"boolean"}
 TEST_TEXT = "こんにちは。これは OpenAI 互換 TTS の動作確認です。"  #@param {type:"string"}
 TEST_SPEED = 1.0  #@param {type:"number"}
@@ -888,6 +889,18 @@ DRAMA3_TOP_P = 0.7  #@param {type:"number"}
 DRAMA3_TOP_K = 30  #@param {type:"integer"}
 DRAMA3_MAX_TOKENS = 1024  #@param {type:"integer"}
 DRAMA3_MAX_PAUSE_FRAMES = 10  #@param {type:"integer"}
+
+#@markdown ---
+#@markdown ACE-Music-V1-Flash (text-to-music, not TTS; songs in 30 languages or instrumental, L4 GPU)
+#@markdown - [ACE Music](https://acemusic.ai) v1 Flash generates 48 kHz stereo songs. `input` (and `TEST_TEXT`) is a **description of the song** such as `Upbeat J-pop, bright female vocal, 128 BPM`, not text to read aloud. Put the words to sing in `ACE_MUSIC_LYRICS` with section tags (type `\n` for a line break: `[Verse]\n...`); empty means instrumental.
+#@markdown - An L4 takes roughly as long as the song lasts (about 36 s for 30 s, 59-73 s for 60 s, 119 s for 120 s), and the public URL drops requests after about 100 s, so `ACE_MUSIC_MAX_DURATION` defaults to 60. First launch downloads about 10 GB; warm-up takes 4-5 minutes on a fresh runtime and about 80 s on a relaunch. About 15 GB VRAM on an L4.
+#@markdown - `ACE_MUSIC_ABC` writes an ABC-notation score first (upstream default; turning it off is faster). Fetch it from `/v1/audio/scores/{song_id}` (`x-ace-music-song-id` response header), edit it, and send it back as `score`. Request `response_format: "mp3"` through the public URL; songs are large as WAV.
+#@markdown - License: code Apache-2.0. Weights: **ACE Music v1 Flash Community License** (commercial use free up to USD 500k annual revenue). **Offering music generation to others as a service or API needs a separate license whatever your revenue, so keep the public URL to yourself.** Do not imitate a real singer's voice without consent.
+ACE_MUSIC_LYRICS = ""  #@param {type:"string"}
+ACE_MUSIC_DURATION = 30  #@param {type:"number"}
+ACE_MUSIC_MAX_DURATION = 60  #@param {type:"number"}
+ACE_MUSIC_ABC = True  #@param {type:"boolean"}
+ACE_MUSIC_PRECISION = "auto"  #@param ["auto", "bf16", "int8", "int4", "fp8"]
 
 import shlex
 import subprocess
@@ -1645,6 +1658,14 @@ def build_bootstrap_command(workdir: Path) -> list[str]:
         str(DRAMA3_MAX_TOKENS),
         "--drama3-max-pause-frames",
         str(DRAMA3_MAX_PAUSE_FRAMES),
+        "--ace-music-lyrics",
+        ACE_MUSIC_LYRICS,
+        "--ace-music-duration",
+        str(ACE_MUSIC_DURATION),
+        "--ace-music-max-duration",
+        str(ACE_MUSIC_MAX_DURATION),
+        "--ace-music-precision",
+        ACE_MUSIC_PRECISION,
     ]
     if IRODORI_LITE_CODEC_INT4:
         cmd.append("--irodori-lite-codec-int4")
@@ -1673,6 +1694,7 @@ def build_bootstrap_command(workdir: Path) -> list[str]:
     if not SPEECH_CPP_USE_VULKAN:
         cmd.append("--speech-cpp-no-vulkan")
     cmd.append("--magpie-tts-text-normalization" if MAGPIE_TTS_TEXT_NORMALIZATION else "--no-magpie-tts-text-normalization")
+    cmd.append("--ace-music-abc" if ACE_MUSIC_ABC else "--no-ace-music-abc")
     cmd.append("--expose-public-url" if EXPOSE_PUBLIC_URL else "--no-expose-public-url")
     return cmd
 
@@ -1757,9 +1779,59 @@ python3 tools/serve_samples.py --open   # http://127.0.0.1:8000
 - `speed`
 - `response_format`
 
-このサンプルは `wav` 固定です。`mp3` などへの変換は行っていません。
+このサンプルは `wav` 固定です。`mp3` などへの変換は行っていません（ACE-Music-V1-Flash は上流のサービスがエンコードした `mp3` と `flac` も返せます）。
 
 ## エンジンごとの補足
+
+### ACE-Music-V1-Flash
+
+[ACE Music](https://acemusic.ai) v1 Flash（[コード](https://github.com/ACE-Music/ACE-Music-V1-Flash)、[重み](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash)）は TTS ではなく、**文章から曲を作る音楽生成モデル**です。48kHz ステレオで、30言語の歌声入りの曲とインストゥルメンタルを生成できます。Qwen3.5-2B-Base から派生した 2B の言語モデルが曲の設計、ABC 記法の楽譜、音楽トークンを順に書き、DiT と音声デコーダーが音声に変換します。
+
+`input` には読み上げる文ではなく、**曲の説明**（ジャンル、楽器、雰囲気、歌声、テンポ）を書きます。歌わせる言葉は、拡張フィールドの `lyrics` に入れます。起動時のスモークテストも `TEST_TEXT` を曲の説明として使うので、`Warm jazz piano, brushed drums` のような文に変えてください。
+
+```bash
+curl -X POST "$BASE_URL/v1/audio/speech" \
+  -H 'Content-Type: application/json' -D headers.txt -o song.wav \
+  -d '{
+    "model": "ACE-Music-V1-Flash",
+    "input": "Upbeat J-pop, bright female vocal, electric guitar and synths, 128 BPM",
+    "lyrics": "[Verse]\n夜明けの街を歩いてく\n\n[Chorus]\nどこまでも行こう",
+    "duration": 30,
+    "seed": 1
+  }'
+```
+
+| フィールド | 説明 |
+|---|---|
+| `input` | 曲の説明（必須） |
+| `lyrics` | `[Verse]` / `[Chorus]` などのタグを付けた歌詞。空ならインストゥルメンタル。既定値は `--ace-music-lyrics` |
+| `duration` | 曲の長さ（秒）。既定は 30（`--ace-music-duration`）、上限は `--ace-music-max-duration`（60） |
+| `seed` | 乱数シード。実際に使った値は `x-ace-music-seed` ヘッダーで返します |
+| `abc` | 音声の前に ABC 譜を書くかどうか。上流と同じく既定でオン。オフ（`--no-ace-music-abc`）にすると生成が速くなります |
+| `score` | 指定した ABC 譜に沿って生成します |
+| `bpm`、`keyscale`、`timesignature` | テンポ、調（`"E major"`）、1小節の拍数を指定します |
+
+`voice` は `default` だけで、歌声は `input` の説明で指定します。`speed` は 1.0 だけを受け付けます。`response_format` には `wav`（24bit、既定）、`flac`、`mp3` を指定できます。**公開 URL 経由では `mp3` をおすすめします。** 60秒の曲は WAV で 17MB、MP3 で 2.4MB になり、quick tunnel の転送は遅いことがあります（検証時は 40〜100KB/秒ほど）。
+
+**楽譜の編集。** レスポンスヘッダーの `x-ace-music-song-id` が曲の ID です。`GET /v1/audio/scores/{song_id}` で ABC 譜をテキストとして取得し、編集したものを `score` に入れて送ると、その楽譜で曲を作り直せます。
+
+**長さの上限。** L4 では曲の長さと同じくらいの生成時間がかかります（30秒の曲で36秒、60秒の曲で59〜73秒、120秒の曲で119秒）。譜面の長さは曲の長さに比例せず、10秒の曲で譜面に39秒かかった例もあります。生成時間をそろえたいときは `abc` をオフにしてください。Cloudflare は約100秒応答がないリクエストを切断するため、既定の上限を60秒にしています。`--ace-music-max-duration` を上げるのは、Colab ランタイムの中から呼び出す場合だけにしてください（モデル自体の上限は600秒）。
+
+**セットアップ。** インストーラーは `acemusic` v0.1.1 をダウンロードして公開チェックサムと比較し、`setup`（vLLM と PyTorch の導入）と `download`（約 10GB）を実行します。モデルの読み込みとウォームアップは起動のたびに行います。L4 では新しいランタイムで4〜5分、2回目以降の起動で約80秒かかります。`--ace-music-precision auto` では、上流のプログラムが GPU メモリに応じて言語モデルの精度を選びます（L4 では BF16）。
+
+**Colab での検証（L4）。**
+- 新しいランタイムで正規のセルを実行し、約7分で公開 URL が立ち上がりました。再起動では約4分でした。VRAM は約15GB です。
+- 公開 `trycloudflare` URL 経由では、30秒の曲（日本語ボーカル、譜面なしのインスト）に37〜45秒、60秒のインストに86秒かかりました。MP3 のダウンロードを含む時間です。出力は 48kHz ステレオでした。
+- ボーカル入りの2曲を faster-whisper（small）で書き起こすと、1曲で末尾の助詞が1つ抜けた以外は歌詞と一致しました。
+- 返ってきた譜面の `Q:1/4=129` を `Q:1/4=90` に書き換えて `score` で送ると、推定テンポが 129 BPM から 89 BPM に変わりました。
+- `clone`、`speed` 1.3、`response_format` の `opus`、`duration` 61、空の `input` は HTTP 400 を返しました。
+- 未確認: T4 などほかの GPU、BF16 以外の精度、このラッパー経由での `flac` 出力と `bpm` / `keyscale` / `timesignature` の指定。
+
+**ライセンス。** コードは Apache-2.0 です。重みには [ACE Music v1 Flash Community License](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/main/LICENSE) が適用されます。これはオープンソースライセンスではありません。
+- 商用利用できます。年間売上が50万米ドルを超えた場合は、ライセンサーへの通知と別契約が必要です。
+- **音楽生成を主な目的とするサービス（API、Web サイト、ホスティングなど）として他者に提供するには、売上に関係なく別の書面契約が必要です。** 無償・非収益の研究やデモは例外ですが、本番サービスや API として見せないことが条件です。`trycloudflare` の URL は自分だけで使ってください。
+- このモデルを使った製品やサービスを他者に提供するときは、https://acemusic.ai へリンクした「ACE Music」の表示が必要です。
+- 実在の歌手やアーティストを同意なく模倣すること、モデルや出力を他の AI モデルの学習に使うことは禁止されています。
 
 ### Audio8-TTS
 
@@ -2666,6 +2738,7 @@ Colab T4 で確認済み: エンジン・`/v1` エンドポイント・trycloudf
 
 | エンジン | コード | モデル重み | 商用利用 | 備考 |
 |---|---|---|---|---|
+| ACE-Music-V1-Flash | Apache-2.0 | ACE Music v1 Flash Community License（`ACE-Music/ACE-Music-V1-Flash`。言語モデルは Apache-2.0 の `Qwen/Qwen3.5-2B-Base` の派生） | 条件付き | 音楽生成モデル。商用利用は年間売上50万ドルまで無料。**音楽生成を他者にサービスとして提供するには、売上に関係なく別契約が必要**。「[ACE Music](https://acemusic.ai)」の表示が必要。実在の歌手の無断模倣、モデルや出力を使った他の AI モデルの学習は禁止 |
 | Audio8-TTS | Apache-2.0 | Apache-2.0 (`Audio8/Audio8-TTS-Preview-0.6b`) | OK | 0.6B多言語Preview、ゼロショットVoice cloning対応。上流NOTICEの帰属表示を維持し、音声クローンには本人の同意が必要 |
 | Audio8-TTS | [Apache-2.0](https://github.com/Edge0-AI/Audio8_TTS/blob/master/LICENSE) | [Apache-2.0](https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air/blob/main/LICENSE) (`Edge0/Audio8-TTS-Realistic-Air`) | OK | 追加で選べる 0.6B モデル。日本語を含む23言語に対応。上流の NOTICE にある帰属表示を維持します。 |
 | Breeze-TTS-2 | Apache-2.0 | BreezeBlue Research and Non-Commercial License v1.1 | **不可** | 英語/中国語、Voice Design / Clone / Direction対応。公開重み・派生物・セルフホスト出力は非商用限定。有料ホスト出力は別のサービス規約に従う。クローン音声には本人同意が必要 |
@@ -2773,6 +2846,12 @@ Colab T4 で確認済み: エンジン・`/v1` エンドポイント・trycloudf
 
 - OpenAI Audio Speech API
   https://developers.openai.com/api/reference/resources/audio/subresources/speech/methods/create
+- ACE Music v1 Flash
+  https://github.com/ACE-Music/ACE-Music-V1-Flash
+- ACE Music v1 Flash の重み
+  https://huggingface.co/ACE-Music/ACE-Music-V1-Flash
+- ACE Music
+  https://acemusic.ai
 - Audio8-TTS
   https://github.com/Audio8-AI/Audio8_TTS
 - Audio8-TTS Preview 0.6B weights
