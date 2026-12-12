@@ -464,6 +464,13 @@ def parse_args():
     parser.add_argument("--drama3-context-length", type=int, default=4096)
     parser.add_argument("--drama3-max-pause-frames", type=int, default=10)
     parser.add_argument("--drama3-backend-port", type=int, default=5010)
+    parser.add_argument("--ace-music-version", default="0.1.1")
+    parser.add_argument("--ace-music-precision", choices=["auto", "bf16", "int8", "int4", "fp8"], default="auto")
+    parser.add_argument("--ace-music-lyrics", default="")
+    parser.add_argument("--ace-music-duration", type=float, default=30.0)
+    parser.add_argument("--ace-music-max-duration", type=float, default=60.0)
+    parser.add_argument("--ace-music-abc", action=argparse.BooleanOptionalAction, default=True)
+    parser.add_argument("--ace-music-backend-port", type=int, default=23765)
     parser.add_argument("--root-dir", default="/content/openai-compatible-local-tts")
     return parser.parse_args()
 
@@ -861,6 +868,14 @@ def main():
         drama3_context_length=args.drama3_context_length,
         drama3_max_pause_frames=args.drama3_max_pause_frames,
         drama3_backend_port=args.drama3_backend_port,
+        ace_music_version=args.ace_music_version,
+        ace_music_precision=args.ace_music_precision,
+        # The Colab form is single-line, so a typed \n stands for a line break.
+        ace_music_lyrics=args.ace_music_lyrics.replace("\\n", "\n"),
+        ace_music_duration=args.ace_music_duration,
+        ace_music_max_duration=args.ace_music_max_duration,
+        ace_music_abc=args.ace_music_abc,
+        ace_music_backend_port=args.ace_music_backend_port,
         root_dir=Path(args.root_dir),
         repo_dir=REPO_DIR,
     )

@@ -562,6 +562,20 @@ class Settings:
     drama3_context_length: int = 4096
     drama3_max_pause_frames: int = 10
     drama3_backend_port: int = 5010
+    # ACE Music v1 Flash (ACE-Music): text-to-music, not TTS. The pinned upstream
+    # `acemusic` release prepares its own environment and serves the models on loopback.
+    # Code Apache-2.0; weights ACE Music v1 Flash Community License (free below USD 500k
+    # annual revenue; offering a music generation service to others needs a separate
+    # license; "ACE Music" attribution linked to https://acemusic.ai).
+    # ace_music_max_duration keeps a synchronous request inside Cloudflare's ~100 s
+    # limit: a 120 s song took 119 s on a Colab L4.
+    ace_music_version: str = "0.1.1"
+    ace_music_precision: str = "auto"
+    ace_music_lyrics: str = ""
+    ace_music_duration: float = 30.0
+    ace_music_max_duration: float = 60.0
+    ace_music_abc: bool = True
+    ace_music_backend_port: int = 23765
     root_dir: Path = Path("/content/openai-compatible-local-tts")
     repo_dir: Path = field(default_factory=default_repo_dir)
     app_port: int = 8000

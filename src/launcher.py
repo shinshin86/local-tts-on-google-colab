@@ -144,6 +144,8 @@ def resolve_selected_voice(settings: Settings) -> str:
         return settings.speech_cpp_default_voice
     if settings.engine == "drama3-small":
         return settings.drama3_default_voice
+    if settings.engine == "ACE-Music-V1-Flash":
+        return "default"
     return ""
 
 
@@ -1015,6 +1017,14 @@ def print_engine_voice_hints(settings: Settings):
         print("ライセンス: audio.cpp のコードは Apache-2.0。重みは Fish Audio Community License v1.0（研究・非商用は無料、年商 50 万ドル未満なら限定的な商用可）。")
         print("公開 URL を第三者に使わせる運用（Hosted Service）は Fish Audio との別契約が必要です。URL は自分だけで使ってください。")
         print("禁止事項: 本人の同意なく声を模倣しない・なりすまし・透かしや来歴情報の除去など（モデルカード／ライセンス IV(b)）。")
+    elif settings.engine == "ACE-Music-V1-Flash":
+        print("ACE Music v1 Flash は TTS ではなく音楽生成エンジンです（歌声 30 言語 / インスト、48kHz ステレオ）。ACE Music: https://acemusic.ai")
+        print("input（TEST_TEXT）は読み上げる文ではなく曲の説明文です。例: Upbeat J-pop, bright female vocal, 128 BPM")
+        print(f"歌詞: {settings.ace_music_lyrics!r}（空ならインスト。リクエストの lyrics で上書き可）")
+        print(f"長さ: 既定 {settings.ace_music_duration:g} 秒 / 上限 {settings.ace_music_max_duration:g} 秒（L4 では曲の長さとほぼ同じ生成時間がかかり、公開 URL は約 100 秒で切断されます）")
+        print(f"precision: {settings.ace_music_precision} / ABC 譜を先に書く: {settings.ace_music_abc}")
+        print("利用可能 voice: default のみ（歌声は input の説明文で指定）")
+        print("重みのライセンス: 音楽生成サービスとして第三者に提供するには別途契約が必要です。公開 URL は共有しないでください。")
     else:
         print(f"{settings.engine} の追加情報はありません。")
 

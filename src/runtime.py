@@ -106,6 +106,7 @@ def kill_old_processes(app_port: int, piper_backend_port: int):
         "dist/src/server/cli.js",
         "breeze_infer.api",
         "speech serve",
+        "acemusic serve",
     ]
     for pattern in patterns:
         run(["pkill", "-f", pattern], check=False)
