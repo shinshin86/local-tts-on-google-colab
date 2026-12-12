@@ -893,8 +893,8 @@ DRAMA3_MAX_PAUSE_FRAMES = 10  #@param {type:"integer"}
 #@markdown ---
 #@markdown ACE-Music-V1-Flash (text-to-music, not TTS; songs in 30 languages or instrumental, L4 GPU)
 #@markdown - [ACE Music](https://acemusic.ai) v1 Flash generates 48 kHz stereo songs. `input` (and `TEST_TEXT`) is a **description of the song** such as `Upbeat J-pop, bright female vocal, 128 BPM`, not text to read aloud. Put the words to sing in `ACE_MUSIC_LYRICS` with section tags (type `\n` for a line break: `[Verse]\n...`); empty means instrumental.
-#@markdown - An L4 takes roughly as long as the song lasts (about 36 s for 30 s, 119 s for 120 s), and the public URL drops requests after about 100 s, so `ACE_MUSIC_MAX_DURATION` defaults to 60. First launch downloads about 10 GB; every launch warms up for about 5 minutes. About 15 GB VRAM on an L4.
-#@markdown - `ACE_MUSIC_ABC` writes an ABC-notation score first (upstream default; turning it off is faster). Fetch it from `/v1/audio/scores/{song_id}` (`x-ace-music-song-id` response header), edit it, and send it back as `score`.
+#@markdown - An L4 takes roughly as long as the song lasts (about 36 s for 30 s, 59-73 s for 60 s, 119 s for 120 s), and the public URL drops requests after about 100 s, so `ACE_MUSIC_MAX_DURATION` defaults to 60. First launch downloads about 10 GB; every launch warms up for about 5 minutes. About 15 GB VRAM on an L4.
+#@markdown - `ACE_MUSIC_ABC` writes an ABC-notation score first (upstream default; turning it off is faster). Fetch it from `/v1/audio/scores/{song_id}` (`x-ace-music-song-id` response header), edit it, and send it back as `score`. Request `response_format: "mp3"` through the public URL; songs are large as WAV.
 #@markdown - License: code Apache-2.0. Weights: **ACE Music v1 Flash Community License** (commercial use free up to USD 500k annual revenue). **Offering music generation to others as a service or API needs a separate license whatever your revenue, so keep the public URL to yourself.** Do not imitate a real singer's voice without consent.
 ACE_MUSIC_LYRICS = ""  #@param {type:"string"}
 ACE_MUSIC_DURATION = 30  #@param {type:"number"}
@@ -1779,7 +1779,7 @@ python3 tools/serve_samples.py --open   # http://127.0.0.1:8000
 - `speed`
 - `response_format`
 
-このサンプルは `wav` 固定です。`mp3` などへの変換は行っていません。
+このサンプルは `wav` 固定です。`mp3` などへの変換は行っていません（ACE-Music-V1-Flash は上流のサービスがエンコードした `mp3` と `flac` も返せます）。
 
 ## エンジンごとの補足
 
@@ -1811,11 +1811,11 @@ curl -X POST "$BASE_URL/v1/audio/speech" \
 | `score` | 指定した ABC 譜に沿って生成します |
 | `bpm`、`keyscale`、`timesignature` | テンポ、調（`"E major"`）、1小節の拍数を指定します |
 
-`voice` は `default` だけで、歌声は `input` の説明で指定します。`speed` は 1.0 だけを受け付けます。出力は 24bit の WAV です。
+`voice` は `default` だけで、歌声は `input` の説明で指定します。`speed` は 1.0 だけを受け付けます。`response_format` には `wav`（24bit、既定）、`flac`、`mp3` を指定できます。**公開 URL 経由では `mp3` をおすすめします。** 60秒の曲は WAV で 17MB、MP3 で 2.4MB になり、quick tunnel の転送は遅いことがあります（検証時は 40〜100KB/秒ほど）。
 
 **楽譜の編集。** レスポンスヘッダーの `x-ace-music-song-id` が曲の ID です。`GET /v1/audio/scores/{song_id}` で ABC 譜をテキストとして取得し、編集したものを `score` に入れて送ると、その楽譜で曲を作り直せます。
 
-**長さの上限。** L4 では曲の長さと同じくらいの生成時間がかかります（30秒の曲で36秒、120秒の曲で119秒）。Cloudflare は約100秒応答がないリクエストを切断するため、既定の上限を60秒にしています。`--ace-music-max-duration` を上げるのは、Colab ランタイムの中から呼び出す場合だけにしてください（モデル自体の上限は600秒）。
+**長さの上限。** L4 では曲の長さと同じくらいの生成時間がかかります（30秒の曲で36秒、60秒の曲で59〜73秒、120秒の曲で119秒）。譜面の長さは曲の長さに比例せず、10秒の曲で譜面に39秒かかった例もあります。生成時間をそろえたいときは `abc` をオフにしてください。Cloudflare は約100秒応答がないリクエストを切断するため、既定の上限を60秒にしています。`--ace-music-max-duration` を上げるのは、Colab ランタイムの中から呼び出す場合だけにしてください（モデル自体の上限は600秒）。
 
 **セットアップ。** インストーラーは `acemusic` v0.1.1 をダウンロードして公開チェックサムと比較し、`setup`（vLLM と PyTorch の導入）と `download`（約 10GB）を実行します。モデルの読み込みとウォームアップは起動のたびに行い、L4 では約5分かかります。`--ace-music-precision auto` では、上流のプログラムが GPU メモリに応じて言語モデルの精度を選びます（L4 では BF16）。
 

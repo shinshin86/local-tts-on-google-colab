@@ -892,8 +892,8 @@ DRAMA3_MAX_PAUSE_FRAMES = 10  #@param {type:"integer"}
 #@markdown ---
 #@markdown ACE-Music-V1-Flash (text-to-music, not TTS; songs in 30 languages or instrumental, L4 GPU)
 #@markdown - [ACE Music](https://acemusic.ai) v1 Flash generates 48 kHz stereo songs. `input` (and `TEST_TEXT`) is a **description of the song** such as `Upbeat J-pop, bright female vocal, 128 BPM`, not text to read aloud. Put the words to sing in `ACE_MUSIC_LYRICS` with section tags (type `\n` for a line break: `[Verse]\n...`); empty means instrumental.
-#@markdown - An L4 takes roughly as long as the song lasts (about 36 s for 30 s, 119 s for 120 s), and the public URL drops requests after about 100 s, so `ACE_MUSIC_MAX_DURATION` defaults to 60. First launch downloads about 10 GB; every launch warms up for about 5 minutes. About 15 GB VRAM on an L4.
-#@markdown - `ACE_MUSIC_ABC` writes an ABC-notation score first (upstream default; turning it off is faster). Fetch it from `/v1/audio/scores/{song_id}` (`x-ace-music-song-id` response header), edit it, and send it back as `score`.
+#@markdown - An L4 takes roughly as long as the song lasts (about 36 s for 30 s, 59-73 s for 60 s, 119 s for 120 s), and the public URL drops requests after about 100 s, so `ACE_MUSIC_MAX_DURATION` defaults to 60. First launch downloads about 10 GB; every launch warms up for about 5 minutes. About 15 GB VRAM on an L4.
+#@markdown - `ACE_MUSIC_ABC` writes an ABC-notation score first (upstream default; turning it off is faster). Fetch it from `/v1/audio/scores/{song_id}` (`x-ace-music-song-id` response header), edit it, and send it back as `score`. Request `response_format: "mp3"` through the public URL; songs are large as WAV.
 #@markdown - License: code Apache-2.0. Weights: **ACE Music v1 Flash Community License** (commercial use free up to USD 500k annual revenue). **Offering music generation to others as a service or API needs a separate license whatever your revenue, so keep the public URL to yourself.** Do not imitate a real singer's voice without consent.
 ACE_MUSIC_LYRICS = ""  #@param {type:"string"}
 ACE_MUSIC_DURATION = 30  #@param {type:"number"}
@@ -1778,7 +1778,7 @@ Main compatible inputs:
 - `speed`
 - `response_format`
 
-This sample is fixed to `wav`. Conversion to formats like `mp3` is not performed.
+This sample is fixed to `wav`. Conversion to formats like `mp3` is not performed (ACE-Music-V1-Flash also accepts `mp3` and `flac`, which its upstream service encodes itself).
 
 ## Engine-specific notes
 
@@ -1810,11 +1810,11 @@ curl -X POST "$BASE_URL/v1/audio/speech" \
 | `score` | An ABC score to follow instead of writing one |
 | `bpm`, `keyscale`, `timesignature` | Override the tempo, the key (`"E major"`) and the beats per bar |
 
-`voice` accepts only `default` (describe the singer in `input`), and `speed` must be 1.0. The output is a 24-bit WAV.
+`voice` accepts only `default` (describe the singer in `input`), and `speed` must be 1.0. `response_format` is `wav` (24-bit, default), `flac` or `mp3`. **Prefer `mp3` through the public URL**: a 60 s song is 17 MB as WAV and 2.4 MB as MP3, and a quick tunnel can be slow (about 40-100 KB/s in our test).
 
 **Editing the score.** The response header `x-ace-music-song-id` identifies the song. `GET /v1/audio/scores/{song_id}` returns its ABC score as text; edit it and send it back as `score`.
 
-**Length limit.** Generation takes roughly as long as the song on an L4 (36 s for a 30 s song, 119 s for a 120 s song), and Cloudflare drops a request that has had no response for about 100 s. Raise `--ace-music-max-duration` (the model's own limit is 600) only if you call the server from inside the Colab runtime.
+**Length limit.** Generation takes roughly as long as the song on an L4 (36 s for a 30 s song, 59-73 s for 60 s songs, 119 s for a 120 s song). The score's length does not follow the song's: one 10 s song spent 39 s on its score. Turn `abc` off when you need predictable times. Cloudflare drops a request that has had no response for about 100 s, so raise `--ace-music-max-duration` (the model's own limit is 600) only if you call the server from inside the Colab runtime.
 
 **Setup.** The installer downloads the pinned `acemusic` v0.1.1 program, checks it against the published checksum, and runs its `setup` (vLLM + PyTorch) and `download` (about 10 GB). The service then loads and warms up the models on every launch, which takes about 5 minutes on an L4. `--ace-music-precision auto` lets upstream choose the language model precision from the GPU memory (BF16 on an L4).
 

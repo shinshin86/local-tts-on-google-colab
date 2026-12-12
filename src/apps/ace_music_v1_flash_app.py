@@ -22,6 +22,8 @@ DEFAULT_LYRICS = os.environ.get("ACE_MUSIC_LYRICS", "")
 DEFAULT_ABC = os.environ.get("ACE_MUSIC_ABC", "1") == "1"
 REQUEST_TIMEOUT = float(os.environ.get("ACE_MUSIC_REQUEST_TIMEOUT", "900"))
 
+# The service encodes these itself. Songs are large (a 60 s WAV is 17 MB) and quick tunnels can be slow.
+MEDIA_TYPES = {"wav": "audio/wav", "flac": "audio/flac", "mp3": "audio/mpeg"}
 SONG_ID_RE = re.compile(r"^[0-9a-f]{32}$")
 
 app = FastAPI(title="ACE Music v1 Flash OpenAI Compatible API (ACE Music: https://acemusic.ai)")
@@ -119,8 +121,9 @@ def list_voices():
 
 @app.post("/v1/audio/speech")
 def audio_speech(payload: AudioSpeechRequest):
-    if payload.response_format.lower() != "wav":
-        raise HTTPException(status_code=400, detail="ACE-Music-V1-Flash supports only response_format 'wav'.")
+    fmt = payload.response_format.lower()
+    if fmt not in MEDIA_TYPES:
+        raise HTTPException(status_code=400, detail=f"Unsupported response_format. Use one of {list(MEDIA_TYPES)}.")
     if abs(payload.speed - 1.0) > 1e-6:
         raise HTTPException(status_code=400, detail="ACE-Music-V1-Flash does not support speed; use 1.0 and `bpm`.")
     if (payload.voice or "default") != "default":
@@ -166,10 +169,10 @@ def audio_speech(payload: AudioSpeechRequest):
             raise HTTPException(status_code=504, detail=f"Generation exceeded {REQUEST_TIMEOUT:g} seconds.")
         time.sleep(0.3)
 
-    audio = backend("GET", f"/api/sessions/{song_id}/wav")
+    audio = backend("GET", f"/api/sessions/{song_id}/{fmt}")
     return Response(
         content=audio.content,
-        media_type="audio/wav",
+        media_type=MEDIA_TYPES[fmt],
         headers={
             "x-openai-model": OPENAI_MODEL_ID,
             "x-openai-voice": "default",
