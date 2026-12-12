@@ -10,7 +10,7 @@ Supported engines:
 
 | Engine | Colab Status | Languages | Commercial use |
 |---|---|---|---|
-| ACE-Music-V1-Flash | Colab L4 verification in progress (GPU required, ~15 GB VRAM; **text-to-music, not TTS**) | Songs in 30 languages incl. Japanese / English, or instrumental | Conditional (separate license above USD 500k annual revenue, or to offer music generation as a service) |
+| ACE-Music-V1-Flash | Works on Colab L4 (verified through the public URL; GPU required, ~15 GB VRAM; **text-to-music, not TTS**: `input` describes the song, `lyrics` holds the words to sing; songs up to 60 s by default; T4 not tested; **no music generation service for third parties without a separate license**) | Songs in 30 languages incl. Japanese / English, or instrumental | Conditional (separate license above USD 500k annual revenue, or to offer music generation as a service) |
 | Audio8-TTS | Preview and Realistic Air verified on Colab L4 (GPU, Realistic Air ~2.6 GB VRAM) | Preview: 11 languages. Realistic Air: 23 languages. Both include Japanese | OK |
 | Breeze-TTS-2 | Works on L4 (eager path, ~8.9GB VRAM observed; all four modes verified) | English / Chinese | Not allowed for self-hosted use |
 | Kokoro | Works | Japanese / English / Chinese and more | OK |
@@ -892,7 +892,7 @@ DRAMA3_MAX_PAUSE_FRAMES = 10  #@param {type:"integer"}
 #@markdown ---
 #@markdown ACE-Music-V1-Flash (text-to-music, not TTS; songs in 30 languages or instrumental, L4 GPU)
 #@markdown - [ACE Music](https://acemusic.ai) v1 Flash generates 48 kHz stereo songs. `input` (and `TEST_TEXT`) is a **description of the song** such as `Upbeat J-pop, bright female vocal, 128 BPM`, not text to read aloud. Put the words to sing in `ACE_MUSIC_LYRICS` with section tags (type `\n` for a line break: `[Verse]\n...`); empty means instrumental.
-#@markdown - An L4 takes roughly as long as the song lasts (about 36 s for 30 s, 59-73 s for 60 s, 119 s for 120 s), and the public URL drops requests after about 100 s, so `ACE_MUSIC_MAX_DURATION` defaults to 60. First launch downloads about 10 GB; every launch warms up for about 5 minutes. About 15 GB VRAM on an L4.
+#@markdown - An L4 takes roughly as long as the song lasts (about 36 s for 30 s, 59-73 s for 60 s, 119 s for 120 s), and the public URL drops requests after about 100 s, so `ACE_MUSIC_MAX_DURATION` defaults to 60. First launch downloads about 10 GB; warm-up takes 4-5 minutes on a fresh runtime and about 80 s on a relaunch. About 15 GB VRAM on an L4.
 #@markdown - `ACE_MUSIC_ABC` writes an ABC-notation score first (upstream default; turning it off is faster). Fetch it from `/v1/audio/scores/{song_id}` (`x-ace-music-song-id` response header), edit it, and send it back as `score`. Request `response_format: "mp3"` through the public URL; songs are large as WAV.
 #@markdown - License: code Apache-2.0. Weights: **ACE Music v1 Flash Community License** (commercial use free up to USD 500k annual revenue). **Offering music generation to others as a service or API needs a separate license whatever your revenue, so keep the public URL to yourself.** Do not imitate a real singer's voice without consent.
 ACE_MUSIC_LYRICS = ""  #@param {type:"string"}
@@ -1816,9 +1816,15 @@ curl -X POST "$BASE_URL/v1/audio/speech" \
 
 **Length limit.** Generation takes roughly as long as the song on an L4 (36 s for a 30 s song, 59-73 s for 60 s songs, 119 s for a 120 s song). The score's length does not follow the song's: one 10 s song spent 39 s on its score. Turn `abc` off when you need predictable times. Cloudflare drops a request that has had no response for about 100 s, so raise `--ace-music-max-duration` (the model's own limit is 600) only if you call the server from inside the Colab runtime.
 
-**Setup.** The installer downloads the pinned `acemusic` v0.1.1 program, checks it against the published checksum, and runs its `setup` (vLLM + PyTorch) and `download` (about 10 GB). The service then loads and warms up the models on every launch, which takes about 5 minutes on an L4. `--ace-music-precision auto` lets upstream choose the language model precision from the GPU memory (BF16 on an L4).
+**Setup.** The installer downloads the pinned `acemusic` v0.1.1 program, checks it against the published checksum, and runs its `setup` (vLLM + PyTorch) and `download` (about 10 GB). The service then loads and warms up the models on every launch, which takes 4-5 minutes on a fresh L4 runtime and about 80 s on a relaunch. `--ace-music-precision auto` lets upstream choose the language model precision from the GPU memory (BF16 on an L4).
 
-**Colab verification (L4).** In progress.
+**Colab verification (L4).**
+- The canonical cell on a fresh runtime reached the public URL in about 7 minutes, and a relaunch in about 4 minutes. VRAM was about 15 GB.
+- Through the public `trycloudflare` URL, 30 s songs (Japanese vocals, or instrumental without a score) took 37-45 s and a 60 s instrumental took 86 s, as MP3 including the download. Output was 48 kHz stereo.
+- faster-whisper (small) transcribed the Japanese lyrics of both vocal songs correctly, except for one missing final particle in one of them.
+- Changing `Q:1/4=129` to `Q:1/4=90` in a returned score and sending it back as `score` changed the estimated tempo from 129 to 89 BPM.
+- `clone`, `speed` 1.3, `response_format` `opus`, `duration` 61 and an empty `input` returned HTTP 400.
+- Not tested: T4 and other GPUs, precisions other than BF16, and `flac` output and the `bpm` / `keyscale` / `timesignature` fields through this wrapper.
 
 **License.** The code is Apache-2.0. The weights are under the [ACE Music v1 Flash Community License](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/main/LICENSE), which is not an open-source license.
 - Commercial use is allowed. Once your annual revenue exceeds USD 500,000 you must notify the licensor and obtain a separate license.

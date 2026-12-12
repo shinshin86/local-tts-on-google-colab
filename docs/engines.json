@@ -130,15 +130,15 @@
     {
       "id": "ACE-Music-V1-Flash",
       "title": "ACE-Music-V1-Flash (text-to-music, not TTS; songs in 30 languages or instrumental, L4 GPU)",
-      "status": "Colab L4 verification in progress (GPU required, ~15 GB VRAM; **text-to-music, not TTS**)",
-      "status_ja": "Colab L4 で検証中（GPU 必須、VRAM 約15GB。**TTS ではなく音楽生成**）",
+      "status": "Works on Colab L4 (verified through the public URL; GPU required, ~15 GB VRAM; **text-to-music, not TTS**: `input` describes the song, `lyrics` holds the words to sing; songs up to 60 s by default; T4 not tested; **no music generation service for third parties without a separate license**)",
+      "status_ja": "Colab L4 で動作確認済み（公開URL経由で確認。GPU 必須、VRAM 約15GB。**TTS ではなく音楽生成**で、`input` に曲の説明、`lyrics` に歌詞を書く。曲の長さは既定で60秒まで。T4 は未確認。**別契約なしで第三者に音楽生成サービスとして提供することは不可**）",
       "languages": "Songs in 30 languages incl. Japanese / English, or instrumental",
       "languages_ja": "日本語・英語を含む30言語の歌、またはインストゥルメンタル",
       "description": "[ACE Music](https://acemusic.ai) v1 Flash ([code](https://github.com/ACE-Music/ACE-Music-V1-Flash), [weights](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash)) is a **text-to-music** model, not a TTS model. It generates 48 kHz stereo songs, sung in 30 languages or instrumental. A looped 2B language model (derived from Qwen3.5-2B-Base) writes a plan, an ABC-notation score and music tokens, and a DiT plus an audio decoder turn them into audio.",
       "description_ja": "[ACE Music](https://acemusic.ai) v1 Flash（[コード](https://github.com/ACE-Music/ACE-Music-V1-Flash)、[重み](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash)）は TTS ではなく、**文章から曲を作る音楽生成モデル**です。48kHz ステレオで、30言語の歌声入りの曲とインストゥルメンタルを生成できます。Qwen3.5-2B-Base から派生した 2B の言語モデルが曲の設計、ABC 記法の楽譜、音楽トークンを順に書き、DiT と音声デコーダーが音声に変換します。",
       "notes": [
         "- [ACE Music](https://acemusic.ai) v1 Flash generates 48 kHz stereo songs. `input` (and `TEST_TEXT`) is a **description of the song** such as `Upbeat J-pop, bright female vocal, 128 BPM`, not text to read aloud. Put the words to sing in `ACE_MUSIC_LYRICS` with section tags (type `\\n` for a line break: `[Verse]\\n...`); empty means instrumental.",
-        "- An L4 takes roughly as long as the song lasts (about 36 s for 30 s, 59-73 s for 60 s, 119 s for 120 s), and the public URL drops requests after about 100 s, so `ACE_MUSIC_MAX_DURATION` defaults to 60. First launch downloads about 10 GB; every launch warms up for about 5 minutes. About 15 GB VRAM on an L4.",
+        "- An L4 takes roughly as long as the song lasts (about 36 s for 30 s, 59-73 s for 60 s, 119 s for 120 s), and the public URL drops requests after about 100 s, so `ACE_MUSIC_MAX_DURATION` defaults to 60. First launch downloads about 10 GB; warm-up takes 4-5 minutes on a fresh runtime and about 80 s on a relaunch. About 15 GB VRAM on an L4.",
         "- `ACE_MUSIC_ABC` writes an ABC-notation score first (upstream default; turning it off is faster). Fetch it from `/v1/audio/scores/{song_id}` (`x-ace-music-song-id` response header), edit it, and send it back as `score`. Request `response_format: \"mp3\"` through the public URL; songs are large as WAV.",
         "- License: code Apache-2.0. Weights: **ACE Music v1 Flash Community License** (commercial use free up to USD 500k annual revenue). **Offering music generation to others as a service or API needs a separate license whatever your revenue, so keep the public URL to yourself.** Do not imitate a real singer's voice without consent."
       ],

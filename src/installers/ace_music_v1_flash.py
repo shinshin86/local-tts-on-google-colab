@@ -41,7 +41,7 @@ def _install_program(settings: Settings, app_dir: Path) -> Path:
 def _wait_ready(settings: Settings, proc: subprocess.Popen, log_path: Path, timeout: int = 1200) -> None:
     """Wait until the models are loaded and warmed up; /api/info answers earlier than that."""
     url = f"http://127.0.0.1:{settings.ace_music_backend_port}/api/info"
-    print("ACE-Music-V1-Flash: loading and warming up the models (about 5 minutes on an L4)...")
+    print("ACE-Music-V1-Flash: loading and warming up the models (4-5 minutes on a fresh L4 runtime)...")
     start = time.time()
     readiness = "starting"
     while time.time() - start < timeout and proc.poll() is None:
