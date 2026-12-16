@@ -26,9 +26,12 @@ codebase is organized as:
 ## Mandatory procedure when adding (or changing) an engine
 
 When the user asks to add a new TTS engine, or modify an existing one, you
-**must** complete every step below before declaring the work done. Skipping
-the Colab verification step is not acceptable, because nothing in this repo is
-exercised on the developer's local machine.
+**must** complete every step below before declaring the work done. Do not skip
+the Colab verification step on your own, because nothing in this repo is
+exercised on the developer's local machine. The only exception is when the user
+explicitly decides to proceed without it (for example, no GPU runtime can be
+assigned): then leave the engine's README status as "Colab verification
+pending" and say in the PR that it is unverified.
 
 1. **Verify the upstream license** — fetch the GitHub LICENSE file *and* every
    Hugging Face model card you intend to ship as a default. Code license and
@@ -58,7 +61,7 @@ exercised on the developer's local machine.
    python3 - <<'PY'
    import pathlib
    src = pathlib.Path("multi_tts_openai_colab.py").read_text(encoding="utf-8")
-   cell = "".join(src.splitlines(keepends=True)[8:])  # drop the 7-line docstring + blank line
+   cell = src[src.index("#@title Local TTS on Google Colab"):]  # drop the leading docstring
    if not cell.endswith("\n"):
        cell += "\n"
    for r in ["README.md", "README.ja.md"]:
@@ -95,7 +98,12 @@ exercised on the developer's local machine.
      `/v1/audio/speech` against that public URL (this is the contract the repo
      is built around — local-only validation does not count).
    - Capture failures (logs, stack traces, OOM messages) before iterating.
-9. **Open a PR** with an English title and body summarizing the new engine,
+9. **Record the verification** in *both* READMEs: replace "Colab verification
+   pending" in the supported-engines table with the GPU it was verified on
+   (and observed VRAM if measured), and add a short paragraph with the result
+   to the engine's section. Re-run `python3 tools/sync_webui.py`, then commit
+   it separately (e.g. `Document Colab T4 verification of <engine>`) and push.
+10. **Open a PR** with an English title and body summarizing the new engine,
    its license, and the Colab verification result. State that the endpoint was
    exercised through the public trycloudflare URL and what it returned (status,
    audio format, timings), but do not paste the URL itself: quick-tunnel URLs
@@ -108,8 +116,10 @@ exercised on the developer's local machine.
 - **Never run engines or `colab/bootstrap.py` locally.** It will not work and
   it is not the supported environment. All functional verification happens on
   Google Colab.
-- Engine names use upper camel / hyphenated form (`Chatterbox`, `OpenVoice-V2`,
-  `MOSS-TTS-Nano`). Match what's already in the `INSTALLERS` registry.
+- Engine names follow the upstream project's own spelling and capitalization
+  (`Chatterbox`, `OpenVoice-V2`, `MOSS-TTS-Nano`, `dots.tts`, `speech.cpp`,
+  `tiny-voca`). Variants of an existing engine extend its name with a hyphen
+  (`Irodori-TTS-v5-PDD`). Check the `INSTALLERS` registry for collisions.
 - Voice presets are exposed as the OpenAI `voice` parameter. The convention is
   `default` (no reference / built-in speaker) and `clone` (uses
   `--<engine>-prompt-wav` and possibly `--<engine>-prompt-text`). If `clone`
