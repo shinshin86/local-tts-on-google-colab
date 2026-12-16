@@ -46,6 +46,8 @@ def resolve_selected_voice(settings: Settings) -> str:
         return settings.irodori_mf_default_voice
     if settings.engine == "Irodori-TTS-v5":
         return settings.irodori_v5_default_voice
+    if settings.engine == "Irodori-TTS-v5-PDD":
+        return settings.irodori_v5_pdd_default_voice
     if settings.engine == "Kokoro-ONNX":
         return settings.kokoro_onnx_default_voice
     if settings.engine == "MeloTTS":
@@ -906,6 +908,39 @@ def print_engine_voice_hints(settings: Settings):
         print("v4.1 までの絵文字による演技制御は廃止され、タグに置き換わりました。")
         print("生成音声には上流ランタイムが SilentCipher ウォーターマークを適用します。")
         print("ライセンス: コード・v5 重み・既定コーデックはいずれも MIT。")
+        print("乱用防止: 本人の同意がない声の模倣、なりすまし、誤情報用途には使用しないでください。")
+    elif settings.engine == "Irodori-TTS-v5-PDD":
+        print("Irodori-TTS-v5-PDD は DeNA が v5-Small を PDD 蒸留した少ステップ版です（MIT）。")
+        print(f"モデル: {settings.irodori_v5_pdd_hf_checkpoint}")
+        print("  dena-ai/Irodori-TTS-v5-Small-PDD-2step に切り替えるとさらに高速（品質はやや低下）")
+        print(f"コーデック: {settings.irodori_v5_pdd_codec_repo}")
+        print(
+            f"精度: model={settings.irodori_v5_pdd_model_precision} / "
+            f"codec={settings.irodori_v5_pdd_codec_precision}"
+        )
+        print("ステップ数はチェックポイントから自動判定します（guidance は重みに蒸留済み）。")
+        if settings.irodori_v5_pdd_decoder == "none":
+            print("decoder: 元の Semantic-DACVAE decoder（w768-48k / w384-48k で蒸留 decoder に切替可）")
+        else:
+            print(
+                f"decoder: 蒸留 decoder {settings.irodori_v5_pdd_decoder_repo}/"
+                f"{settings.irodori_v5_pdd_decoder}（v4.1 の出力で学習。v5 との組み合わせは配布元未評価）"
+            )
+        print(f"デフォルト voice: {settings.irodori_v5_pdd_default_voice}")
+        print("voice='default': 参照音声なし。Voice caption（声の説明）があれば Voice Design")
+        if settings.irodori_v5_pdd_voice_caption:
+            print(f"  既定の Voice caption: {settings.irodori_v5_pdd_voice_caption}")
+        print("  リクエストごとに拡張フィールド voice_caption で上書きできます")
+        if settings.irodori_v5_pdd_prompt_wav:
+            print(f"voice='clone': 参照音声 {settings.irodori_v5_pdd_prompt_wav}（書き起こし不要）")
+        else:
+            print("clone は --irodori-v5-pdd-prompt-wav を指定すると有効になります")
+        print("instructions は Style caption（話し方・演技）として渡します。")
+        if settings.irodori_v5_pdd_default_instructions:
+            print(f"  既定の Style caption: {settings.irodori_v5_pdd_default_instructions}")
+        print("input 内のタグで演技を指定できます: [calm, measured narration] / <whisper>...</whisper>")
+        print("生成音声には上流ランタイムが SilentCipher ウォーターマークを適用します。")
+        print("ライセンス: コード・PDD 重み・既定コーデック・蒸留 decoder はいずれも MIT。")
         print("乱用防止: 本人の同意がない声の模倣、なりすまし、誤情報用途には使用しないでください。")
     elif settings.engine == "Irodori-TTS-Anime":
         print("Irodori-TTS-Anime は Irodori-TTS-v4.1-Small のアニメ調ファインチューニングです。")

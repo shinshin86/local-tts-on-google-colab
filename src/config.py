@@ -108,6 +108,19 @@ class Settings:
     irodori_v5_voice_caption: str = ""
     # Default Style caption, used when a request omits `instructions`.
     irodori_v5_default_instructions: str = ""
+    # DeNA's PDD-distilled Irodori-TTS v5-Small (4 or 2 sampling steps), on the
+    # upstream revision pinned in src/installers/irodori_v5_pdd.py.
+    irodori_v5_pdd_hf_checkpoint: str = "dena-ai/Irodori-TTS-v5-Small-PDD-4step"
+    irodori_v5_pdd_codec_repo: str = "Aratako/Semantic-DACVAE-Japanese-32dim"
+    irodori_v5_pdd_model_precision: str = "fp32"
+    irodori_v5_pdd_codec_precision: str = "fp32"
+    # Distilled codec decoder: "none" (original), "w768-48k" or "w384-48k".
+    irodori_v5_pdd_decoder: str = "none"
+    irodori_v5_pdd_decoder_repo: str = "dena-ai/Semantic-DACVAE-Japanese-32dim-Distilled-Decoder"
+    irodori_v5_pdd_prompt_wav: str = ""
+    irodori_v5_pdd_default_voice: str = "default"
+    irodori_v5_pdd_voice_caption: str = ""
+    irodori_v5_pdd_default_instructions: str = ""
     # Third-party anime-style fine-tune of Irodori-TTS-v4.1-Small.
     irodori_anime_hf_checkpoint: str = "phasefield-audio/Irodori-TTS-v4.1-Anime"
     irodori_anime_codec_repo: str = "Aratako/Semantic-DACVAE-Japanese-32dim"
