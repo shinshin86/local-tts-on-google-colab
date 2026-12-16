@@ -30,6 +30,7 @@ def install_runtime(
     prompt_flag: str = "--irodori-prompt-wav",
     upstream_ref: str = IRODORI_V4_UPSTREAM_REF,
     extra_env: dict[str, str] | None = None,
+    extra_files: dict[str, str] | None = None,
 ) -> dict:
     repo_dir = settings.engines_dir / engine_dir_name
     ensure_git_clone("https://github.com/Aratako/Irodori-TTS", repo_dir)
@@ -39,11 +40,17 @@ def install_runtime(
         # specific commit for v4-Large, the v5 release for v5).
         run(["git", "fetch", "--depth", "1", "origin", upstream_ref], cwd=str(repo_dir))
         run(["git", "checkout", "--detach", "FETCH_HEAD"], cwd=str(repo_dir))
-    if app_source not in {"src/apps/irodori_app.py", "src/apps/irodori_v5_app.py"}:
+    if app_source not in {
+        "src/apps/irodori_app.py",
+        "src/apps/irodori_v5_app.py",
+        "src/apps/irodori_v5_pdd_app.py",
+    }:
         write_text(
             repo_dir / "irodori_app_shared.py",
             settings.read_repo_text("src/apps/irodori_app.py"),
         )
+    for dest_name, source in (extra_files or {}).items():
+        write_text(repo_dir / dest_name, settings.read_repo_text(source))
     write_text(repo_dir / "app.py", settings.read_repo_text(app_source))
     # Follow upstream's supported NVIDIA environment so uv resolves CUDA wheels.
     run(["uv", "sync", "--extra", "cu128"], cwd=str(repo_dir))

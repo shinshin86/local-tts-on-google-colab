@@ -48,6 +48,7 @@
       "Irodori-TTS-Lite",
       "Irodori-TTS-MF",
       "Irodori-TTS-v5",
+      "Irodori-TTS-v5-PDD",
       "KittenTTS",
       "KittenTTS-2",
       "Kokoro",
@@ -1925,6 +1926,99 @@
           "default": "",
           "type": "string",
           "flag": "--irodori-v5-default-instructions"
+        }
+      ]
+    },
+    {
+      "id": "Irodori-TTS-v5-PDD",
+      "title": "Irodori-TTS-v5-PDD (DeNA's few-step distillation of v5-Small, GPU required)",
+      "status": "Colab verification pending (GPU required; DeNA's 4/2-step distillation of v5-Small)",
+      "status_ja": "Colab 動作確認待ち（GPU 必須、DeNA による v5-Small の 4/2 ステップ蒸留版）",
+      "languages": "Japanese",
+      "languages_ja": "日本語",
+      "description": "A few-step version of Irodori-TTS v5-Small published by DeNA: [`dena-ai/Irodori-TTS-v5-Small-PDD-4step`](https://huggingface.co/dena-ai/Irodori-TTS-v5-Small-PDD-4step) (default) and [`dena-ai/Irodori-TTS-v5-Small-PDD-2step`](https://huggingface.co/dena-ai/Irodori-TTS-v5-Small-PDD-2step). Only the DiT was distilled with [Parallel Decoding Distillation](https://arxiv.org/abs/2607.26004); the text/caption encoders, duration predictor, and codec are the v5-Small ones. Classifier-free guidance is distilled into the weights, so each step is a single forward pass. The publisher reports, on an RTX 6000 Ada, end-to-end times 3.8–5.6x (4-step) and 4.5–7.4x (2-step) shorter than the 40-step original, with reading accuracy close to the original (target CER 4.57% / 4.70% vs. 4.53%) and slightly lower speaker similarity. See the [DeNA engineering blog post](https://engineering.dena.com/blog/2026/12/irodori-tts-pdd-distillation/).",
+      "description_ja": "DeNA が公開した Irodori-TTS v5-Small の少ステップ版です。[`dena-ai/Irodori-TTS-v5-Small-PDD-4step`](https://huggingface.co/dena-ai/Irodori-TTS-v5-Small-PDD-4step)（既定）と [`dena-ai/Irodori-TTS-v5-Small-PDD-2step`](https://huggingface.co/dena-ai/Irodori-TTS-v5-Small-PDD-2step) を使えます。[Parallel Decoding Distillation](https://arxiv.org/abs/2607.26004)（PDD）で蒸留したのは DiT だけで、テキスト・caption のエンコーダ、Duration Predictor、コーデックは v5-Small のままです。classifier-free guidance も重みに蒸留されているため、1ステップあたりの DiT 評価は1回です。配布元の計測（RTX 6000 Ada）では、40ステップの元モデルに比べて TTS 全体の処理時間が 4ステップ版で 3.8〜5.6倍、2ステップ版で 4.5〜7.4倍短くなります。読み誤り率は元モデルとほぼ同じ（対象漢字の CER 4.57% / 4.70%、元モデル 4.53%）で、話者類似度はわずかに下がります。詳細は [DeNA のエンジニアリングブログ](https://engineering.dena.com/blog/2026/12/irodori-tts-pdd-distillation/) を参照してください。",
+      "notes": [
+        "- `dena-ai/Irodori-TTS-v5-Small-PDD-4step` (default) or `dena-ai/Irodori-TTS-v5-Small-PDD-2step` (faster, slightly lower quality). The step count is read from the checkpoint.",
+        "- Same inputs as Irodori-TTS-v5: `voice=\"default\"` + Voice caption, `voice=\"clone\"` with `IRODORI_V5_PDD_PROMPT_WAV`, `instructions` as the Style caption, tags in `input`.",
+        "- `IRODORI_V5_PDD_DECODER`: `none` keeps the original codec decoder; `w768-48k` / `w384-48k` use DeNA's distilled decoders (faster decode; trained on v4.1 output, not evaluated with v5 by the publisher).",
+        "- License: MIT for code, PDD weights, codec and distilled decoders. SilentCipher watermarking and the model card's ethical-use restrictions remain in effect."
+      ],
+      "notes_ja": [
+        "- ライセンス: コードは MIT (Aratako/Irodori-TTS)、モデル重みは MIT (`dena-ai/Irodori-TTS-v5-Small-PDD-4step`、`dena-ai/Irodori-TTS-v5-Small-PDD-2step`。蒸留 decoder `dena-ai/Semantic-DACVAE-Japanese-32dim-Distilled-Decoder` も MIT で、元になった `facebook/dacvae-watermarked` の Apache-2.0 全文を同梱。コーデック `Aratako/Semantic-DACVAE-Japanese-32dim` は MIT)。商用利用: OK。 備考: DeNA が MIT の v5-Small から蒸留。モデルカードで同意のない声の模倣・ディープフェイク・誤情報を禁止。SilentCipher ウォーターマークを維持"
+      ],
+      "prefix": "IRODORI_V5_PDD",
+      "params": [
+        {
+          "name": "IRODORI_V5_PDD_HF_CHECKPOINT",
+          "default": "dena-ai/Irodori-TTS-v5-Small-PDD-4step",
+          "type": "string",
+          "flag": "--irodori-v5-pdd-hf-checkpoint"
+        },
+        {
+          "name": "IRODORI_V5_PDD_CODEC_REPO",
+          "default": "Aratako/Semantic-DACVAE-Japanese-32dim",
+          "type": "string",
+          "flag": "--irodori-v5-pdd-codec-repo"
+        },
+        {
+          "name": "IRODORI_V5_PDD_MODEL_PRECISION",
+          "default": "fp32",
+          "type": "select",
+          "options": [
+            "fp32",
+            "bf16"
+          ],
+          "flag": "--irodori-v5-pdd-model-precision"
+        },
+        {
+          "name": "IRODORI_V5_PDD_CODEC_PRECISION",
+          "default": "fp32",
+          "type": "select",
+          "options": [
+            "fp32",
+            "bf16"
+          ],
+          "flag": "--irodori-v5-pdd-codec-precision"
+        },
+        {
+          "name": "IRODORI_V5_PDD_DECODER",
+          "default": "none",
+          "type": "select",
+          "options": [
+            "none",
+            "w768-48k",
+            "w384-48k"
+          ],
+          "flag": "--irodori-v5-pdd-decoder"
+        },
+        {
+          "name": "IRODORI_V5_PDD_PROMPT_WAV",
+          "default": "",
+          "type": "string",
+          "flag": "--irodori-v5-pdd-prompt-wav"
+        },
+        {
+          "name": "IRODORI_V5_PDD_DEFAULT_VOICE",
+          "default": "default",
+          "type": "select",
+          "options": [
+            "default",
+            "clone"
+          ],
+          "flag": "--irodori-v5-pdd-default-voice"
+        },
+        {
+          "name": "IRODORI_V5_PDD_VOICE_CAPTION",
+          "default": "",
+          "type": "string",
+          "flag": "--irodori-v5-pdd-voice-caption"
+        },
+        {
+          "name": "IRODORI_V5_PDD_DEFAULT_INSTRUCTIONS",
+          "default": "",
+          "type": "string",
+          "flag": "--irodori-v5-pdd-default-instructions"
         }
       ]
     },

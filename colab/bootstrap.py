@@ -77,6 +77,27 @@ def parse_args():
     parser.add_argument("--irodori-v5-voice-caption", default="")
     parser.add_argument("--irodori-v5-default-instructions", default="")
     parser.add_argument(
+        "--irodori-v5-pdd-hf-checkpoint", default="dena-ai/Irodori-TTS-v5-Small-PDD-4step"
+    )
+    parser.add_argument(
+        "--irodori-v5-pdd-codec-repo", default="Aratako/Semantic-DACVAE-Japanese-32dim"
+    )
+    parser.add_argument("--irodori-v5-pdd-model-precision", default="fp32")
+    parser.add_argument("--irodori-v5-pdd-codec-precision", default="fp32")
+    parser.add_argument(
+        "--irodori-v5-pdd-decoder", default="none", choices=["none", "w768-48k", "w384-48k"]
+    )
+    parser.add_argument(
+        "--irodori-v5-pdd-decoder-repo",
+        default="dena-ai/Semantic-DACVAE-Japanese-32dim-Distilled-Decoder",
+    )
+    parser.add_argument("--irodori-v5-pdd-prompt-wav", default="")
+    parser.add_argument(
+        "--irodori-v5-pdd-default-voice", default="default", choices=["default", "clone"]
+    )
+    parser.add_argument("--irodori-v5-pdd-voice-caption", default="")
+    parser.add_argument("--irodori-v5-pdd-default-instructions", default="")
+    parser.add_argument(
         "--irodori-anime-hf-checkpoint",
         default="phasefield-audio/Irodori-TTS-v4.1-Anime",
     )
@@ -517,6 +538,16 @@ def main():
         irodori_v5_default_voice=args.irodori_v5_default_voice,
         irodori_v5_voice_caption=args.irodori_v5_voice_caption,
         irodori_v5_default_instructions=args.irodori_v5_default_instructions,
+        irodori_v5_pdd_hf_checkpoint=args.irodori_v5_pdd_hf_checkpoint,
+        irodori_v5_pdd_codec_repo=args.irodori_v5_pdd_codec_repo,
+        irodori_v5_pdd_model_precision=args.irodori_v5_pdd_model_precision,
+        irodori_v5_pdd_codec_precision=args.irodori_v5_pdd_codec_precision,
+        irodori_v5_pdd_decoder=args.irodori_v5_pdd_decoder,
+        irodori_v5_pdd_decoder_repo=args.irodori_v5_pdd_decoder_repo,
+        irodori_v5_pdd_prompt_wav=args.irodori_v5_pdd_prompt_wav,
+        irodori_v5_pdd_default_voice=args.irodori_v5_pdd_default_voice,
+        irodori_v5_pdd_voice_caption=args.irodori_v5_pdd_voice_caption,
+        irodori_v5_pdd_default_instructions=args.irodori_v5_pdd_default_instructions,
         irodori_anime_hf_checkpoint=args.irodori_anime_hf_checkpoint,
         irodori_anime_codec_repo=args.irodori_anime_codec_repo,
         irodori_anime_model_precision=args.irodori_anime_model_precision,

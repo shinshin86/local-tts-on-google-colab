@@ -21,6 +21,7 @@ Supported engines:
 | Irodori-TTS-Lite | Works (GPU required, ~1GB VRAM, int4-quantized) | Japanese | OK |
 | Irodori-TTS-MF | Works on L4 (GPU required, 4-step generation) | Japanese | OK |
 | Irodori-TTS-v5 | Works on T4 (GPU required; official v5-Small, 1.19B; ~7.5 GiB VRAM observed) | Japanese | OK |
+| Irodori-TTS-v5-PDD | Colab verification pending (GPU required; DeNA's 4/2-step distillation of v5-Small) | Japanese | OK |
 | Piper | Works | English (default) / multilingual | Not with defaults (default voice is research-only) |
 | Piper-Plus | Works | Japanese / English / Chinese and 6 languages | OK |
 | Qwen3-TTS | Works (GPU required) | Japanese / English / Chinese and 10 languages | OK |
@@ -145,7 +146,7 @@ REPO_URL = "https://github.com/shinshin86/local-tts-on-google-colab.git"  #@para
 REPO_REF = "main"  #@param {type:"string"}
 WORKDIR = "/content/local-tts-on-google-colab"  #@param {type:"string"}
 
-ENGINE = "Kokoro"  #@param ["ACE-Music-V1-Flash", "Audio8-TTS", "Bark", "Breeze-TTS-2", "ChatTTS", "Chatterbox", "CosyVoice2", "CosyVoice3", "CSM-1B", "Dia", "dots.tts", "drama3-small", "DramaBox", "F5-TTS", "FireRedTTS2", "Fish-Speech", "GPT-SoVITS", "Higgs-Audio-v2", "Higgs-Audio-v3", "IndexTTS2", "IndexTTS-2.5", "Irodori-TTS", "Irodori-TTS-Anime", "Irodori-TTS-Large", "Irodori-TTS-Lite", "Irodori-TTS-MF", "Irodori-TTS-v5", "KittenTTS", "KittenTTS-2", "Kokoro", "Kokoro-ONNX", "Kyutai-TTS", "LFM2.5-Audio-JP", "Magpie-TTS", "MaskGCT", "MeloTTS", "Ming-omni-TTS", "MioTTS", "MisoTTS", "MOSS-TTS-Nano", "MOSS-TTS-v1.5", "MOSS-TTS-Local-v1.5", "NeuTTS", "OmniVoice", "OpenVoice-V2", "Orpheus-TTS", "OuteTTS", "Phonon", "Piper", "Piper-Plus", "Pocket-TTS", "Qwen3-TTS", "Sarashina-TTS", "Scenema", "Sine-Wave-TTS", "Spark-TTS", "speech.cpp", "Style-Bert-VITS2", "StyleTTS2", "Supertonic", "TinyTTS", "tiny-voca", "VibeVoice-Realtime", "VoxCPM2", "Voxtral-TTS", "Vyvo-Multilingual", "ZeroTTS", "Zonos", "ZONOS2", "ZONOS3-Mini"]
+ENGINE = "Kokoro"  #@param ["ACE-Music-V1-Flash", "Audio8-TTS", "Bark", "Breeze-TTS-2", "ChatTTS", "Chatterbox", "CosyVoice2", "CosyVoice3", "CSM-1B", "Dia", "dots.tts", "drama3-small", "DramaBox", "F5-TTS", "FireRedTTS2", "Fish-Speech", "GPT-SoVITS", "Higgs-Audio-v2", "Higgs-Audio-v3", "IndexTTS2", "IndexTTS-2.5", "Irodori-TTS", "Irodori-TTS-Anime", "Irodori-TTS-Large", "Irodori-TTS-Lite", "Irodori-TTS-MF", "Irodori-TTS-v5", "Irodori-TTS-v5-PDD", "KittenTTS", "KittenTTS-2", "Kokoro", "Kokoro-ONNX", "Kyutai-TTS", "LFM2.5-Audio-JP", "Magpie-TTS", "MaskGCT", "MeloTTS", "Ming-omni-TTS", "MioTTS", "MisoTTS", "MOSS-TTS-Nano", "MOSS-TTS-v1.5", "MOSS-TTS-Local-v1.5", "NeuTTS", "OmniVoice", "OpenVoice-V2", "Orpheus-TTS", "OuteTTS", "Phonon", "Piper", "Piper-Plus", "Pocket-TTS", "Qwen3-TTS", "Sarashina-TTS", "Scenema", "Sine-Wave-TTS", "Spark-TTS", "speech.cpp", "Style-Bert-VITS2", "StyleTTS2", "Supertonic", "TinyTTS", "tiny-voca", "VibeVoice-Realtime", "VoxCPM2", "Voxtral-TTS", "Vyvo-Multilingual", "ZeroTTS", "Zonos", "ZONOS2", "ZONOS3-Mini"]
 EXPOSE_PUBLIC_URL = True  #@param {type:"boolean"}
 TEST_TEXT = "こんにちは。これは OpenAI 互換 TTS の動作確認です。"  #@param {type:"string"}
 TEST_SPEED = 1.0  #@param {type:"number"}
@@ -259,6 +260,22 @@ IRODORI_V5_PROMPT_WAV = ""  #@param {type:"string"}
 IRODORI_V5_DEFAULT_VOICE = "default"  #@param ["default", "clone"]
 IRODORI_V5_VOICE_CAPTION = ""  #@param {type:"string"}
 IRODORI_V5_DEFAULT_INSTRUCTIONS = ""  #@param {type:"string"}
+
+#@markdown ---
+#@markdown Irodori-TTS-v5-PDD (DeNA's few-step distillation of v5-Small, GPU required)
+#@markdown - `dena-ai/Irodori-TTS-v5-Small-PDD-4step` (default) or `dena-ai/Irodori-TTS-v5-Small-PDD-2step` (faster, slightly lower quality). The step count is read from the checkpoint.
+#@markdown - Same inputs as Irodori-TTS-v5: `voice="default"` + Voice caption, `voice="clone"` with `IRODORI_V5_PDD_PROMPT_WAV`, `instructions` as the Style caption, tags in `input`.
+#@markdown - `IRODORI_V5_PDD_DECODER`: `none` keeps the original codec decoder; `w768-48k` / `w384-48k` use DeNA's distilled decoders (faster decode; trained on v4.1 output, not evaluated with v5 by the publisher).
+#@markdown - License: MIT for code, PDD weights, codec and distilled decoders. SilentCipher watermarking and the model card's ethical-use restrictions remain in effect.
+IRODORI_V5_PDD_HF_CHECKPOINT = "dena-ai/Irodori-TTS-v5-Small-PDD-4step"  #@param {type:"string"}
+IRODORI_V5_PDD_CODEC_REPO = "Aratako/Semantic-DACVAE-Japanese-32dim"  #@param {type:"string"}
+IRODORI_V5_PDD_MODEL_PRECISION = "fp32"  #@param ["fp32", "bf16"]
+IRODORI_V5_PDD_CODEC_PRECISION = "fp32"  #@param ["fp32", "bf16"]
+IRODORI_V5_PDD_DECODER = "none"  #@param ["none", "w768-48k", "w384-48k"]
+IRODORI_V5_PDD_PROMPT_WAV = ""  #@param {type:"string"}
+IRODORI_V5_PDD_DEFAULT_VOICE = "default"  #@param ["default", "clone"]
+IRODORI_V5_PDD_VOICE_CAPTION = ""  #@param {type:"string"}
+IRODORI_V5_PDD_DEFAULT_INSTRUCTIONS = ""  #@param {type:"string"}
 
 #@markdown ---
 #@markdown Irodori-TTS-Anime (third-party fine-tune, GPU required)
@@ -1061,6 +1078,24 @@ def build_bootstrap_command(workdir: Path) -> list[str]:
         IRODORI_V5_VOICE_CAPTION,
         "--irodori-v5-default-instructions",
         IRODORI_V5_DEFAULT_INSTRUCTIONS,
+        "--irodori-v5-pdd-hf-checkpoint",
+        IRODORI_V5_PDD_HF_CHECKPOINT,
+        "--irodori-v5-pdd-codec-repo",
+        IRODORI_V5_PDD_CODEC_REPO,
+        "--irodori-v5-pdd-model-precision",
+        IRODORI_V5_PDD_MODEL_PRECISION,
+        "--irodori-v5-pdd-codec-precision",
+        IRODORI_V5_PDD_CODEC_PRECISION,
+        "--irodori-v5-pdd-decoder",
+        IRODORI_V5_PDD_DECODER,
+        "--irodori-v5-pdd-prompt-wav",
+        IRODORI_V5_PDD_PROMPT_WAV,
+        "--irodori-v5-pdd-default-voice",
+        IRODORI_V5_PDD_DEFAULT_VOICE,
+        "--irodori-v5-pdd-voice-caption",
+        IRODORI_V5_PDD_VOICE_CAPTION,
+        "--irodori-v5-pdd-default-instructions",
+        IRODORI_V5_PDD_DEFAULT_INSTRUCTIONS,
         "--irodori-anime-hf-checkpoint",
         IRODORI_ANIME_HF_CHECKPOINT,
         "--irodori-anime-codec-repo",
@@ -1928,6 +1963,24 @@ Guidance scales use the upstream defaults (text 3, reference 5, Voice 3, Style 5
 
 The default configuration was verified end to end on a Colab Tesla T4 runtime through a public `trycloudflare` endpoint. Plain TTS, tagged text, Voice Design with a Style caption, `speed=1.5` (5.24 s → 3.48 s), Voice Clone, and Clone with a Style caption all returned HTTP 200 with valid 48 kHz mono WAV files, and Whisper transcripts matched the input text without the tags being read aloud. Unconfigured `clone`, an unknown voice, and `clone` combined with `voice_caption` returned HTTP 400. Requests took about 4–10 seconds after the model was loaded, and GPU memory usage was about 7.5 GiB. The clone reference was an original synthetic voice produced by Voice Design; no real person's voice was used.
 
+### Irodori-TTS-v5-PDD
+
+A few-step version of Irodori-TTS v5-Small published by DeNA: [`dena-ai/Irodori-TTS-v5-Small-PDD-4step`](https://huggingface.co/dena-ai/Irodori-TTS-v5-Small-PDD-4step) (default) and [`dena-ai/Irodori-TTS-v5-Small-PDD-2step`](https://huggingface.co/dena-ai/Irodori-TTS-v5-Small-PDD-2step). Only the DiT was distilled with [Parallel Decoding Distillation](https://arxiv.org/abs/2607.26004); the text/caption encoders, duration predictor, and codec are the v5-Small ones. Classifier-free guidance is distilled into the weights, so each step is a single forward pass. The publisher reports, on an RTX 6000 Ada, end-to-end times 3.8–5.6x (4-step) and 4.5–7.4x (2-step) shorter than the 40-step original, with reading accuracy close to the original (target CER 4.57% / 4.70% vs. 4.53%) and slightly lower speaker similarity. See the [DeNA engineering blog post](https://engineering.dena.com/blog/2026/12/irodori-tts-pdd-distillation/).
+
+The upstream runtime has no PDD sampler, so this engine follows the model card: it pins [Aratako/Irodori-TTS](https://github.com/Aratako/Irodori-TTS) to the revision the card was tested with (`671c62b`), replaces the DiT class with one whose output layer has one velocity head per step, and replaces the Euler sampler with the PDD sampler. The step count is read from the checkpoint (4 or 2). `num_steps` and guidance scales are not used.
+
+The OpenAI request mapping is the same as `Irodori-TTS-v5` (`voice="default"` with an optional Voice caption, `voice="clone"` with `IRODORI_V5_PDD_PROMPT_WAV`, `instructions` as the Style caption, tags in `input`, `speed`, `seed`). `GET /v1/pdd` reports the loaded checkpoint, step count, and decoder.
+
+`IRODORI_V5_PDD_DECODER` optionally replaces the codec decoder with one of DeNA's [distilled decoders](https://huggingface.co/dena-ai/Semantic-DACVAE-Japanese-32dim-Distilled-Decoder) ([blog post](https://engineering.dena.com/blog/2026/12/irodori-decoder-distill/)):
+
+- `none` (default): the original Semantic-DACVAE decoder.
+- `w768-48k`: 19.1M parameters, about 1/4 of the original decoder's compute; UTMOS on par with the original.
+- `w384-48k`: 6.2M parameters, about 1/16 of the compute; UTMOS about 0.07 lower.
+
+The 24 kHz variants are not offered because the runtime outputs 48 kHz. The distilled decoders were trained and evaluated only on latents from Irodori-TTS v4.1-Small; the publisher has not evaluated them with v5 latents, so listen to the output before relying on them. The decoder matters most with few-step models: the publisher reports a 30–41% shorter end-to-end time for a 4-step model and only 4–6% for the 40-step original.
+
+The upstream runtime applies the SilentCipher watermark after decoding, including with a distilled decoder, and this wrapper does not disable it. Code, PDD weights, codec, and distilled decoders are MIT-licensed (the codec is derived from `facebook/dacvae-watermarked`, Apache-2.0). The model cards prohibit impersonating real people without consent, deepfakes, and misinformation.
+
 ### Irodori-TTS-Lite
 
 An int4-quantized inference runtime for Irodori-TTS using [kizuna-intelligence/Irodori-TTS-Lite](https://github.com/kizuna-intelligence/Irodori-TTS-Lite). The runtime monkey-patches `irodori_tts.inference_runtime.InferenceRuntime.from_key` so the standard Irodori-TTS pipeline can load 4-bit safetensors with a Triton `FusedInt4Linear` kernel. End-to-end peak VRAM is ~1 GB (vs. ~2 GB for the fp32 path) at essentially unchanged audio quality.
@@ -2749,6 +2802,7 @@ The license for each engine is as follows. When using them, always check each pr
 | Irodori-TTS-Lite | MIT | MIT (`kizuna-intelligence/Irodori-TTS-Lite-int4`, `kizuna-intelligence/Irodori-TTS-500M-v3-int4`) | OK | int4-quantized runtime over Irodori-TTS. Triton kernel requires Linux + CUDA. `fused_int4_linear.py` vendored from OneCompression (Fujitsu Ltd., MIT) |
 | Irodori-TTS-MF | MIT (Aratako/Irodori-TTS) | MIT (`Aratako/Irodori-TTS-v4.1-Small-MF`) | OK | Official faster v4.1-Small variant; normally uses four generation steps. Ethical restrictions and SilentCipher watermarking remain in effect |
 | Irodori-TTS-v5 | MIT (Aratako/Irodori-TTS) | MIT (`Aratako/Irodori-TTS-v5-Small`, `Aratako/Irodori-TTS-v5-Small-Quantized`; codec `Aratako/Semantic-DACVAE-Japanese-32dim` MIT) | OK | Model card prohibits impersonation without consent, deepfakes, and misinformation. SilentCipher watermarking remains in effect |
+| Irodori-TTS-v5-PDD | MIT (Aratako/Irodori-TTS) | MIT (`dena-ai/Irodori-TTS-v5-Small-PDD-4step`, `dena-ai/Irodori-TTS-v5-Small-PDD-2step`; distilled decoders `dena-ai/Semantic-DACVAE-Japanese-32dim-Distilled-Decoder` MIT, with the Apache-2.0 text of `facebook/dacvae-watermarked`; codec `Aratako/Semantic-DACVAE-Japanese-32dim` MIT) | OK | Distilled from MIT-licensed v5-Small by DeNA. Model cards prohibit impersonation without consent, deepfakes, and misinformation. SilentCipher watermarking remains in effect |
 | Piper | GPL-3.0 | MIT | Caution | The default voice `en_US-lessac-medium` is trained on the Blizzard 2013 dataset (Lessac Technologies), which is research-only and prohibits commercial use |
 | Piper-Plus | MIT | MIT | OK | |
 | Qwen3-TTS | Apache 2.0 | Apache 2.0 | OK | |
@@ -2881,6 +2935,10 @@ This repository itself is intended for short-term operational verification and t
   https://huggingface.co/Aratako/Irodori-TTS-v5-Small
 - Irodori-TTS v5-Small quantized weights
   https://huggingface.co/Aratako/Irodori-TTS-v5-Small-Quantized
+- Irodori-TTS v5-Small PDD distilled weights (DeNA)
+  https://huggingface.co/collections/dena-ai/irodori-tts-distill
+- Semantic-DACVAE-Japanese-32dim distilled decoders (DeNA)
+  https://huggingface.co/dena-ai/Semantic-DACVAE-Japanese-32dim-Distilled-Decoder
 - ZeroTTS
   https://github.com/zeroweight-ai/ZeroTTS
 - ZeroTTS weights
