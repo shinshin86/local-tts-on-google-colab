@@ -96,8 +96,11 @@ exercised on the developer's local machine.
      is built around — local-only validation does not count).
    - Capture failures (logs, stack traces, OOM messages) before iterating.
 9. **Open a PR** with an English title and body summarizing the new engine,
-   its license, and the Colab verification result. Always link the trycloudflare
-   verification.
+   its license, and the Colab verification result. State that the endpoint was
+   exercised through the public trycloudflare URL and what it returned (status,
+   audio format, timings), but do not paste the URL itself: quick-tunnel URLs
+   stop working once the runtime is gone and are internal test details, not
+   something reviewers can use.
 
 ## Conventions
 
