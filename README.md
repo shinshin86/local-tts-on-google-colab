@@ -21,7 +21,7 @@ Supported engines:
 | Irodori-TTS-Lite | Works (GPU required, ~1GB VRAM, int4-quantized) | Japanese | OK |
 | Irodori-TTS-MF | Works on L4 (GPU required, 4-step generation) | Japanese | OK |
 | Irodori-TTS-v5 | Works on T4 (GPU required; official v5-Small, 1.19B; ~7.5 GiB VRAM observed) | Japanese | OK |
-| Irodori-TTS-v5-PDD | Colab verification pending (GPU required; DeNA's 4/2-step distillation of v5-Small) | Japanese | OK |
+| Irodori-TTS-v5-PDD | Works on T4 (GPU required; DeNA's 4/2-step distillation of v5-Small; ~7.4 GiB VRAM observed) | Japanese | OK |
 | Piper | Works | English (default) / multilingual | Not with defaults (default voice is research-only) |
 | Piper-Plus | Works | Japanese / English / Chinese and 6 languages | OK |
 | Qwen3-TTS | Works (GPU required) | Japanese / English / Chinese and 10 languages | OK |
@@ -1980,6 +1980,19 @@ The OpenAI request mapping is the same as `Irodori-TTS-v5` (`voice="default"` wi
 The 24 kHz variants are not offered because the runtime outputs 48 kHz. The distilled decoders were trained and evaluated only on latents from Irodori-TTS v4.1-Small; the publisher has not evaluated them with v5 latents, so listen to the output before relying on them. The decoder matters most with few-step models: the publisher reports a 30–41% shorter end-to-end time for a 4-step model and only 4–6% for the 40-step original.
 
 The upstream runtime applies the SilentCipher watermark after decoding, including with a distilled decoder, and this wrapper does not disable it. Code, PDD weights, codec, and distilled decoders are MIT-licensed (the codec is derived from `facebook/dacvae-watermarked`, Apache-2.0). The model cards prohibit impersonating real people without consent, deepfakes, and misinformation.
+
+Verified on a Colab Tesla T4 runtime (FP32) through public `trycloudflare` endpoints: every configuration below returned HTTP 200 with a 48 kHz mono WAV, Voice Design with a female Voice caption, a Style caption with tags, and `<whisper>` all worked, and `voice="clone"` without a reference returned HTTP 400. Whisper transcripts matched the input text for every configuration. Server-side time per request (median of 3, same Voice caption and seed) for a 5.7 s and a 15.5 s utterance:
+
+| Configuration | 5.7 s | 15.5 s |
+|---|---|---|
+| `Irodori-TTS-v5` (40 steps, for comparison) | 3.33 s | 9.04 s |
+| PDD 4-step, `none` | 0.75 s | 1.64 s |
+| PDD 4-step, `w768-48k` | 0.53 s | 1.11 s |
+| PDD 4-step, `w384-48k` | 0.50 s | 0.99 s |
+| PDD 2-step, `none` | 0.63 s | 1.35 s |
+| PDD 2-step, `w384-48k` | 0.41 s | 0.80 s |
+
+GPU memory in use was about 7.2–7.5 GiB. Over the public URL, transferring the WAV took most of the request time (about 6 s and 14 s for these lengths), so the gap between configurations is smaller from a remote client.
 
 ### Irodori-TTS-Lite
 

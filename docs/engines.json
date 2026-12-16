@@ -1932,8 +1932,8 @@
     {
       "id": "Irodori-TTS-v5-PDD",
       "title": "Irodori-TTS-v5-PDD (DeNA's few-step distillation of v5-Small, GPU required)",
-      "status": "Colab verification pending (GPU required; DeNA's 4/2-step distillation of v5-Small)",
-      "status_ja": "Colab 動作確認待ち（GPU 必須、DeNA による v5-Small の 4/2 ステップ蒸留版）",
+      "status": "Works on T4 (GPU required; DeNA's 4/2-step distillation of v5-Small; ~7.4 GiB VRAM observed)",
+      "status_ja": "T4 で動作確認済み（GPU 必須、DeNA による v5-Small の 4/2 ステップ蒸留版、VRAM 約7.4GiB）",
       "languages": "Japanese",
       "languages_ja": "日本語",
       "description": "A few-step version of Irodori-TTS v5-Small published by DeNA: [`dena-ai/Irodori-TTS-v5-Small-PDD-4step`](https://huggingface.co/dena-ai/Irodori-TTS-v5-Small-PDD-4step) (default) and [`dena-ai/Irodori-TTS-v5-Small-PDD-2step`](https://huggingface.co/dena-ai/Irodori-TTS-v5-Small-PDD-2step). Only the DiT was distilled with [Parallel Decoding Distillation](https://arxiv.org/abs/2607.26004); the text/caption encoders, duration predictor, and codec are the v5-Small ones. Classifier-free guidance is distilled into the weights, so each step is a single forward pass. The publisher reports, on an RTX 6000 Ada, end-to-end times 3.8–5.6x (4-step) and 4.5–7.4x (2-step) shorter than the 40-step original, with reading accuracy close to the original (target CER 4.57% / 4.70% vs. 4.53%) and slightly lower speaker similarity. See the [DeNA engineering blog post](https://engineering.dena.com/blog/2026/12/irodori-tts-pdd-distillation/).",

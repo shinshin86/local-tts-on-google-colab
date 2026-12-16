@@ -21,7 +21,7 @@ Google Colab 上で選択したローカル TTS を一時的に OpenAI 互換 `/
 | Irodori-TTS-Lite | 動作OK（GPU 必須、VRAM ~1GB、int4 量子化） | 日本語 | OK |
 | Irodori-TTS-MF | L4 で動作確認済み（GPU 必須、通常 4 回の高速生成） | 日本語 | OK |
 | Irodori-TTS-v5 | T4 で動作確認済み（GPU 必須、公式 v5-Small・約11.9億パラメータ、VRAM 約7.5GiB） | 日本語 | OK |
-| Irodori-TTS-v5-PDD | Colab 動作確認待ち（GPU 必須、DeNA による v5-Small の 4/2 ステップ蒸留版） | 日本語 | OK |
+| Irodori-TTS-v5-PDD | T4 で動作確認済み（GPU 必須、DeNA による v5-Small の 4/2 ステップ蒸留版、VRAM 約7.4GiB） | 日本語 | OK |
 | Piper | 動作OK | 英語（デフォルト）/ 多言語 | 既定は不可（既定音声が研究用途のみ） |
 | Piper-Plus | 動作OK | 日本語 / 英語 / 中国語 他 6言語 | OK |
 | Qwen3-TTS | 動作OK (GPU必須) | 日本語 / 英語 / 中国語 他 10言語 | OK |
@@ -1981,6 +1981,19 @@ OpenAI リクエストの対応は `Irodori-TTS-v5` と同じです（`voice="de
 ランタイムの出力が 48kHz 固定のため、24kHz 版は選べません。蒸留 decoder の学習と評価には Irodori-TTS v4.1-Small の潜在表現だけが使われており、v5 との組み合わせは配布元で評価されていません。使う前に出力を聴いて確認してください。decoder の差し替えによる短縮は少ステップのモデルほど大きく、配布元の計測では 4ステップのモデルで TTS 全体が 30〜41% 短くなる一方、40ステップの元モデルでは 4〜6% にとどまります。
 
 蒸留 decoder を使う場合も、上流ランタイムはデコード後に SilentCipher ウォーターマークを適用し、ラッパー側では無効化しません。コード、PDD 重み、コーデック、蒸留 decoder はいずれも MIT です（コーデックは Apache-2.0 の `facebook/dacvae-watermarked` が元になっています）。モデルカードは、本人の同意がない声の模倣、ディープフェイク、誤情報への利用を禁じています。
+
+Colab の Tesla T4（FP32）で、`trycloudflare` の公開 URL 経由で動作を確認しました。下表のすべての構成で HTTP 200 と 48kHz モノラル WAV が返り、女性の声を指定した Voice caption による Voice Design、タグ付きの Style caption、`<whisper>` も動きました。参照音声なしの `voice="clone"` は HTTP 400 になります。Whisper による書き起こしは、どの構成でも入力文と一致しました。同じ Voice caption と seed で、5.7秒と15.5秒の発話を生成したときのサーバー側の処理時間（3回の中央値）は次のとおりです。
+
+| 構成 | 5.7秒 | 15.5秒 |
+|---|---|---|
+| `Irodori-TTS-v5`（40ステップ、比較用） | 3.33秒 | 9.04秒 |
+| PDD 4ステップ、`none` | 0.75秒 | 1.64秒 |
+| PDD 4ステップ、`w768-48k` | 0.53秒 | 1.11秒 |
+| PDD 4ステップ、`w384-48k` | 0.50秒 | 0.99秒 |
+| PDD 2ステップ、`none` | 0.63秒 | 1.35秒 |
+| PDD 2ステップ、`w384-48k` | 0.41秒 | 0.80秒 |
+
+GPU メモリの使用量は約7.2〜7.5GiB でした。公開 URL 経由ではリクエスト時間の大半が WAV の転送で（この長さでそれぞれ約6秒と約14秒）、リモートから使う場合の構成間の差はこの表より小さくなります。
 
 ### Irodori-TTS-Lite
 
