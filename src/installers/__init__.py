@@ -56,6 +56,7 @@ from .orpheus import install as install_orpheus
 from .outetts import install as install_outetts
 from .piper import install as install_piper
 from .piper_plus import install as install_piper_plus
+from .pokka import install as install_pokka
 from .pocket_tts import install as install_pocket_tts
 from .phonon import install as install_phonon
 from .sarashina_tts import install as install_sarashina_tts
@@ -138,6 +139,7 @@ INSTALLERS = {
     "Supertonic": install_supertonic,
     "Piper": install_piper,
     "Piper-Plus": install_piper_plus,
+    "Pokka": install_pokka,
     "Pocket-TTS": install_pocket_tts,
     "Phonon": install_phonon,
     "LongTail-TTS": install_longtail_tts,

@@ -88,6 +88,8 @@ def resolve_selected_voice(settings: Settings) -> str:
         return settings.indextts25_default_voice
     if settings.engine == "Kyutai-TTS":
         return settings.kyutai_default_voice
+    if settings.engine == "Pokka":
+        return settings.pokka_default_voice
     if settings.engine == "Pocket-TTS":
         return settings.pocket_default_voice
     if settings.engine == "Phonon":
@@ -503,6 +505,11 @@ def print_engine_voice_hints(settings: Settings):
         print("対応言語: 英語 / フランス語のみ（日本語非対応）。")
         print("注意: GPU 推奨（VRAM ~6GB）。Python 3.10+。")
         print("ライセンス: コードは MIT (Python) / Apache 2.0 (Rust)、重みは CC-BY-4.0。")
+    elif settings.engine == "Pokka":
+        print(f"Pokka ({settings.pokka_variant}) CPU / 言語: {settings.pokka_language} / voice: {settings.pokka_default_voice}")
+        print("Pokka は25言語・40話者、Mini は15言語・30話者。日本語は ja / ja-f。")
+        print("clone は使用許可のある WAV を POKKA_PROMPT_WAV に指定してください。")
+        print("本体は Apache-2.0、Mimi は CC-BY-4.0。各話者の条件は docs/voice-attribution.md を確認してください。")
     elif settings.engine == "Pocket-TTS":
         print("Pocket TTS は Kyutai の超軽量 CPU TTS です（100M パラメータ、~6x realtime on M4）。")
         print(f"language: {settings.pocket_language}")

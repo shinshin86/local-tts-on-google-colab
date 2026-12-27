@@ -80,6 +80,7 @@
       "Piper",
       "Piper-Plus",
       "Pocket-TTS",
+      "Pokka",
       "Qwen3-TTS",
       "Sarashina-TTS",
       "Scenema",
@@ -3948,6 +3949,126 @@
             "clone"
           ],
           "flag": "--pocket-default-voice"
+        }
+      ]
+    },
+    {
+      "id": "Pokka",
+      "title": "Pokka (CPU, 25 languages / 40 voices, Mini 15 / 30)",
+      "status": "Colab verification pending",
+      "status_ja": "Colab 動作確認待ち",
+      "languages": "25 languages including Japanese (15 for Mini)",
+      "languages_ja": "日本語を含む25言語（Mini は15言語）",
+      "description": "[Pokka](https://huggingface.co/bgub/pokka/blob/b446ce463298e0b45565b8885c6ab5d74b5e141e/README.md) runs on CPU with 25 languages and 40 built-in voices. Set `POKKA_VARIANT` to `pokka` (default) or `mini` (15 languages, 30 voices). Both support Japanese with `ja` (male, default) and `ja-f` (female).",
+      "description_ja": "[Pokka](https://huggingface.co/bgub/pokka/blob/b446ce463298e0b45565b8885c6ab5d74b5e141e/README.md) は CPU で動作し、25言語・40話者に対応しています。`POKKA_VARIANT` で `pokka`（既定）と `mini`（15言語・30話者）を選べます。日本語はどちらも `ja`（男性・既定）と `ja-f`（女性）を使えます。",
+      "notes": [
+        "- Apache-2.0 code and weights. Kyutai Mimi: CC-BY-4.0. Check [voice credits](https://huggingface.co/bgub/pokka/blob/b446ce463298e0b45565b8885c6ab5d74b5e141e/docs/voice-attribution.md).",
+        "- Both support Japanese (ja, ja-f). For clone, supply a local WAV you have permission to use (3–5 seconds).",
+        "- The last 10 language and voice options (tr through bn) require the full pokka variant."
+      ],
+      "notes_ja": [
+        "- ライセンス: コードは Apache-2.0、モデル重みは Apache-2.0。商用利用: 条件付き。 備考: Kyutai Mimi は CC-BY-4.0。内蔵話者は個別の条件あり"
+      ],
+      "prefix": "POKKA",
+      "params": [
+        {
+          "name": "POKKA_VARIANT",
+          "default": "pokka",
+          "type": "select",
+          "options": [
+            "pokka",
+            "mini"
+          ],
+          "flag": "--pokka-variant"
+        },
+        {
+          "name": "POKKA_LANGUAGE",
+          "default": "ja",
+          "type": "select",
+          "options": [
+            "ja",
+            "en",
+            "fr",
+            "de",
+            "es",
+            "it",
+            "pt",
+            "ru",
+            "ar",
+            "zh",
+            "ko",
+            "hi",
+            "cs",
+            "uk",
+            "fa",
+            "tr",
+            "id",
+            "pl",
+            "nl",
+            "vi",
+            "yue",
+            "sv",
+            "ur",
+            "th",
+            "bn"
+          ],
+          "flag": "--pokka-language"
+        },
+        {
+          "name": "POKKA_DEFAULT_VOICE",
+          "default": "default",
+          "type": "select",
+          "options": [
+            "default",
+            "clone",
+            "en-us-f",
+            "en-us-f2",
+            "en-us-m",
+            "en-us-m2",
+            "en-gb-m",
+            "en-gb-f",
+            "en-gb-m2",
+            "en-gb-m3",
+            "en-au-m",
+            "en-intl-f",
+            "en-intl-m",
+            "fr",
+            "de",
+            "es",
+            "es-m",
+            "it",
+            "pt",
+            "ru",
+            "ru-f",
+            "ar",
+            "zh",
+            "ja",
+            "ja-f",
+            "ko",
+            "ko-f",
+            "hi",
+            "hi-m",
+            "cs",
+            "uk",
+            "fa",
+            "tr",
+            "id",
+            "pl",
+            "nl",
+            "vi",
+            "yue",
+            "sv",
+            "ur",
+            "th",
+            "bn"
+          ],
+          "flag": "--pokka-default-voice"
+        },
+        {
+          "name": "POKKA_PROMPT_WAV",
+          "default": "",
+          "type": "string",
+          "flag": "--pokka-prompt-wav"
         }
       ]
     },

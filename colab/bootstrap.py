@@ -129,6 +129,10 @@ def parse_args():
     )
     parser.add_argument("--kyutai-prompt-wav", default="")
     parser.add_argument("--kyutai-default-voice", default="default")
+    parser.add_argument("--pokka-variant", default="pokka", choices=["pokka", "mini"])
+    parser.add_argument("--pokka-language", default="ja", choices=["ja", "en", "fr", "de", "es", "it", "pt", "ru", "ar", "zh", "ko", "hi", "cs", "uk", "fa", "tr", "id", "pl", "nl", "vi", "yue", "sv", "ur", "th", "bn"])
+    parser.add_argument("--pokka-default-voice", default="default", choices=["default", "clone", "en-us-f", "en-us-f2", "en-us-m", "en-us-m2", "en-gb-m", "en-gb-f", "en-gb-m2", "en-gb-m3", "en-au-m", "en-intl-f", "en-intl-m", "fr", "de", "es", "es-m", "it", "pt", "ru", "ru-f", "ar", "zh", "ja", "ja-f", "ko", "ko-f", "hi", "hi-m", "cs", "uk", "fa", "tr", "id", "pl", "nl", "vi", "yue", "sv", "ur", "th", "bn"])
+    parser.add_argument("--pokka-prompt-wav", default="")
     parser.add_argument("--pocket-language", default="english")
     parser.add_argument("--pocket-default-speaker", default="alba")
     parser.add_argument("--pocket-prompt-wav", default="")
@@ -593,6 +597,10 @@ def main():
         kyutai_voice=args.kyutai_voice,
         kyutai_prompt_wav=args.kyutai_prompt_wav,
         kyutai_default_voice=args.kyutai_default_voice,
+        pokka_variant=args.pokka_variant,
+        pokka_language=args.pokka_language,
+        pokka_default_voice=args.pokka_default_voice,
+        pokka_prompt_wav=args.pokka_prompt_wav,
         pocket_language=args.pocket_language,
         pocket_default_speaker=args.pocket_default_speaker,
         pocket_prompt_wav=args.pocket_prompt_wav,
