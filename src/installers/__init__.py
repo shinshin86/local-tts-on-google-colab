@@ -1,5 +1,6 @@
 from .ace_music_v1_flash import install as install_ace_music_v1_flash
 from .audio8_tts import install as install_audio8_tts
+from .awa_tts import install as install_awa_tts
 from .bark import install as install_bark
 from .breeze_tts2 import install as install_breeze_tts2
 from .chatterbox import install as install_chatterbox
@@ -85,6 +86,7 @@ from .zerotts import install as install_zerotts
 INSTALLERS = {
     "ACE-Music-V1-Flash": install_ace_music_v1_flash,
     "Audio8-TTS": install_audio8_tts,
+    "awa-tts": install_awa_tts,
     "Bark": install_bark,
     "Breeze-TTS-2": install_breeze_tts2,
     "ChatTTS": install_chattts,

@@ -34,6 +34,7 @@ Supported engines:
 | NeuTTS-Mini-1 | Colab verification pending | Japanese / English / French / German / Spanish / Portuguese / Italian / Korean / Chinese | Conditional (includes outputs, check terms at USD 1M annual revenue or above) |
 | NeuTTS | Works (CPU OK, voice cloning) | English / Spanish / German / French | Conditional (default Air OK; Nano below $5M revenue) |
 | TinyTTS | Works | English | OK |
+| awa-tts | Colab verification pending | Japanese | OK (Apache-2.0) |
 | chibi-tts | Verified in a Colab L4 runtime (CPU only, 0 GB VRAM) | Japanese | OK |
 | kome-tts | Verified in a Colab L4 runtime (CPU only, 0 GB VRAM) | Japanese | OK |
 | mame-tts | Verified in a Colab L4 runtime (CPU only, 0 GB VRAM) | Japanese / English | OK |
@@ -157,7 +158,7 @@ REPO_URL = "https://github.com/shinshin86/local-tts-on-google-colab.git"  #@para
 REPO_REF = "main"  #@param {type:"string"}
 WORKDIR = "/content/local-tts-on-google-colab"  #@param {type:"string"}
 
-ENGINE = "Kokoro"  #@param ["ACE-Music-V1-Flash", "Audio8-TTS", "Bark", "Breeze-TTS-2", "ChatTTS", "Chatterbox", "chibi-tts", "CosyVoice2", "CosyVoice3", "CSM-1B", "Dia", "dots.tts", "Drama-3-Japanese-v2", "drama3-small", "DramaBox", "F5-TTS", "FireRedTTS2", "Fish-Speech", "GPT-SoVITS", "Higgs-Audio-v2", "Higgs-Audio-v3", "IndexTTS2", "IndexTTS-2.5", "Irodori-TTS", "Irodori-TTS-Anime", "Irodori-TTS-Large", "Irodori-TTS-Lite", "Irodori-TTS-MF", "Irodori-TTS-v5", "Irodori-TTS-v5-PDD", "KittenTTS", "KittenTTS-2", "KittenTTS-2-Mini", "Kokoro", "Kokoro-ONNX", "kome-tts", "Kyutai-TTS", "LFM2.5-Audio-JP", "LongTail-TTS", "Magpie-TTS", "mame-tts", "MaskGCT", "MeloTTS", "Ming-3.0-TTS", "Ming-omni-TTS", "MioTTS", "MisoTTS", "MOSS-TTS-Nano", "MOSS-TTS-v1.5", "MOSS-TTS-Local-v1.5", "NeuTTS-Mini-1", "NeuTTS", "OmniVoice", "OpenVoice-V2", "Orpheus-TTS", "OuteTTS", "Phonon", "Piper", "Piper-Plus", "Pocket-TTS", "Pokka", "Qwen3-TTS", "Sarashina-TTS", "Scenema", "Serifu-TTS", "Sine-Wave-TTS", "Spark-TTS", "speech.cpp", "Style-Bert-VITS2", "StyleTTS2", "Supertonic", "TinyTTS", "tiny-voca", "VibeVoice-Realtime", "VoxCPM2", "Voxtral-TTS", "VoXtream3", "Vyvo-Multilingual", "ZeroTTS", "Zonos", "ZONOS2", "ZONOS3-Mini"]
+ENGINE = "Kokoro"  #@param ["ACE-Music-V1-Flash", "Audio8-TTS", "awa-tts", "Bark", "Breeze-TTS-2", "ChatTTS", "Chatterbox", "chibi-tts", "CosyVoice2", "CosyVoice3", "CSM-1B", "Dia", "dots.tts", "Drama-3-Japanese-v2", "drama3-small", "DramaBox", "F5-TTS", "FireRedTTS2", "Fish-Speech", "GPT-SoVITS", "Higgs-Audio-v2", "Higgs-Audio-v3", "IndexTTS2", "IndexTTS-2.5", "Irodori-TTS", "Irodori-TTS-Anime", "Irodori-TTS-Large", "Irodori-TTS-Lite", "Irodori-TTS-MF", "Irodori-TTS-v5", "Irodori-TTS-v5-PDD", "KittenTTS", "KittenTTS-2", "KittenTTS-2-Mini", "Kokoro", "Kokoro-ONNX", "kome-tts", "Kyutai-TTS", "LFM2.5-Audio-JP", "LongTail-TTS", "Magpie-TTS", "mame-tts", "MaskGCT", "MeloTTS", "Ming-3.0-TTS", "Ming-omni-TTS", "MioTTS", "MisoTTS", "MOSS-TTS-Nano", "MOSS-TTS-v1.5", "MOSS-TTS-Local-v1.5", "NeuTTS-Mini-1", "NeuTTS", "OmniVoice", "OpenVoice-V2", "Orpheus-TTS", "OuteTTS", "Phonon", "Piper", "Piper-Plus", "Pocket-TTS", "Pokka", "Qwen3-TTS", "Sarashina-TTS", "Scenema", "Serifu-TTS", "Sine-Wave-TTS", "Spark-TTS", "speech.cpp", "Style-Bert-VITS2", "StyleTTS2", "Supertonic", "TinyTTS", "tiny-voca", "VibeVoice-Realtime", "VoxCPM2", "Voxtral-TTS", "VoXtream3", "Vyvo-Multilingual", "ZeroTTS", "Zonos", "ZONOS2", "ZONOS3-Mini"]
 EXPOSE_PUBLIC_URL = True  #@param {type:"boolean"}
 TEST_TEXT = "こんにちは。これは OpenAI 互換 TTS の動作確認です。"  #@param {type:"string"}
 TEST_SPEED = 1.0  #@param {type:"number"}
@@ -357,6 +358,14 @@ POCKET_DEFAULT_VOICE = "default"  #@param ["default", "clone"]
 PHONON_TEMPERATURE = 0.3  #@param {type:"number"}
 
 #@markdown ---
+#@markdown awa-tts (CPU, Japanese, 24 kHz mono WAV)
+#@markdown - Code and bundled models: Apache-2.0. Upstream does not identify the training audio.
+#@markdown - Only voice=default and speed=1.0. No voice cloning. Use punctuation for pauses.
+#@markdown - Up to 500 characters per request, with at most 127 consecutive Latin letters (ASCII or full-width).
+AWA_TTS_VOICE_MODEL = "awa-voice-2kb"  #@param ["awa-voice-2kb", "awa-voice-2kb-s1"]
+AWA_TTS_G2P_MODEL = "5kb"  #@param ["5kb", "6kb"]
+#@markdown ---
+
 #@markdown chibi-tts (CPU, Japanese)
 #@markdown - Voices (default first): base → yamato / mio, torano → torano, shitora → shitora / yamato / mio, ailog → あいろぐ.
 #@markdown - Leave the voice at `default` when switching models. Output is 24 kHz mono WAV. Code and weights are Apache-2.0.
@@ -1263,6 +1272,10 @@ def build_bootstrap_command(workdir: Path) -> list[str]:
         POCKET_DEFAULT_VOICE,
         "--phonon-temperature",
         str(PHONON_TEMPERATURE),
+        "--awa-tts-voice-model",
+        AWA_TTS_VOICE_MODEL,
+        "--awa-tts-g2p-model",
+        AWA_TTS_G2P_MODEL,
         "--chibi-tts-model",
         CHIBI_TTS_MODEL,
         "--chibi-tts-default-voice",
@@ -2295,6 +2308,17 @@ Default backbone: `neuphonic/neutts-air` (~360M params, English only, Apache 2.0
 
 An ultra-lightweight English TTS using [ecyht2/tiny-tts](https://github.com/ecyht2/tiny-tts). The model has only 1.6M parameters (~3.4 MB), no GPU required, and can synthesize speech at 53× real-time on CPU alone. Audio is output at 44.1 kHz. There is no voice switching. License: Apache 2.0.
 
+### awa-tts
+
+[awa-tts](https://github.com/sizumita/awa-tts/blob/af1a0b2173c25994cdaa5096a0d455ed5d60714e/README.md) synthesizes Japanese on CPU. The installer builds only `awa-g2p` (standalone) and `awa-tts` from a pinned revision and reuses the binaries for that revision. It tries Clang first, then g++ with C++20 and `-Oz` support. If needed, it installs Clang and build tools on Colab.
+
+- Choose `awa-voice-2kb` (default) or `awa-voice-2kb-s1` with `AWA_TTS_VOICE_MODEL`. Omit `voice` or use `default`. Voice cloning is unavailable. Output is 24 kHz mono WAV at `speed=1.0`.
+- `AWA_TTS_G2P_MODEL` selects `5kb` (default, 1,050 kanji) or `6kb` (1,200 kanji). Upstream reports 90.65% and 92.00% respectively for unseen sentences without defining the evaluation metric.
+- The [reading converter](https://github.com/sizumita/awa-tts/blob/af1a0b2173c25994cdaa5096a0d455ed5d60714e/src/awa_g2p.cpp) handles ASCII and full-width letters and digits. It converts letters to katakana and reads multi-digit numbers with a leading zero or more than 12 digits one digit at a time. Spaces and line breaks do not reliably produce pauses. Use Japanese punctuation for pauses and kana for unfamiliar kanji that might be skipped.
+- The [synthesizer](https://github.com/sizumita/awa-tts/blob/af1a0b2173c25994cdaa5096a0d455ed5d60714e/src/awa_tts.cpp) allocates buffers for the whole utterance. This API limits requests to 500 characters to bound memory use. It rejects runs of more than 127 ASCII or full-width Latin letters because the converter can truncate a word in its 128-byte buffer. NUL characters and text that produces no reading also return HTTP 400.
+
+The repository includes the code and models under [Apache-2.0](https://github.com/sizumita/awa-tts/blob/af1a0b2173c25994cdaa5096a0d455ed5d60714e/LICENSE). The upstream README credits kome-tts and chibi-tts as inspirations and does not identify the training audio.
+
 ### chibi-tts
 
 [chibi-tts](https://github.com/simulacra-inc/chibi-tts) synthesizes Japanese speech on CPU. It uses chibi-yomi for readings and pitch accents and returns 24 kHz mono WAV (16-bit PCM).
@@ -3188,6 +3212,7 @@ The license for each engine is as follows. When using them, always check each pr
 | NeuTTS-Mini-1 | NeuTTS Open License 1.1 | NeuTTS Open License 1.1 | Conditional | Check at USD 1M annual revenue or above. Includes outputs. Perth watermark |
 | NeuTTS | Apache 2.0 | Apache 2.0 (Air) / NeuTTS Open License 1.0 (Nano) | OK (Air) / Check terms (Nano) | Voice cloning. EN / ES / DE / FR |
 | TinyTTS | Apache 2.0 | Apache 2.0 | OK | |
+| awa-tts | Apache-2.0 | Apache-2.0 | OK | Japanese only. Training audio unspecified |
 | chibi-tts | Apache 2.0 ([chibi-tts](https://github.com/simulacra-inc/chibi-tts/blob/3434ee5d6ce0ce844a524ae7e73387c321b34867/LICENSE), [chibi-yomi](https://github.com/simulacra-inc/chibi-yomi/blob/14a55e047fb4457ca527c20e04637280786b8268/LICENSE)) | Apache 2.0 ([chibi-yomi](https://huggingface.co/simulacra-inc/chibi-yomi/blob/d76d99c3c193db5bdd3086cb1723e80fb70749fd/README.md), [chibi-tts](https://huggingface.co/simulacra-inc/chibi-tts/blob/f1d97065f3bd87586e2af41aef24e9acc8569c95/README.md), [torano](https://huggingface.co/tlano/chibi-tts-torano/blob/1e79e7cfd78126bb22f2d6375e65f4ef5cbd86d0/README.md), [shitora](https://huggingface.co/pipolll/chibi-tts-shitora/blob/9a7f2e890ed236de2a832d7aa3c6ae389b14da1e/README.md), [ailog](https://huggingface.co/AILogDev/chibi-tts-ailog/blob/c40de7f23ed963e0195401d69d13c51a4cd90839/README.md)) | OK | Include the license and retain applicable NOTICE and attribution when redistributing. |
 | kome-tts | [Apache 2.0](https://github.com/satoru-net/kome-tts/blob/244108d8cb5993b39b908f722d8a200032b3c92a/LICENSE) | [Apache 2.0](https://github.com/satoru-net/kome-tts/blob/244108d8cb5993b39b908f722d8a200032b3c92a/NOTICE) | OK | Retain the [NOTICE](https://github.com/satoru-net/kome-tts/blob/244108d8cb5993b39b908f722d8a200032b3c92a/NOTICE) and the [IPADIC notice](https://github.com/satoru-net/kome-tts/blob/244108d8cb5993b39b908f722d8a200032b3c92a/standalone/LICENSE-ipadic.txt) for the mame-yomi dictionary when redistributing. |
 | mame-tts | [Apache 2.0](https://github.com/shunmoridev/mame-tts/blob/f44c29d238e4d8ee122990a276c34e3d9fbbbfb8/LICENSE) | [Apache 2.0](https://huggingface.co/shunmoridev/mame-tts/blob/76044685f94f81dc08041c047a6a36e8b289ae2c/README.md) | OK | Retain [NOTICE](https://github.com/shunmoridev/mame-tts/blob/f44c29d238e4d8ee122990a276c34e3d9fbbbfb8/NOTICE) and the chibi-tts, IPADIC and CMUdict notices in [LICENSES](https://github.com/shunmoridev/mame-tts/tree/f44c29d238e4d8ee122990a276c34e3d9fbbbfb8/LICENSES) when redistributing. |
@@ -3353,6 +3378,8 @@ This repository itself is intended for short-term operational verification and t
   https://github.com/OpenBMB/VoxCPM
 - TinyTTS
   https://github.com/ecyht2/tiny-tts
+- awa-tts
+  https://github.com/sizumita/awa-tts/tree/af1a0b2173c25994cdaa5096a0d455ed5d60714e
 - chibi-tts
   https://github.com/simulacra-inc/chibi-tts
 - chibi-yomi

@@ -138,6 +138,8 @@ def parse_args():
     parser.add_argument("--pocket-prompt-wav", default="")
     parser.add_argument("--pocket-default-voice", default="default")
     parser.add_argument("--phonon-temperature", type=float, default=0.3)
+    parser.add_argument("--awa-tts-voice-model", default="awa-voice-2kb", choices=["awa-voice-2kb", "awa-voice-2kb-s1"])
+    parser.add_argument("--awa-tts-g2p-model", default="5kb", choices=["5kb", "6kb"])
     parser.add_argument("--chibi-tts-model", choices=sorted(CHIBI_TTS_MODELS), default="simulacra-inc/chibi-tts")
     parser.add_argument("--chibi-tts-default-voice", default="default")
     parser.add_argument("--kome-tts-default-voice", choices=["mio", "mio-30k", "mio-min"], default="mio")
@@ -613,6 +615,8 @@ def main():
         pocket_prompt_wav=args.pocket_prompt_wav,
         pocket_default_voice=args.pocket_default_voice,
         phonon_temperature=args.phonon_temperature,
+        awa_tts_voice_model=args.awa_tts_voice_model,
+        awa_tts_g2p_model=args.awa_tts_g2p_model,
         chibi_tts_model=args.chibi_tts_model,
         chibi_tts_default_voice=args.chibi_tts_default_voice,
         kome_tts_default_voice=args.kome_tts_default_voice,

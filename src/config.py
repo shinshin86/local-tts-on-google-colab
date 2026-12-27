@@ -154,6 +154,8 @@ class Settings:
     pocket_prompt_wav: str = ""
     pocket_default_voice: str = "default"
     phonon_temperature: float = 0.3
+    awa_tts_voice_model: str = "awa-voice-2kb"
+    awa_tts_g2p_model: str = "5kb"
     chibi_tts_model: str = "simulacra-inc/chibi-tts"
     chibi_tts_default_voice: str = "default"
     kome_tts_default_voice: str = "mio"

@@ -23,6 +23,7 @@
     "options": [
       "ACE-Music-V1-Flash",
       "Audio8-TTS",
+      "awa-tts",
       "Bark",
       "Breeze-TTS-2",
       "ChatTTS",
@@ -294,6 +295,47 @@
           "default": 50,
           "type": "integer",
           "flag": "--audio8-top-k"
+        }
+      ]
+    },
+    {
+      "id": "awa-tts",
+      "title": "awa-tts (CPU, Japanese, 24 kHz mono WAV)",
+      "status": "Colab verification pending",
+      "status_ja": "Colab 動作確認待ち",
+      "languages": "Japanese",
+      "languages_ja": "日本語",
+      "description": "[awa-tts](https://github.com/sizumita/awa-tts/blob/af1a0b2173c25994cdaa5096a0d455ed5d60714e/README.md) synthesizes Japanese on CPU. The installer builds only `awa-g2p` (standalone) and `awa-tts` from a pinned revision and reuses the binaries for that revision. It tries Clang first, then g++ with C++20 and `-Oz` support. If needed, it installs Clang and build tools on Colab.",
+      "description_ja": "[awa-tts](https://github.com/sizumita/awa-tts/blob/af1a0b2173c25994cdaa5096a0d455ed5d60714e/README.md) は CPU で日本語を読み上げます。インストーラーは固定したコミットから `awa-g2p`（単体動作版）と `awa-tts` だけをビルドし、同じコミットでは実行ファイルを再利用します。最初に Clang、次に C++20 と `-Oz` に対応した g++ を試します。必要に応じて Colab に Clang とビルド用のツールを導入します。",
+      "notes": [
+        "- Code and bundled models: Apache-2.0. Upstream does not identify the training audio.",
+        "- Only voice=default and speed=1.0. No voice cloning. Use punctuation for pauses.",
+        "- Up to 500 characters per request, with at most 127 consecutive Latin letters (ASCII or full-width)."
+      ],
+      "notes_ja": [
+        "- ライセンス: コードは Apache-2.0、モデル重みは Apache-2.0。商用利用: OK。 備考: 日本語専用。学習に使った音声は記載なし"
+      ],
+      "prefix": "AWA_TTS",
+      "params": [
+        {
+          "name": "AWA_TTS_VOICE_MODEL",
+          "default": "awa-voice-2kb",
+          "type": "select",
+          "options": [
+            "awa-voice-2kb",
+            "awa-voice-2kb-s1"
+          ],
+          "flag": "--awa-tts-voice-model"
+        },
+        {
+          "name": "AWA_TTS_G2P_MODEL",
+          "default": "5kb",
+          "type": "select",
+          "options": [
+            "5kb",
+            "6kb"
+          ],
+          "flag": "--awa-tts-g2p-model"
         }
       ]
     },
