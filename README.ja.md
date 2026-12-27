@@ -41,6 +41,7 @@ Google Colab 上で選択したローカル TTS を一時的に OpenAI 互換 `/
 | KittenTTS-2-Mini | Colab 動作確認待ち | 日本語を含む16言語 | OK（Apache-2.0） |
 | KittenTTS-2 | L4 で動作確認（1.7B の音声言語モデル、約5.1GB VRAM、組み込み voice 115種、ボイスクローン対応） | 日本語・英語を含む16言語 | 条件付き（商用は登録が必要。年商または累計調達額が100万ドルを超えると失効） |
 | Sine-Wave-TTS | 動作OK（CPU のみ・モデル重みなし・Node.js 20+） | 日本語の電子音声（言葉としては聞き取れない） | OK |
+| Serifu-TTS | Colab 動作確認待ち | 日本語 | 条件付き（CC BY-SA 4.0、デコーダーは MIT） |
 | Supertonic | 動作OK (CPU可・ONNX・~99M params) | 英語 / 日本語 / 韓国語 他 31言語 | OK |
 | Voxtral-TTS | 動作OK (GPU必須・VRAM 16GB+) | 英語 / フランス語 / スペイン語 他 9言語 | 不可 |
 | Sarashina-TTS | 動作OK (GPU必須・VRAM ~6GB) | 日本語 / 英語 | 不可 |
@@ -156,7 +157,7 @@ REPO_URL = "https://github.com/shinshin86/local-tts-on-google-colab.git"  #@para
 REPO_REF = "main"  #@param {type:"string"}
 WORKDIR = "/content/local-tts-on-google-colab"  #@param {type:"string"}
 
-ENGINE = "Kokoro"  #@param ["ACE-Music-V1-Flash", "Audio8-TTS", "Bark", "Breeze-TTS-2", "ChatTTS", "Chatterbox", "chibi-tts", "CosyVoice2", "CosyVoice3", "CSM-1B", "Dia", "dots.tts", "Drama-3-Japanese-v2", "drama3-small", "DramaBox", "F5-TTS", "FireRedTTS2", "Fish-Speech", "GPT-SoVITS", "Higgs-Audio-v2", "Higgs-Audio-v3", "IndexTTS2", "IndexTTS-2.5", "Irodori-TTS", "Irodori-TTS-Anime", "Irodori-TTS-Large", "Irodori-TTS-Lite", "Irodori-TTS-MF", "Irodori-TTS-v5", "Irodori-TTS-v5-PDD", "KittenTTS", "KittenTTS-2", "KittenTTS-2-Mini", "Kokoro", "Kokoro-ONNX", "kome-tts", "Kyutai-TTS", "LFM2.5-Audio-JP", "LongTail-TTS", "Magpie-TTS", "mame-tts", "MaskGCT", "MeloTTS", "Ming-3.0-TTS", "Ming-omni-TTS", "MioTTS", "MisoTTS", "MOSS-TTS-Nano", "MOSS-TTS-v1.5", "MOSS-TTS-Local-v1.5", "NeuTTS-Mini-1", "NeuTTS", "OmniVoice", "OpenVoice-V2", "Orpheus-TTS", "OuteTTS", "Phonon", "Piper", "Piper-Plus", "Pocket-TTS", "Pokka", "Qwen3-TTS", "Sarashina-TTS", "Scenema", "Sine-Wave-TTS", "Spark-TTS", "speech.cpp", "Style-Bert-VITS2", "StyleTTS2", "Supertonic", "TinyTTS", "tiny-voca", "VibeVoice-Realtime", "VoxCPM2", "Voxtral-TTS", "Vyvo-Multilingual", "ZeroTTS", "Zonos", "ZONOS2", "ZONOS3-Mini"]
+ENGINE = "Kokoro"  #@param ["ACE-Music-V1-Flash", "Audio8-TTS", "Bark", "Breeze-TTS-2", "ChatTTS", "Chatterbox", "chibi-tts", "CosyVoice2", "CosyVoice3", "CSM-1B", "Dia", "dots.tts", "Drama-3-Japanese-v2", "drama3-small", "DramaBox", "F5-TTS", "FireRedTTS2", "Fish-Speech", "GPT-SoVITS", "Higgs-Audio-v2", "Higgs-Audio-v3", "IndexTTS2", "IndexTTS-2.5", "Irodori-TTS", "Irodori-TTS-Anime", "Irodori-TTS-Large", "Irodori-TTS-Lite", "Irodori-TTS-MF", "Irodori-TTS-v5", "Irodori-TTS-v5-PDD", "KittenTTS", "KittenTTS-2", "KittenTTS-2-Mini", "Kokoro", "Kokoro-ONNX", "kome-tts", "Kyutai-TTS", "LFM2.5-Audio-JP", "LongTail-TTS", "Magpie-TTS", "mame-tts", "MaskGCT", "MeloTTS", "Ming-3.0-TTS", "Ming-omni-TTS", "MioTTS", "MisoTTS", "MOSS-TTS-Nano", "MOSS-TTS-v1.5", "MOSS-TTS-Local-v1.5", "NeuTTS-Mini-1", "NeuTTS", "OmniVoice", "OpenVoice-V2", "Orpheus-TTS", "OuteTTS", "Phonon", "Piper", "Piper-Plus", "Pocket-TTS", "Pokka", "Qwen3-TTS", "Sarashina-TTS", "Scenema", "Serifu-TTS", "Sine-Wave-TTS", "Spark-TTS", "speech.cpp", "Style-Bert-VITS2", "StyleTTS2", "Supertonic", "TinyTTS", "tiny-voca", "VibeVoice-Realtime", "VoxCPM2", "Voxtral-TTS", "Vyvo-Multilingual", "ZeroTTS", "Zonos", "ZONOS2", "ZONOS3-Mini"]
 EXPOSE_PUBLIC_URL = True  #@param {type:"boolean"}
 TEST_TEXT = "こんにちは。これは OpenAI 互換 TTS の動作確認です。"  #@param {type:"string"}
 TEST_SPEED = 1.0  #@param {type:"number"}
@@ -908,6 +909,14 @@ KITTEN_TTS2_PROMPT_WAV = ""  #@param {type:"string"}
 KITTEN_TTS2_PROMPT_TEXT = ""  #@param {type:"string"}
 KITTEN_TTS2_PRESET = "stable"  #@param ["stable", "expressive"]
 KITTEN_TTS2_SEED = -1  #@param {type:"integer"}
+
+#@markdown ---
+#@markdown Serifu-TTS (Japanese, CPU, ONNX, 6 built-in voices)
+#@markdown - Serifu TTS by erlidev, https://huggingface.co/erlidev/serifu-tts, CC BY-SA 4.0
+#@markdown - Unmodified upstream files. Only models/decoder.onnx is MIT (Aratako). See the [licence](https://huggingface.co/erlidev/serifu-tts/blob/543ccd5c647bf3d3bd1caba38d334b9536131ab6/LICENSE).
+#@markdown - Automatic readings and pitch accents. No cloning or emotion control. Non-negative seed, speed 0.5 to 2.0.
+SERIFU_TTS_DEFAULT_VOICE = "Shiori"  #@param ["Shiori", "Nagi", "Koharu", "Rin", "Toya", "Gen"]
+SERIFU_TTS_SEED = 0  #@param {type:"integer"}
 
 #@markdown ---
 #@markdown Supertonic (CPU OK, 31 languages incl JP/KO/EN, ONNX)
@@ -1690,6 +1699,10 @@ def build_bootstrap_command(workdir: Path) -> list[str]:
         str(MING_OMNI_TTS_SIGMA),
         "--ming-omni-tts-temperature",
         str(MING_OMNI_TTS_TEMPERATURE),
+        "--serifu-tts-default-voice",
+        SERIFU_TTS_DEFAULT_VOICE,
+        "--serifu-tts-seed",
+        str(SERIFU_TTS_SEED),
         "--supertonic-model",
         SUPERTONIC_MODEL,
         "--supertonic-default-voice",
@@ -2348,6 +2361,18 @@ Colab の L4 で、trycloudflare の URL 経由で動作を確認しました。
 このエンジンは **人間の音声ではなく、言葉としては聞き取れない電子音声** です。OpenAI API の `voice` には、5話者（`default`, `chirpy`, `deep`, `robotic`, `songful`）と7感情（`neutral`, `joy`, `sad`, `angry`, `surprise`, `calm`, `fear`）を `speaker:emotion` 形式で指定します（例: `chirpy:joy`）。同じテキストと設定からは毎回同じ音が生成されます。
 
 上流の Node.js サーバーが `/v1/audio/speech` を実装済みで、本プロジェクトでは共通ランチャー用のルートと `/v1/voices` を薄い互換ラッパーで追加します。WAVと44.1kHz・モノラル・16bitのraw PCMに対応します。ライセンスはMITで、モデル重みはありません。
+
+### Serifu-TTS
+
+[Serifu-TTS](https://huggingface.co/erlidev/serifu-tts/blob/543ccd5c647bf3d3bd1caba38d334b9536131ab6/README.md) は日本語専用の音声合成モデルです。CPU 版 ONNX Runtime で動作し、GPU は不要です。`SERIFU_TTS_DEFAULT_VOICE` で `Shiori`（栞、既定）、`Nagi`（凪）、`Koharu`（小春）、`Rin`（凛）、`Toya`（冬弥）、`Gen`（玄）から選べます。`voice` を省略するか `default` にすると、この設定を使います。
+
+- `SERIFU_TTS_SEED` には0以上の整数を指定します（既定は0）。この API では `speed` を0.5〜2.0の範囲で指定できます。出力は24 kHz モノラル WAV です。ボイスクローンと感情指定には対応していません。
+- [公式の参照コード](https://huggingface.co/erlidev/serifu-tts/blob/543ccd5c647bf3d3bd1caba38d334b9536131ab6/reference/serifu_voice.py) には単語の読みとアクセントを指定できる Python メソッド `word()` があります。この API は `sentence()` と `say()` を使い、文の読みとアクセントを自動で推定します。公式の説明では、未知の漢字や英字の読みを誤ったり、低い声で音がかすれたりすることがあります。
+- 読みとアクセントの推定には **`haqumei==0.12.4`** が必要です。インストーラーでは Python 3.12、NumPy 2.3.5、ONNX Runtime 1.24.4、huggingface-hub 1.7.2 を使います。
+
+Serifu TTS by erlidev, https://huggingface.co/erlidev/serifu-tts, CC BY-SA 4.0
+
+インストーラーは上流のファイルを改変せずに取得します。[公式ライセンス](https://huggingface.co/erlidev/serifu-tts/blob/543ccd5c647bf3d3bd1caba38d334b9536131ab6/LICENSE)によると、参照コードや重みを含む上流リポジトリの全ファイルに、`models/decoder.onnx` を除き [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ja) が適用されます。商用利用も可能です。出典と変更点を明示し、改変版を共有する場合は同じライセンスを適用してください。Aratako のデコーダーは MIT です。複製物や実質的な部分には著作権表示と許諾文を含めてください。生成音声すべてに出典表示や同一ライセンスでの共有が必要かどうかは、公式ライセンスとモデルカードに明記されていません。
 
 ### Supertonic
 
@@ -3138,6 +3163,7 @@ Colab の L4 と `PRQ2_G16` で、公開 `trycloudflare` URL 経由で確認し�
 | KittenTTS-2-Mini | Apache-2.0 | Apache-2.0 | OK | 内蔵話者・同梱 G2P も Apache-2.0。クローン非対応 |
 | KittenTTS-2 | Apache 2.0（`kittenml`） | Stellon Labs Community License（`KittenML/kitten-tts-2`）。`speaker/` は MIT、s3gen デコーダは MIT（`ResembleAI/chatterbox-turbo`） | 条件付き | 研究・非商用は無料。商用は Stellon Labs への登録が必要で、年商または累計調達額が100万ドルを超えると失効。ライセンス本文と通知文を添え、「Powered by KittenML」を表示する。出力を他モデルの学習に使うのは禁止 |
 | Sine-Wave-TTS | MIT | 対象外（モデル重みなし） | OK | 日本語の電子音声。言葉としては聞き取れない。CPUのみ。Kuromoji解析 |
+| Serifu-TTS | CC BY-SA 4.0 | CC BY-SA 4.0 (`models/decoder.onnx` MIT) | 条件付き | 出典・変更点を明示。改変版の共有は同条件。生成音声への一律の適用は明記なし |
 | Supertonic | MIT | OpenRAIL-M | OK | 31言語（日 / 韓 / 英含む）。CPU 動作（ONNX）。なりすまし・ディープフェイク等の use-based ethical restrictions あり |
 | Voxtral-TTS | — | CC BY-NC 4.0 | 不可 | vLLM + vllm-omni 経由。音声データセットのライセンス制約により非商用 |
 | Sarashina-TTS | — | Sarashina Model NonCommercial License | 不可 | 日本語 / 英語。ゼロショット音声クローン対応。出力には SilentCipher のウォーターマークが付与される（除去禁止） |
@@ -3314,6 +3340,8 @@ Colab の L4 と `PRQ2_G16` で、公開 `trycloudflare` URL 経由で確認し�
   https://huggingface.co/KittenML/kitten-tts-2
 - Sine-Wave-TTS
   https://github.com/shinshin86/sine-wave-tts
+- Serifu-TTS
+  https://huggingface.co/erlidev/serifu-tts/tree/543ccd5c647bf3d3bd1caba38d334b9536131ab6
 - Supertonic
   https://github.com/supertone-inc/supertonic
 - MOSS-TTS-Nano

@@ -85,6 +85,7 @@
       "Qwen3-TTS",
       "Sarashina-TTS",
       "Scenema",
+      "Serifu-TTS",
       "Sine-Wave-TTS",
       "Spark-TTS",
       "speech.cpp",
@@ -4410,6 +4411,47 @@
           "type": "boolean",
           "true_flag": "--scenema-background-sfx",
           "false_flag": null
+        }
+      ]
+    },
+    {
+      "id": "Serifu-TTS",
+      "title": "Serifu-TTS (Japanese, CPU, ONNX, 6 built-in voices)",
+      "status": "Colab verification pending",
+      "status_ja": "Colab 動作確認待ち",
+      "languages": "Japanese",
+      "languages_ja": "日本語",
+      "description": "[Serifu-TTS](https://huggingface.co/erlidev/serifu-tts/blob/543ccd5c647bf3d3bd1caba38d334b9536131ab6/README.md) reads Japanese on CPU with ONNX Runtime. No GPU is required. Choose `Shiori` (default), `Nagi`, `Koharu`, `Rin`, `Toya` or `Gen` with `SERIFU_TTS_DEFAULT_VOICE`. Omitting `voice` or sending `default` uses that setting.",
+      "description_ja": "[Serifu-TTS](https://huggingface.co/erlidev/serifu-tts/blob/543ccd5c647bf3d3bd1caba38d334b9536131ab6/README.md) は日本語専用の音声合成モデルです。CPU 版 ONNX Runtime で動作し、GPU は不要です。`SERIFU_TTS_DEFAULT_VOICE` で `Shiori`（栞、既定）、`Nagi`（凪）、`Koharu`（小春）、`Rin`（凛）、`Toya`（冬弥）、`Gen`（玄）から選べます。`voice` を省略するか `default` にすると、この設定を使います。",
+      "notes": [
+        "- Serifu TTS by erlidev, https://huggingface.co/erlidev/serifu-tts, CC BY-SA 4.0",
+        "- Unmodified upstream files. Only models/decoder.onnx is MIT (Aratako). See the [licence](https://huggingface.co/erlidev/serifu-tts/blob/543ccd5c647bf3d3bd1caba38d334b9536131ab6/LICENSE).",
+        "- Automatic readings and pitch accents. No cloning or emotion control. Non-negative seed, speed 0.5 to 2.0."
+      ],
+      "notes_ja": [
+        "- ライセンス: コードは CC BY-SA 4.0、モデル重みは CC BY-SA 4.0 (`models/decoder.onnx` MIT)。商用利用: 条件付き。 備考: 出典・変更点を明示。改変版の共有は同条件。生成音声への一律の適用は明記なし"
+      ],
+      "prefix": "SERIFU_TTS",
+      "params": [
+        {
+          "name": "SERIFU_TTS_DEFAULT_VOICE",
+          "default": "Shiori",
+          "type": "select",
+          "options": [
+            "Shiori",
+            "Nagi",
+            "Koharu",
+            "Rin",
+            "Toya",
+            "Gen"
+          ],
+          "flag": "--serifu-tts-default-voice"
+        },
+        {
+          "name": "SERIFU_TTS_SEED",
+          "default": 0,
+          "type": "integer",
+          "flag": "--serifu-tts-seed"
         }
       ]
     },

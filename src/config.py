@@ -444,6 +444,8 @@ class Settings:
     kitten_tts2_prompt_text: str = ""
     kitten_tts2_preset: str = "stable"
     kitten_tts2_seed: int = -1
+    serifu_tts_default_voice: str = "Shiori"
+    serifu_tts_seed: int = 0
     supertonic_model: str = "supertonic-3"
     supertonic_default_voice: str = "M1"
     supertonic_default_lang: str = "en"

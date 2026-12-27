@@ -142,6 +142,8 @@ def resolve_selected_voice(settings: Settings) -> str:
         return settings.kitten_tts2_mini_default_voice
     if settings.engine == "KittenTTS-2":
         return settings.kitten_tts2_default_voice
+    if settings.engine == "Serifu-TTS":
+        return settings.serifu_tts_default_voice
     if settings.engine == "Supertonic":
         return settings.supertonic_default_voice
     if settings.engine == "Sine-Wave-TTS":
@@ -877,6 +879,11 @@ def print_engine_voice_hints(settings: Settings):
         print("            **LTX-2 Community License Agreement**（Lightricks）が適用されます（DramaBox と同じ）。")
         print("            Gemma 3 12B IT は Gemma Terms of Use（Google）。")
         print("            年商 $10M+ の組織は LTX-2 商用ライセンス、Gemma も商用利用は Gemma 規約遵守が必要です。")
+    elif settings.engine == "Serifu-TTS":
+        print(f"Serifu-TTS は日本語専用です。CPU / ONNX、voice: {settings.serifu_tts_default_voice}、seed: {settings.serifu_tts_seed}")
+        print("内蔵6話者、感情指定・クローン非対応。WAV 24 kHz、speed 0.5〜2.0。")
+        print("Serifu TTS by erlidev, https://huggingface.co/erlidev/serifu-tts, CC BY-SA 4.0")
+        print("上流のファイルは未改変です。models/decoder.onnx のみ MIT（Aratako）。")
     elif settings.engine == "Supertonic":
         print("Supertonic は Supertone Inc. の超軽量オンデバイス TTS です（ONNX、~99M params、CPU 動作可）。")
         print(f"モデル: {settings.supertonic_model}")

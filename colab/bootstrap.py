@@ -420,6 +420,8 @@ def parse_args():
     parser.add_argument("--ming-omni-tts-style", default="")
     parser.add_argument("--ming-omni-tts-emotion", default="")
     parser.add_argument("--ming-omni-tts-dialect", default="")
+    parser.add_argument("--serifu-tts-default-voice", default="Shiori", choices=["Shiori", "Nagi", "Koharu", "Rin", "Toya", "Gen"])
+    parser.add_argument("--serifu-tts-seed", type=int, default=0)
     parser.add_argument("--supertonic-model", default="supertonic-3")
     parser.add_argument("--supertonic-default-voice", default="M1")
     parser.add_argument("--supertonic-default-lang", default="en")
@@ -871,6 +873,8 @@ def main():
         ming_omni_tts_style=args.ming_omni_tts_style,
         ming_omni_tts_emotion=args.ming_omni_tts_emotion,
         ming_omni_tts_dialect=args.ming_omni_tts_dialect,
+        serifu_tts_default_voice=args.serifu_tts_default_voice,
+        serifu_tts_seed=args.serifu_tts_seed,
         supertonic_model=args.supertonic_model,
         supertonic_default_voice=args.supertonic_default_voice,
         supertonic_default_lang=args.supertonic_default_lang,
