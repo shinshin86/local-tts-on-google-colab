@@ -32,6 +32,7 @@ from .kitten_tts2 import install as install_kitten_tts2
 from .qwen3_tts import install as install_qwen3_tts
 from .kokoro import install as install_kokoro
 from .kokoro_onnx import install as install_kokoro_onnx
+from .kome_tts import install as install_kome_tts
 from .kyutai_tts import install as install_kyutai_tts
 from .lfm2_audio_jp import install as install_lfm2_audio_jp
 from .magpie_tts import install as install_magpie_tts
@@ -106,6 +107,7 @@ INSTALLERS = {
     "KittenTTS-2": install_kitten_tts2,
     "Kokoro": install_kokoro,
     "Kokoro-ONNX": install_kokoro_onnx,
+    "kome-tts": install_kome_tts,
     "Kyutai-TTS": install_kyutai_tts,
     "LFM2.5-Audio-JP": install_lfm2_audio_jp,
     "Magpie-TTS": install_magpie_tts,

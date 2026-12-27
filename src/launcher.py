@@ -90,6 +90,8 @@ def resolve_selected_voice(settings: Settings) -> str:
         return "default"
     if settings.engine == "chibi-tts":
         return settings.chibi_tts_default_voice
+    if settings.engine == "kome-tts":
+        return settings.kome_tts_default_voice
     if settings.engine == "tiny-voca":
         return settings.tiny_voca_default_voice
     if settings.engine == "Orpheus-TTS":
@@ -318,6 +320,10 @@ def print_engine_voice_hints(settings: Settings):
         print(f"既定の voice 設定: {settings.chibi_tts_default_voice}")
         print("本体は yamato（初期値）/ mio、shitora 版は shitora（初期値）/ yamato / mio を使えます。")
         print("torano 版は torano、ailog 版は あいろぐ のみです。")
+    elif settings.engine == "kome-tts":
+        print("kome-tts 辞書内蔵版（試作版、CPU、日本語、24 kHz WAV）")
+        print(f"既定の voice: {settings.kome_tts_default_voice}")
+        print("話者は mio です。音響モデルのサイズを mio / mio-30k / mio-min から選べます。")
     elif settings.engine == "tiny-voca":
         print("tiny-voca は CPU で動く 4.5M パラメータの英語 TTS です。")
         print(f"内蔵話者: F2 / M2（既定: {settings.tiny_voca_default_voice}）")

@@ -54,6 +54,7 @@
       "KittenTTS-2",
       "Kokoro",
       "Kokoro-ONNX",
+      "kome-tts",
       "Kyutai-TTS",
       "LFM2.5-Audio-JP",
       "Magpie-TTS",
@@ -2342,6 +2343,38 @@
             "cpu"
           ],
           "flag": "--kokoro-onnx-provider"
+        }
+      ]
+    },
+    {
+      "id": "kome-tts",
+      "title": "kome-tts (CPU, Japanese)",
+      "status": "Colab verification pending",
+      "status_ja": "Colab 動作確認待ち",
+      "languages": "Japanese",
+      "languages_ja": "日本語",
+      "description": "[kome-tts](https://github.com/satoru-net/kome-tts/blob/244108d8cb5993b39b908f722d8a200032b3c92a/README.md) is an experimental Japanese TTS engine. The [standalone edition](https://github.com/satoru-net/kome-tts/blob/244108d8cb5993b39b908f722d8a200032b3c92a/standalone/README.md) uses mame-yomi for kanji readings and pitch accents without relying on an OS dictionary. It runs on CPU with Node.js 20.12+ and WebAssembly SIMD and returns 24 kHz mono WAV (16-bit PCM).",
+      "description_ja": "[kome-tts](https://github.com/satoru-net/kome-tts/blob/244108d8cb5993b39b908f722d8a200032b3c92a/README.md) は、日本語の音声合成エンジンの試作版です。Colab では OS の辞書に依存しない[辞書内蔵版](https://github.com/satoru-net/kome-tts/blob/244108d8cb5993b39b908f722d8a200032b3c92a/standalone/README.md)を使い、mame-yomi が漢字の読みとアクセントを決めます。Node.js 20.12 以降と WebAssembly SIMD が必要です。CPU で合成し、24 kHz のモノラル WAV（16 ビット PCM）を返します。",
+      "notes": [
+        "- Experimental standalone edition with a built-in dictionary. Requires Node.js 20.12+ and outputs 24 kHz mono WAV.",
+        "- One speaker, three acoustic model sizes: mio (58.9 KB), mio-30k (30.4 KB), mio-min (15.8 KB).",
+        "- Code and weights: Apache-2.0. Keep the IPADIC notice for the mame-yomi dictionary."
+      ],
+      "notes_ja": [
+        "- ライセンス: コードは [Apache 2.0](https://github.com/satoru-net/kome-tts/blob/244108d8cb5993b39b908f722d8a200032b3c92a/LICENSE)、モデル重みは [Apache 2.0](https://github.com/satoru-net/kome-tts/blob/244108d8cb5993b39b908f722d8a200032b3c92a/NOTICE)。商用利用: OK。 備考: 再配布時は [NOTICE](https://github.com/satoru-net/kome-tts/blob/244108d8cb5993b39b908f722d8a200032b3c92a/NOTICE) と mame-yomi の辞書に関する [IPADIC の表示](https://github.com/satoru-net/kome-tts/blob/244108d8cb5993b39b908f722d8a200032b3c92a/standalone/LICENSE-ipadic.txt) を残してください。"
+      ],
+      "prefix": "KOME_TTS_DEFAULT",
+      "params": [
+        {
+          "name": "KOME_TTS_DEFAULT_VOICE",
+          "default": "mio",
+          "type": "select",
+          "options": [
+            "mio",
+            "mio-30k",
+            "mio-min"
+          ],
+          "flag": "--kome-tts-default-voice"
         }
       ]
     },

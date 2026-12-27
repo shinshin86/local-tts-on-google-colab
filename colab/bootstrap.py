@@ -136,6 +136,7 @@ def parse_args():
     parser.add_argument("--phonon-temperature", type=float, default=0.3)
     parser.add_argument("--chibi-tts-model", choices=sorted(CHIBI_TTS_MODELS), default="simulacra-inc/chibi-tts")
     parser.add_argument("--chibi-tts-default-voice", default="default")
+    parser.add_argument("--kome-tts-default-voice", choices=["mio", "mio-30k", "mio-min"], default="mio")
     parser.add_argument("--tiny-voca-default-voice", choices=["F2", "M2"], default="F2")
     parser.add_argument("--melo-language", default="JP")
     parser.add_argument("--melo-default-voice", default="JP")
@@ -577,6 +578,7 @@ def main():
         phonon_temperature=args.phonon_temperature,
         chibi_tts_model=args.chibi_tts_model,
         chibi_tts_default_voice=args.chibi_tts_default_voice,
+        kome_tts_default_voice=args.kome_tts_default_voice,
         tiny_voca_default_voice=args.tiny_voca_default_voice,
         melo_language=args.melo_language,
         melo_default_voice=args.melo_default_voice,

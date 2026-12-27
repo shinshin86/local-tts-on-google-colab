@@ -152,6 +152,7 @@ class Settings:
     phonon_temperature: float = 0.3
     chibi_tts_model: str = "simulacra-inc/chibi-tts"
     chibi_tts_default_voice: str = "default"
+    kome_tts_default_voice: str = "mio"
     tiny_voca_default_voice: str = "F2"
     melo_language: str = "JP"
     melo_default_voice: str = "JP"
