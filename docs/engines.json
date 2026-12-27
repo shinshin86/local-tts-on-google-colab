@@ -58,6 +58,7 @@
       "kome-tts",
       "Kyutai-TTS",
       "LFM2.5-Audio-JP",
+      "LongTail-TTS",
       "Magpie-TTS",
       "mame-tts",
       "MaskGCT",
@@ -2571,6 +2572,39 @@
           "default": 64,
           "type": "integer",
           "flag": "--lfm2-audio-jp-audio-top-k"
+        }
+      ]
+    },
+    {
+      "id": "LongTail-TTS",
+      "title": "LongTail-TTS (Japanese, BF16 CUDA GPU)",
+      "status": "Colab verification pending (BF16 GPU required)",
+      "status_ja": "Colab 動作確認待ち（BF16 対応 GPU が必要）",
+      "languages": "Japanese",
+      "languages_ja": "日本語",
+      "description": "[LongTail-TTS by Sakana AI](https://huggingface.co/SakanaAI/longtail-tts/blob/3b3882787e4ca1bf8ee3d2768d42c7f34fcd37b2/README.md) is a Japanese model based on Qwen3-TTS 1.7B for reading rare and literary kanji. Its only speaker is `ref_audio`. Omitting `voice` or choosing `default` selects the same speaker. Reference recordings and voice cloning are unavailable. Output is 24 kHz mono WAV (16-bit PCM) at `speed=1.0`.",
+      "description_ja": "[LongTail-TTS by Sakana AI](https://huggingface.co/SakanaAI/longtail-tts/blob/3b3882787e4ca1bf8ee3d2768d42c7f34fcd37b2/README.md) は、難読語や文語表現を含む日本語を読み上げる Qwen3-TTS 1.7B ベースのモデルです。内蔵話者は `ref_audio` のみで、`voice` の省略時と `default` でも同じ声を使います。参照音声の指定や音声クローンには対応していません。出力は 24 kHz のモノラル WAV（16 ビット PCM）、`speed` は 1.0 固定です。",
+      "notes": [
+        "- One built-in voice: `ref_audio` (also `default`). No cloning. 24 kHz mono WAV, speed 1.0. MAX_NEW_TOKENS accepts 1–2048.",
+        "- [Non-commercial only](https://huggingface.co/SakanaAI/longtail-tts/blob/3b3882787e4ca1bf8ee3d2768d42c7f34fcd37b2/LICENSE): weights, speaker assets, derivatives and outputs. Do not share the public URL or provide inference to third parties, even for free. Turn off EXPOSE_PUBLIC_URL when unnecessary.",
+        "- Credit LongTail-TTS by Sakana AI when sharing outputs, redistributing models or presenting research. Clearly label shared audio as AI-generated speech. See section 5 for exceptions and permissions."
+      ],
+      "notes_ja": [
+        "- ライセンス: コードは [MIT](https://github.com/SakanaAI/longtail-tts/blob/e64d128e071ade6980b260755713e7fcbeebb3e9/LICENSE) (Sakana AI), [Apache 2.0](https://github.com/QwenLM/Qwen3-TTS/blob/022e286b98fbec7e1e916cb940cdf532cd9f488e/LICENSE) (qwen-tts)、モデル重みは [Sakana AI LongTail-TTS Non-Commercial License v1.0](https://huggingface.co/SakanaAI/longtail-tts/blob/3b3882787e4ca1bf8ee3d2768d42c7f34fcd37b2/LICENSE)。商用利用: 不可。 備考: 話者データ・派生モデル・出力も非商用限定。無料でも第三者への推論提供は禁止。公開 URL は共有しないでください。出力の共有時には LongTail-TTS by Sakana AI のクレジットと AI 合成音声の表示が必要です。"
+      ],
+      "prefix": "LONGTAIL_TTS",
+      "params": [
+        {
+          "name": "LONGTAIL_TTS_SEED",
+          "default": 42,
+          "type": "integer",
+          "flag": "--longtail-tts-seed"
+        },
+        {
+          "name": "LONGTAIL_TTS_MAX_NEW_TOKENS",
+          "default": 2048,
+          "type": "integer",
+          "flag": "--longtail-tts-max-new-tokens"
         }
       ]
     },

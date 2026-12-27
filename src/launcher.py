@@ -30,6 +30,8 @@ from src.runtime import (
 def resolve_selected_voice(settings: Settings) -> str:
     if settings.test_voice:
         return settings.test_voice
+    if settings.engine == "LongTail-TTS":
+        return "ref_audio"
     if settings.engine == "Kokoro":
         return settings.kokoro_default_voice
     if settings.engine == "Audio8-TTS":
@@ -202,6 +204,13 @@ def print_engine_voice_hints(settings: Settings):
         print("Piper-Plus は日本語対応の軽量 TTS です（MIT ライセンス）。")
         print(f"モデル: {settings.piper_plus_model}")
         print("デフォルトは tsukuyomi（日本語女性）。GPU 不要。")
+    elif settings.engine == "LongTail-TTS":
+        print("LongTail-TTS by Sakana AI（日本語、24 kHz WAV、speed=1.0）")
+        print("話者は ref_audio のみです。voice の省略時と default も同じ声です。音声クローンは使えません。")
+        print("重み・話者データ・派生モデル・生成音声は非商用限定です。")
+        print("有償・無償を問わず第三者に推論機能を提供できません。公開 URL は他人に共有しないでください。")
+        print("出力を共有・公開する際は LongTail-TTS by Sakana AI と明記し、AI 合成音声であることを明示してください。")
+        print("モデルの再配布や研究結果の発表にも同じクレジットが必要です。利用条件は LICENSE 第 5 条を確認してください。")
     elif settings.engine == "Qwen3-TTS":
         print("Qwen3-TTS は多言語対応の高品質 TTS です。")
         print(f"モデル: {settings.qwen3_hf_model}")

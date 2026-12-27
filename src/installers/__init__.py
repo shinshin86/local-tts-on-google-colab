@@ -30,6 +30,7 @@ from .irodori_v5 import install as install_irodori_v5
 from .irodori_v5_pdd import install as install_irodori_v5_pdd
 from .kitten_tts import install as install_kitten_tts
 from .kitten_tts2 import install as install_kitten_tts2
+from .longtail_tts import install as install_longtail_tts
 from .qwen3_tts import install as install_qwen3_tts
 from .kokoro import install as install_kokoro
 from .kokoro_onnx import install as install_kokoro_onnx
@@ -137,6 +138,7 @@ INSTALLERS = {
     "Piper-Plus": install_piper_plus,
     "Pocket-TTS": install_pocket_tts,
     "Phonon": install_phonon,
+    "LongTail-TTS": install_longtail_tts,
     "Qwen3-TTS": install_qwen3_tts,
     "Sarashina-TTS": install_sarashina_tts,
     "Scenema": install_scenema,

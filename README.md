@@ -24,6 +24,7 @@ Supported engines:
 | Irodori-TTS-v5-PDD | Works on T4 (GPU required; DeNA's 4/2-step distillation of v5-Small; ~7.4 GiB VRAM observed) | Japanese | OK |
 | Piper | Works | English (default) / multilingual | Not with defaults (default voice is research-only) |
 | Piper-Plus | Works | Japanese / English / Chinese and 6 languages | OK |
+| LongTail-TTS | Colab verification pending (BF16 GPU required) | Japanese | Not allowed |
 | Qwen3-TTS | Works (GPU required) | Japanese / English / Chinese and 10 languages | OK |
 | VoxCPM2 | Works (GPU required) | Japanese / English / Chinese and 30 languages | OK |
 | MOSS-TTS-Nano | Works (output truncated to ~2s) | Japanese / English / Chinese and 20 languages | OK |
@@ -151,7 +152,7 @@ REPO_URL = "https://github.com/shinshin86/local-tts-on-google-colab.git"  #@para
 REPO_REF = "main"  #@param {type:"string"}
 WORKDIR = "/content/local-tts-on-google-colab"  #@param {type:"string"}
 
-ENGINE = "Kokoro"  #@param ["ACE-Music-V1-Flash", "Audio8-TTS", "Bark", "Breeze-TTS-2", "ChatTTS", "Chatterbox", "chibi-tts", "CosyVoice2", "CosyVoice3", "CSM-1B", "Dia", "dots.tts", "Drama-3-Japanese-v2", "drama3-small", "DramaBox", "F5-TTS", "FireRedTTS2", "Fish-Speech", "GPT-SoVITS", "Higgs-Audio-v2", "Higgs-Audio-v3", "IndexTTS2", "IndexTTS-2.5", "Irodori-TTS", "Irodori-TTS-Anime", "Irodori-TTS-Large", "Irodori-TTS-Lite", "Irodori-TTS-MF", "Irodori-TTS-v5", "Irodori-TTS-v5-PDD", "KittenTTS", "KittenTTS-2", "Kokoro", "Kokoro-ONNX", "kome-tts", "Kyutai-TTS", "LFM2.5-Audio-JP", "Magpie-TTS", "mame-tts", "MaskGCT", "MeloTTS", "Ming-3.0-TTS", "Ming-omni-TTS", "MioTTS", "MisoTTS", "MOSS-TTS-Nano", "MOSS-TTS-v1.5", "MOSS-TTS-Local-v1.5", "NeuTTS", "OmniVoice", "OpenVoice-V2", "Orpheus-TTS", "OuteTTS", "Phonon", "Piper", "Piper-Plus", "Pocket-TTS", "Qwen3-TTS", "Sarashina-TTS", "Scenema", "Sine-Wave-TTS", "Spark-TTS", "speech.cpp", "Style-Bert-VITS2", "StyleTTS2", "Supertonic", "TinyTTS", "tiny-voca", "VibeVoice-Realtime", "VoxCPM2", "Voxtral-TTS", "Vyvo-Multilingual", "ZeroTTS", "Zonos", "ZONOS2", "ZONOS3-Mini"]
+ENGINE = "Kokoro"  #@param ["ACE-Music-V1-Flash", "Audio8-TTS", "Bark", "Breeze-TTS-2", "ChatTTS", "Chatterbox", "chibi-tts", "CosyVoice2", "CosyVoice3", "CSM-1B", "Dia", "dots.tts", "Drama-3-Japanese-v2", "drama3-small", "DramaBox", "F5-TTS", "FireRedTTS2", "Fish-Speech", "GPT-SoVITS", "Higgs-Audio-v2", "Higgs-Audio-v3", "IndexTTS2", "IndexTTS-2.5", "Irodori-TTS", "Irodori-TTS-Anime", "Irodori-TTS-Large", "Irodori-TTS-Lite", "Irodori-TTS-MF", "Irodori-TTS-v5", "Irodori-TTS-v5-PDD", "KittenTTS", "KittenTTS-2", "Kokoro", "Kokoro-ONNX", "kome-tts", "Kyutai-TTS", "LFM2.5-Audio-JP", "LongTail-TTS", "Magpie-TTS", "mame-tts", "MaskGCT", "MeloTTS", "Ming-3.0-TTS", "Ming-omni-TTS", "MioTTS", "MisoTTS", "MOSS-TTS-Nano", "MOSS-TTS-v1.5", "MOSS-TTS-Local-v1.5", "NeuTTS", "OmniVoice", "OpenVoice-V2", "Orpheus-TTS", "OuteTTS", "Phonon", "Piper", "Piper-Plus", "Pocket-TTS", "Qwen3-TTS", "Sarashina-TTS", "Scenema", "Sine-Wave-TTS", "Spark-TTS", "speech.cpp", "Style-Bert-VITS2", "StyleTTS2", "Supertonic", "TinyTTS", "tiny-voca", "VibeVoice-Realtime", "VoxCPM2", "Voxtral-TTS", "Vyvo-Multilingual", "ZeroTTS", "Zonos", "ZONOS2", "ZONOS3-Mini"]
 EXPOSE_PUBLIC_URL = True  #@param {type:"boolean"}
 TEST_TEXT = "こんにちは。これは OpenAI 互換 TTS の動作確認です。"  #@param {type:"string"}
 TEST_SPEED = 1.0  #@param {type:"number"}
@@ -391,6 +392,14 @@ PIPER_SPEAKER_ID = -1  #@param {type:"integer"}
 #@markdown ---
 #@markdown Piper-Plus
 PIPER_PLUS_MODEL = "tsukuyomi"  #@param {type:"string"}
+
+#@markdown ---
+#@markdown LongTail-TTS (Japanese, BF16 CUDA GPU)
+#@markdown - One built-in voice: `ref_audio` (also `default`). No cloning. 24 kHz mono WAV, speed 1.0. MAX_NEW_TOKENS accepts 1–2048.
+#@markdown - [Non-commercial only](https://huggingface.co/SakanaAI/longtail-tts/blob/3b3882787e4ca1bf8ee3d2768d42c7f34fcd37b2/LICENSE): weights, speaker assets, derivatives and outputs. Do not share the public URL or provide inference to third parties, even for free. Turn off EXPOSE_PUBLIC_URL when unnecessary.
+#@markdown - Credit LongTail-TTS by Sakana AI when sharing outputs, redistributing models or presenting research. Clearly label shared audio as AI-generated speech. See section 5 for exceptions and permissions.
+LONGTAIL_TTS_SEED = 42  #@param {type:"integer"}
+LONGTAIL_TTS_MAX_NEW_TOKENS = 2048  #@param {type:"integer"}
 
 #@markdown ---
 #@markdown Qwen3-TTS (GPU required)
@@ -1225,6 +1234,10 @@ def build_bootstrap_command(workdir: Path) -> list[str]:
         str(PIPER_SPEAKER_ID),
         "--piper-plus-model",
         PIPER_PLUS_MODEL,
+        "--longtail-tts-seed",
+        str(LONGTAIL_TTS_SEED),
+        "--longtail-tts-max-new-tokens",
+        str(LONGTAIL_TTS_MAX_NEW_TOKENS),
         "--qwen3-hf-model",
         QWEN3_HF_MODEL,
         "--qwen3-language",
@@ -2104,6 +2117,18 @@ Launches the [piper-tts](https://github.com/OHF-Voice/piper1-gpl) built-in HTTP 
 
 A lightweight, Japanese-capable TTS based on [ayutaz/piper-plus](https://github.com/ayutaz/piper-plus). It enhances the original Piper with better Japanese quality (OpenJTalk + prosody) and a GPL-free (MIT) license. No GPU required, runs quickly on CPU. The default model is `tsukuyomi` (Japanese female).
 
+### LongTail-TTS
+
+[LongTail-TTS by Sakana AI](https://huggingface.co/SakanaAI/longtail-tts/blob/3b3882787e4ca1bf8ee3d2768d42c7f34fcd37b2/README.md) is a Japanese model based on Qwen3-TTS 1.7B for reading rare and literary kanji. Its only speaker is `ref_audio`. Omitting `voice` or choosing `default` selects the same speaker. Reference recordings and voice cloning are unavailable. Output is 24 kHz mono WAV (16-bit PCM) at `speed=1.0`.
+
+**Do not share the public URL.** The [license](https://huggingface.co/SakanaAI/longtail-tts/blob/3b3882787e4ca1bf8ee3d2768d42c7f34fcd37b2/LICENSE) (§§1.5(e), 4.2) prohibits providing inference to third parties through an API, website or hosted service, even for free. Set `EXPOSE_PUBLIC_URL=False` if you do not need remote access.
+
+- The weights, speaker assets, derivatives and outputs, including generated audio, are for non-commercial use only. Commercial use, including internal business operations, commercial prototypes and later monetization of videos, requires a separate written agreement with Sakana AI in advance. Do not use the model or outputs to develop or improve other models, even for research.
+- Credit **LongTail-TTS by Sakana AI** when publishing or sharing outputs, redistributing the model or derivatives, or publishing or presenting research results. Clearly and prominently identify shared audio as AI-generated speech. See §5.3 for limited exceptions during controlled blind evaluations and confidential double-blind review.
+- Public release of speech replicating a specific person’s voice requires prior permission covering both generation and release from that person or an authorized representative. Model redistribution also requires the same license, its full text, applicable [notices](https://huggingface.co/SakanaAI/longtail-tts/blob/3b3882787e4ca1bf8ee3d2768d42c7f34fcd37b2/NOTICE) and prominent disclosure of changes.
+
+[Sakana AI’s inference code](https://github.com/SakanaAI/longtail-tts/blob/e64d128e071ade6980b260755713e7fcbeebb3e9/longtail_tts/inference.py) uses vLLM-Omni. This wrapper uses Python 3.12 and CustomVoice in `qwen-tts==0.1.1`. It preserves full-width digits and uses `Auto` language mode with non-streaming generation. Defaults are `LONGTAIL_TTS_SEED=42` and `LONGTAIL_TTS_MAX_NEW_TOKENS=2048` (range 1–2048). A BF16-capable CUDA GPU is required. The weights and speech tokenizer total about 4.52 GB on disk. VRAM requirements are unverified.
+
 ### Qwen3-TTS
 
 A high-quality multilingual TTS using [QwenLM/Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS). It includes 9 speakers and supports 10 languages including Japanese. A GPU runtime (T4 or higher) is required. The default is the 0.6B model (lightweight), and the 1.7B model can also be selected from the form. Apache 2.0 licensed.
@@ -2976,6 +3001,7 @@ The license for each engine is as follows. When using them, always check each pr
 | Irodori-TTS-v5-PDD | MIT (Aratako/Irodori-TTS) | MIT (`dena-ai/Irodori-TTS-v5-Small-PDD-4step`, `dena-ai/Irodori-TTS-v5-Small-PDD-2step`; distilled decoders `dena-ai/Semantic-DACVAE-Japanese-32dim-Distilled-Decoder` MIT, with the Apache-2.0 text of `facebook/dacvae-watermarked`; codec `Aratako/Semantic-DACVAE-Japanese-32dim` MIT) | OK | Distilled from MIT-licensed v5-Small by DeNA. Model cards prohibit impersonation without consent, deepfakes, and misinformation. SilentCipher watermarking remains in effect |
 | Piper | GPL-3.0 | MIT | Caution | The default voice `en_US-lessac-medium` is trained on the Blizzard 2013 dataset (Lessac Technologies), which is research-only and prohibits commercial use |
 | Piper-Plus | MIT | MIT | OK | |
+| LongTail-TTS | [MIT](https://github.com/SakanaAI/longtail-tts/blob/e64d128e071ade6980b260755713e7fcbeebb3e9/LICENSE) (Sakana AI), [Apache 2.0](https://github.com/QwenLM/Qwen3-TTS/blob/022e286b98fbec7e1e916cb940cdf532cd9f488e/LICENSE) (qwen-tts) | [Sakana AI LongTail-TTS Non-Commercial License v1.0](https://huggingface.co/SakanaAI/longtail-tts/blob/3b3882787e4ca1bf8ee3d2768d42c7f34fcd37b2/LICENSE) | Not allowed | Speaker assets, derivatives and outputs are also non-commercial only. No third-party inference, even for free. Do not share the URL. Credit LongTail-TTS by Sakana AI and clearly identify shared speech as AI-generated. |
 | Qwen3-TTS | Apache 2.0 | Apache 2.0 | OK | |
 | VoxCPM2 | Apache 2.0 | Apache 2.0 | OK | |
 | MOSS-TTS-Nano | Apache 2.0 | Apache 2.0 | OK | 100M params, CPU OK |
@@ -3131,6 +3157,10 @@ This repository itself is intended for short-term operational verification and t
   https://github.com/OHF-Voice/piper1-gpl
 - Piper-Plus
   https://github.com/ayutaz/piper-plus
+- LongTail-TTS (Sakana AI)
+  https://github.com/SakanaAI/longtail-tts
+- LongTail-TTS (Hugging Face)
+  https://huggingface.co/SakanaAI/longtail-tts
 - Qwen3-TTS
   https://github.com/QwenLM/Qwen3-TTS
 - VoxCPM2
