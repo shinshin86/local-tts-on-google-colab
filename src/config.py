@@ -431,6 +431,8 @@ class Settings:
     # Code and all selectable official weights are Apache-2.0.
     kitten_tts_hf_model: str = "KittenML/kitten-tts-mini-0.8"
     kitten_tts_default_voice: str = "Jasper"
+    kitten_tts2_mini_weights: str = "int8"
+    kitten_tts2_mini_default_voice: str = "Yuki"
     # KittenTTS 2: 1.7B speech LM (S3 codec + Chatterbox-Turbo s3gen decoder)
     # with 115 built-in voices in 16 languages and in-context voice cloning.
     # Code Apache-2.0; weights Stellon Labs Community License.

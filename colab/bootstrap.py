@@ -426,6 +426,8 @@ def parse_args():
     parser.add_argument("--supertonic-total-steps", type=int, default=5)
     parser.add_argument("--kitten-tts-hf-model", default="KittenML/kitten-tts-mini-0.8")
     parser.add_argument("--kitten-tts-default-voice", default="Jasper")
+    parser.add_argument("--kitten-tts2-mini-weights", default="int8", choices=["int8", "int4"])
+    parser.add_argument("--kitten-tts2-mini-default-voice", default="Yuki", choices=["Yuki", "Sakura", "Haruka", "Aoi", "Haruto", "Eleanor", "Martha", "Serena", "Iris", "Grace", "Edith", "Diana", "Otis", "Vincent", "Max", "Danny", "Lena", "Greta", "Jonas", "Felix", "Lucia", "Carmen", "Javier", "Diego", "Giulia", "Chiara", "Marco", "Luca", "Beatriz", "Camila", "Rafael", "Thiago", "Anastasia", "Natasha", "Dmitri", "Ivan", "Priya", "Ananya", "Arjun", "Vikram", "Freja", "Mads", "Rasmus", "Aino", "Helmi", "Eero", "Juho", "Ville", "Camille", "Chloe", "Manon", "Louis", "Antoine", "Julien", "Mathis", "Etienne", "Seoyeon", "Minjun", "Jihoon", "Sanne", "Fenna", "Daan", "Bram", "Joris", "Astrid", "Elsa", "Oskar", "Zawadi", "Neema", "Baraka", "Juma", "Elif", "Zeynep"])
     parser.add_argument("--kitten-tts2-hf-model", default="KittenML/kitten-tts-2")
     parser.add_argument(
         "--kitten-tts2-weights", default="packed", choices=["packed", "emb4", "full"]
@@ -875,6 +877,8 @@ def main():
         supertonic_total_steps=args.supertonic_total_steps,
         kitten_tts_hf_model=args.kitten_tts_hf_model,
         kitten_tts_default_voice=args.kitten_tts_default_voice,
+        kitten_tts2_mini_weights=args.kitten_tts2_mini_weights,
+        kitten_tts2_mini_default_voice=args.kitten_tts2_mini_default_voice,
         kitten_tts2_hf_model=args.kitten_tts2_hf_model,
         kitten_tts2_weights=args.kitten_tts2_weights,
         kitten_tts2_decoder=args.kitten_tts2_decoder,

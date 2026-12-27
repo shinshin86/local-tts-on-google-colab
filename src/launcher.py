@@ -138,6 +138,8 @@ def resolve_selected_voice(settings: Settings) -> str:
         return settings.ming_omni_tts_default_voice
     if settings.engine == "KittenTTS":
         return settings.kitten_tts_default_voice
+    if settings.engine == "KittenTTS-2-Mini":
+        return settings.kitten_tts2_mini_default_voice
     if settings.engine == "KittenTTS-2":
         return settings.kitten_tts2_default_voice
     if settings.engine == "Supertonic":
@@ -368,6 +370,11 @@ def print_engine_voice_hints(settings: Settings):
         print("出力: 24kHz WAV。GPU は使用しません。速度は OpenAI 互換 speed で調整できます。")
         print("注意: 英語のみ対応。Developer preview のため API は将来変更される可能性があります。")
         print("ライセンス: コード・公式 v0.8 重みとも Apache-2.0（商用 OK）。")
+    elif settings.engine == "KittenTTS-2-Mini":
+        print(f"KittenTTS-2-Mini は CPU 版 ONNX（{settings.kitten_tts2_mini_weights}）を使います。")
+        print(f"既定の話者: {settings.kitten_tts2_mini_default_voice} / 日本語: Yuki, Sakura, Haruka, Aoi, Haruto")
+        print("16言語の内蔵話者のみ。クローン非対応。WAV 24 kHz、speed 0.5〜2.0。")
+        print("コード・重み・話者・同梱 G2P は Apache-2.0 です。")
     elif settings.engine == "KittenTTS-2":
         print("KittenTTS 2 は 1.7B の音声言語モデルです（16言語、組み込み voice 115種、ボイスクローン対応）。")
         print(f"モデル: {settings.kitten_tts2_hf_model}（weights={settings.kitten_tts2_weights}, decoder={settings.kitten_tts2_decoder}）")
