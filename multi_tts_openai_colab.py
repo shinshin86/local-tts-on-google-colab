@@ -11,7 +11,7 @@ REPO_URL = "https://github.com/shinshin86/local-tts-on-google-colab.git"  #@para
 REPO_REF = "main"  #@param {type:"string"}
 WORKDIR = "/content/local-tts-on-google-colab"  #@param {type:"string"}
 
-ENGINE = "Kokoro"  #@param ["ACE-Music-V1-Flash", "Audio8-TTS", "Bark", "Breeze-TTS-2", "ChatTTS", "Chatterbox", "chibi-tts", "CosyVoice2", "CosyVoice3", "CSM-1B", "Dia", "dots.tts", "Drama-3-Japanese-v2", "drama3-small", "DramaBox", "F5-TTS", "FireRedTTS2", "Fish-Speech", "GPT-SoVITS", "Higgs-Audio-v2", "Higgs-Audio-v3", "IndexTTS2", "IndexTTS-2.5", "Irodori-TTS", "Irodori-TTS-Anime", "Irodori-TTS-Large", "Irodori-TTS-Lite", "Irodori-TTS-MF", "Irodori-TTS-v5", "Irodori-TTS-v5-PDD", "KittenTTS", "KittenTTS-2", "Kokoro", "Kokoro-ONNX", "kome-tts", "Kyutai-TTS", "LFM2.5-Audio-JP", "LongTail-TTS", "Magpie-TTS", "mame-tts", "MaskGCT", "MeloTTS", "Ming-3.0-TTS", "Ming-omni-TTS", "MioTTS", "MisoTTS", "MOSS-TTS-Nano", "MOSS-TTS-v1.5", "MOSS-TTS-Local-v1.5", "NeuTTS", "OmniVoice", "OpenVoice-V2", "Orpheus-TTS", "OuteTTS", "Phonon", "Piper", "Piper-Plus", "Pocket-TTS", "Qwen3-TTS", "Sarashina-TTS", "Scenema", "Sine-Wave-TTS", "Spark-TTS", "speech.cpp", "Style-Bert-VITS2", "StyleTTS2", "Supertonic", "TinyTTS", "tiny-voca", "VibeVoice-Realtime", "VoxCPM2", "Voxtral-TTS", "Vyvo-Multilingual", "ZeroTTS", "Zonos", "ZONOS2", "ZONOS3-Mini"]
+ENGINE = "Kokoro"  #@param ["ACE-Music-V1-Flash", "Audio8-TTS", "Bark", "Breeze-TTS-2", "ChatTTS", "Chatterbox", "chibi-tts", "CosyVoice2", "CosyVoice3", "CSM-1B", "Dia", "dots.tts", "Drama-3-Japanese-v2", "drama3-small", "DramaBox", "F5-TTS", "FireRedTTS2", "Fish-Speech", "GPT-SoVITS", "Higgs-Audio-v2", "Higgs-Audio-v3", "IndexTTS2", "IndexTTS-2.5", "Irodori-TTS", "Irodori-TTS-Anime", "Irodori-TTS-Large", "Irodori-TTS-Lite", "Irodori-TTS-MF", "Irodori-TTS-v5", "Irodori-TTS-v5-PDD", "KittenTTS", "KittenTTS-2", "Kokoro", "Kokoro-ONNX", "kome-tts", "Kyutai-TTS", "LFM2.5-Audio-JP", "LongTail-TTS", "Magpie-TTS", "mame-tts", "MaskGCT", "MeloTTS", "Ming-3.0-TTS", "Ming-omni-TTS", "MioTTS", "MisoTTS", "MOSS-TTS-Nano", "MOSS-TTS-v1.5", "MOSS-TTS-Local-v1.5", "NeuTTS-Mini-1", "NeuTTS", "OmniVoice", "OpenVoice-V2", "Orpheus-TTS", "OuteTTS", "Phonon", "Piper", "Piper-Plus", "Pocket-TTS", "Qwen3-TTS", "Sarashina-TTS", "Scenema", "Sine-Wave-TTS", "Spark-TTS", "speech.cpp", "Style-Bert-VITS2", "StyleTTS2", "Supertonic", "TinyTTS", "tiny-voca", "VibeVoice-Realtime", "VoxCPM2", "Voxtral-TTS", "Vyvo-Multilingual", "ZeroTTS", "Zonos", "ZONOS2", "ZONOS3-Mini"]
 EXPOSE_PUBLIC_URL = True  #@param {type:"boolean"}
 TEST_TEXT = "こんにちは。これは OpenAI 互換 TTS の動作確認です。"  #@param {type:"string"}
 TEST_SPEED = 1.0  #@param {type:"number"}
@@ -304,6 +304,16 @@ MOSS_LOCAL_V1_5_ATTN_IMPL = "sdpa"  #@param ["sdpa", "eager", "flash_attention_2
 MOSS_LOCAL_V1_5_MAX_NEW_TOKENS = 4096  #@param {type:"integer"}
 
 #@markdown ---
+#@markdown NeuTTS-Mini-1 (CPU, 9 languages, 22 voices, Perth watermark)
+#@markdown - Accept the [model terms](https://huggingface.co/neuphonic/neutts-mini-1). Set HF_TOKEN in Colab Secrets with notebook access or in the environment.
+#@markdown - NeuTTS Open License 1.1 covers commercial use of outputs. Check terms at USD 1M annual revenue or above.
+#@markdown - Japanese: haruka / kenji. For clone, set the recording language and supply an authorized local WAV and its transcript.
+NEUTTS_MINI_LANGUAGE = "ja"  #@param ["ja", "en", "fr", "de", "es", "pt", "it", "ko", "zh"]
+NEUTTS_MINI_DEFAULT_VOICE = "default"  #@param ["default", "amelia", "oscar", "jonas", "lucia", "camille", "wei", "lena", "felix", "carmen", "diego", "chloe", "louis", "giulia", "marco", "haruka", "kenji", "minji", "junho", "rafael", "beatriz", "mei", "hao", "clone"]
+NEUTTS_MINI_PROMPT_WAV = ""  #@param {type:"string"}
+NEUTTS_MINI_PROMPT_TEXT = ""  #@param {type:"string"}
+#@markdown ---
+
 #@markdown NeuTTS (CPU OK, EN/ES/DE/FR, voice cloning)
 #@markdown - License is **split** across backbones:
 #@markdown   - Code [neuphonic/neutts](https://github.com/neuphonic/neutts): Apache 2.0.
@@ -844,10 +854,10 @@ import subprocess
 from pathlib import Path
 
 
-def run(cmd, *, cwd=None):
+def run(cmd, *, cwd=None, env=None):
     print("$", shlex.join(cmd))
     proc = subprocess.Popen(
-        cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True
+        cmd, cwd=cwd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True
     )
     for line in proc.stdout:
         print(line, end="", flush=True)
@@ -1137,6 +1147,14 @@ def build_bootstrap_command(workdir: Path) -> list[str]:
         MOSS_LOCAL_V1_5_ATTN_IMPL,
         "--moss-local-v1-5-max-new-tokens",
         str(MOSS_LOCAL_V1_5_MAX_NEW_TOKENS),
+        "--neutts-mini-language",
+        NEUTTS_MINI_LANGUAGE,
+        "--neutts-mini-default-voice",
+        NEUTTS_MINI_DEFAULT_VOICE,
+        "--neutts-mini-prompt-wav",
+        NEUTTS_MINI_PROMPT_WAV,
+        "--neutts-mini-prompt-text",
+        NEUTTS_MINI_PROMPT_TEXT,
         "--neutts-backbone-repo",
         NEUTTS_BACKBONE_REPO,
         "--neutts-codec-repo",
@@ -1694,10 +1712,29 @@ def build_bootstrap_command(workdir: Path) -> list[str]:
     return cmd
 
 
+def neutts_mini_env():
+    import os
+
+    token = os.environ.get("HF_TOKEN", "").strip()
+    if not token:
+        try:
+            from google.colab import userdata
+            token = userdata.get("HF_TOKEN").strip()
+        except Exception:
+            token = ""
+    if not token:
+        raise RuntimeError(
+            "Accept the terms at https://huggingface.co/neuphonic/neutts-mini-1 and set HF_TOKEN "
+            "to a read token in Colab Secrets (allow notebook access) or the environment."
+        )
+    return {**os.environ, "HF_TOKEN": token}
+
+
 def main():
     workdir = Path(WORKDIR)
     ensure_repo(REPO_URL, REPO_REF, workdir)
-    run(build_bootstrap_command(workdir), cwd=str(workdir))
+    env = neutts_mini_env() if ENGINE == "NeuTTS-Mini-1" else None
+    run(build_bootstrap_command(workdir), cwd=str(workdir), env=env)
 
 
 main()

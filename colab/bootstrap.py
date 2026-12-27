@@ -202,6 +202,10 @@ def parse_args():
     parser.add_argument("--moss-local-v1-5-default-voice", default="default")
     parser.add_argument("--moss-local-v1-5-attn-impl", default="sdpa")
     parser.add_argument("--moss-local-v1-5-max-new-tokens", type=int, default=4096)
+    parser.add_argument("--neutts-mini-language", default="ja", choices=["ja", "en", "fr", "de", "es", "pt", "it", "ko", "zh"])
+    parser.add_argument("--neutts-mini-default-voice", default="default", choices=["default", "amelia", "oscar", "jonas", "lucia", "camille", "wei", "lena", "felix", "carmen", "diego", "chloe", "louis", "giulia", "marco", "haruka", "kenji", "minji", "junho", "rafael", "beatriz", "mei", "hao", "clone"])
+    parser.add_argument("--neutts-mini-prompt-wav", default="")
+    parser.add_argument("--neutts-mini-prompt-text", default="")
     parser.add_argument("--neutts-backbone-repo", default="neuphonic/neutts-air")
     parser.add_argument("--neutts-codec-repo", default="neuphonic/neucodec")
     parser.add_argument("--neutts-default-voice", default="jo")
@@ -653,6 +657,10 @@ def main():
         moss_local_v1_5_default_voice=args.moss_local_v1_5_default_voice,
         moss_local_v1_5_attn_impl=args.moss_local_v1_5_attn_impl,
         moss_local_v1_5_max_new_tokens=args.moss_local_v1_5_max_new_tokens,
+        neutts_mini_language=args.neutts_mini_language,
+        neutts_mini_default_voice=args.neutts_mini_default_voice,
+        neutts_mini_prompt_wav=args.neutts_mini_prompt_wav,
+        neutts_mini_prompt_text=args.neutts_mini_prompt_text,
         neutts_backbone_repo=args.neutts_backbone_repo,
         neutts_codec_repo=args.neutts_codec_repo,
         neutts_default_voice=args.neutts_default_voice,

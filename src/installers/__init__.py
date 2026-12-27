@@ -48,6 +48,7 @@ from .misotts import install as install_misotts
 from .moss_tts_nano import install as install_moss_tts_nano
 from .moss_tts_v1_5 import install as install_moss_tts_v1_5
 from .moss_tts_local_v1_5 import install as install_moss_tts_local_v1_5
+from .neutts_mini import install as install_neutts_mini
 from .neutts import install as install_neutts
 from .openvoice_v2 import install as install_openvoice_v2
 from .omnivoice import install as install_omnivoice
@@ -126,6 +127,7 @@ INSTALLERS = {
     "MOSS-TTS-Nano": install_moss_tts_nano,
     "MOSS-TTS-v1.5": install_moss_tts_v1_5,
     "MOSS-TTS-Local-v1.5": install_moss_tts_local_v1_5,
+    "NeuTTS-Mini-1": install_neutts_mini,
     "NeuTTS": install_neutts,
     "OpenVoice-V2": install_openvoice_v2,
     "OmniVoice": install_omnivoice,

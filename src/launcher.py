@@ -54,6 +54,8 @@ def resolve_selected_voice(settings: Settings) -> str:
         return settings.kokoro_onnx_default_voice
     if settings.engine == "MeloTTS":
         return settings.melo_default_voice
+    if settings.engine == "NeuTTS-Mini-1":
+        return settings.neutts_mini_default_voice
     if settings.engine == "NeuTTS":
         return settings.neutts_default_voice
     if settings.engine == "Sarashina-TTS":
@@ -266,6 +268,11 @@ def print_engine_voice_hints(settings: Settings):
         print("      it_male, neutral_female, neutral_male, nl_female, nl_male, pt_female, pt_male")
         print("対応言語: en, fr, es, pt, it, nl, de, ar, hi")
         print("注意: A100 GPU 推奨（T4 では VRAM 不足の可能性あり）。ライセンス: CC BY-NC 4.0")
+    elif settings.engine == "NeuTTS-Mini-1":
+        print("NeuTTS-Mini-1 は CPU で動作します。9言語・22話者、日本語は haruka / kenji。")
+        print(f"言語: {settings.neutts_mini_language} / voice: {settings.neutts_mini_default_voice}")
+        print("clone は使用許可のある WAV と書き起こしを起動時に指定してください。Perth 透かし付き。")
+        print("NeuTTS Open License 1.1 は生成音声の商用利用にも適用。年商100万米ドル以上は要確認。")
     elif settings.engine == "NeuTTS":
         print("NeuTTS は Neuphonic のオンデバイス TTS です（インスタント voice cloning、CPU 動作可）。")
         print(f"backbone: {settings.neutts_backbone_repo}")

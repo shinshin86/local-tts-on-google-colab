@@ -275,6 +275,7 @@ function buildCmdArgs(data, engine, values) {
 function generateCell(data, engine, values) {
   if (!engine) return "";
 
+  const mini = engine.id === "NeuTTS-Mini-1";
   const argLines = buildCmdArgs(data, engine, values).map((a) => `    ${pythonStrLiteral(a)},`);
   const repoUrl = values.REPO_URL || REPO_URL + ".git";
   const repoRef = values.REPO_REF || "main";
@@ -293,9 +294,30 @@ function generateCell(data, engine, values) {
     "from pathlib import Path",
     "",
     "",
-    "def run(cmd, *, cwd=None):",
+    ...(mini ? [
+      'def neutts_mini_env():',
+      '    import os',
+      '',
+      '    token = os.environ.get("HF_TOKEN", "").strip()',
+      '    if not token:',
+      '        try:',
+      '            from google.colab import userdata',
+      '            token = userdata.get("HF_TOKEN").strip()',
+      '        except Exception:',
+      '            token = ""',
+      '    if not token:',
+      '        raise RuntimeError(',
+      '            "Accept the terms at https://huggingface.co/neuphonic/neutts-mini-1 and set HF_TOKEN "',
+      '            "to a read token in Colab Secrets (allow notebook access) or the environment."',
+      '        )',
+      '    return {**os.environ, "HF_TOKEN": token}',
+      "",
+      "",
+    ] : []),
+    mini ? "def run(cmd, *, cwd=None, env=None):" : "def run(cmd, *, cwd=None):",
     '    print("$", shlex.join(cmd))',
     "    proc = subprocess.Popen(",
+    mini ? "        cmd, cwd=cwd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True" :
     "        cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True",
     "    )",
     "    for line in proc.stdout:",
@@ -321,7 +343,7 @@ function generateCell(data, engine, values) {
     '    "colab/bootstrap.py",',
     ...argLines,
     "]",
-    "run(cmd, cwd=str(workdir))",
+    mini ? "run(cmd, cwd=str(workdir), env=neutts_mini_env())" : "run(cmd, cwd=str(workdir))",
     "",
   ].join("\n");
 }

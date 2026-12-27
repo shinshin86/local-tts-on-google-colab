@@ -215,6 +215,10 @@ class Settings:
     moss_local_v1_5_default_voice: str = "default"
     moss_local_v1_5_attn_impl: str = "sdpa"
     moss_local_v1_5_max_new_tokens: int = 4096
+    neutts_mini_language: str = "ja"
+    neutts_mini_default_voice: str = "default"
+    neutts_mini_prompt_wav: str = ""
+    neutts_mini_prompt_text: str = ""
     neutts_backbone_repo: str = "neuphonic/neutts-air"
     neutts_codec_repo: str = "neuphonic/neucodec"
     neutts_default_voice: str = "jo"

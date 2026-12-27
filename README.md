@@ -30,6 +30,7 @@ Supported engines:
 | MOSS-TTS-Nano | Works (output truncated to ~2s) | Japanese / English / Chinese and 20 languages | OK |
 | MOSS-TTS-v1.5 | Works on A100 (L4 22GB is insufficient — model + activations + audio tokenizer exceed 22GB) | Japanese / English / Chinese / Korean and 31 languages | OK |
 | MOSS-TTS-Local-v1.5 | Works on L4 (~4B MossTTSLocal, ~12.4GB VRAM — fits where the 8B v1.5 OOMs) | Japanese / English / Chinese / Korean and 31 languages | OK |
+| NeuTTS-Mini-1 | Colab verification pending | Japanese / English / French / German / Spanish / Portuguese / Italian / Korean / Chinese | Conditional (includes outputs, check terms at USD 1M annual revenue or above) |
 | NeuTTS | Works (CPU OK, voice cloning) | English / Spanish / German / French | Conditional (default Air OK; Nano below $5M revenue) |
 | TinyTTS | Works | English | OK |
 | chibi-tts | Colab verification pending | Japanese | OK |
@@ -152,7 +153,7 @@ REPO_URL = "https://github.com/shinshin86/local-tts-on-google-colab.git"  #@para
 REPO_REF = "main"  #@param {type:"string"}
 WORKDIR = "/content/local-tts-on-google-colab"  #@param {type:"string"}
 
-ENGINE = "Kokoro"  #@param ["ACE-Music-V1-Flash", "Audio8-TTS", "Bark", "Breeze-TTS-2", "ChatTTS", "Chatterbox", "chibi-tts", "CosyVoice2", "CosyVoice3", "CSM-1B", "Dia", "dots.tts", "Drama-3-Japanese-v2", "drama3-small", "DramaBox", "F5-TTS", "FireRedTTS2", "Fish-Speech", "GPT-SoVITS", "Higgs-Audio-v2", "Higgs-Audio-v3", "IndexTTS2", "IndexTTS-2.5", "Irodori-TTS", "Irodori-TTS-Anime", "Irodori-TTS-Large", "Irodori-TTS-Lite", "Irodori-TTS-MF", "Irodori-TTS-v5", "Irodori-TTS-v5-PDD", "KittenTTS", "KittenTTS-2", "Kokoro", "Kokoro-ONNX", "kome-tts", "Kyutai-TTS", "LFM2.5-Audio-JP", "LongTail-TTS", "Magpie-TTS", "mame-tts", "MaskGCT", "MeloTTS", "Ming-3.0-TTS", "Ming-omni-TTS", "MioTTS", "MisoTTS", "MOSS-TTS-Nano", "MOSS-TTS-v1.5", "MOSS-TTS-Local-v1.5", "NeuTTS", "OmniVoice", "OpenVoice-V2", "Orpheus-TTS", "OuteTTS", "Phonon", "Piper", "Piper-Plus", "Pocket-TTS", "Qwen3-TTS", "Sarashina-TTS", "Scenema", "Sine-Wave-TTS", "Spark-TTS", "speech.cpp", "Style-Bert-VITS2", "StyleTTS2", "Supertonic", "TinyTTS", "tiny-voca", "VibeVoice-Realtime", "VoxCPM2", "Voxtral-TTS", "Vyvo-Multilingual", "ZeroTTS", "Zonos", "ZONOS2", "ZONOS3-Mini"]
+ENGINE = "Kokoro"  #@param ["ACE-Music-V1-Flash", "Audio8-TTS", "Bark", "Breeze-TTS-2", "ChatTTS", "Chatterbox", "chibi-tts", "CosyVoice2", "CosyVoice3", "CSM-1B", "Dia", "dots.tts", "Drama-3-Japanese-v2", "drama3-small", "DramaBox", "F5-TTS", "FireRedTTS2", "Fish-Speech", "GPT-SoVITS", "Higgs-Audio-v2", "Higgs-Audio-v3", "IndexTTS2", "IndexTTS-2.5", "Irodori-TTS", "Irodori-TTS-Anime", "Irodori-TTS-Large", "Irodori-TTS-Lite", "Irodori-TTS-MF", "Irodori-TTS-v5", "Irodori-TTS-v5-PDD", "KittenTTS", "KittenTTS-2", "Kokoro", "Kokoro-ONNX", "kome-tts", "Kyutai-TTS", "LFM2.5-Audio-JP", "LongTail-TTS", "Magpie-TTS", "mame-tts", "MaskGCT", "MeloTTS", "Ming-3.0-TTS", "Ming-omni-TTS", "MioTTS", "MisoTTS", "MOSS-TTS-Nano", "MOSS-TTS-v1.5", "MOSS-TTS-Local-v1.5", "NeuTTS-Mini-1", "NeuTTS", "OmniVoice", "OpenVoice-V2", "Orpheus-TTS", "OuteTTS", "Phonon", "Piper", "Piper-Plus", "Pocket-TTS", "Qwen3-TTS", "Sarashina-TTS", "Scenema", "Sine-Wave-TTS", "Spark-TTS", "speech.cpp", "Style-Bert-VITS2", "StyleTTS2", "Supertonic", "TinyTTS", "tiny-voca", "VibeVoice-Realtime", "VoxCPM2", "Voxtral-TTS", "Vyvo-Multilingual", "ZeroTTS", "Zonos", "ZONOS2", "ZONOS3-Mini"]
 EXPOSE_PUBLIC_URL = True  #@param {type:"boolean"}
 TEST_TEXT = "こんにちは。これは OpenAI 互換 TTS の動作確認です。"  #@param {type:"string"}
 TEST_SPEED = 1.0  #@param {type:"number"}
@@ -445,6 +446,16 @@ MOSS_LOCAL_V1_5_ATTN_IMPL = "sdpa"  #@param ["sdpa", "eager", "flash_attention_2
 MOSS_LOCAL_V1_5_MAX_NEW_TOKENS = 4096  #@param {type:"integer"}
 
 #@markdown ---
+#@markdown NeuTTS-Mini-1 (CPU, 9 languages, 22 voices, Perth watermark)
+#@markdown - Accept the [model terms](https://huggingface.co/neuphonic/neutts-mini-1). Set HF_TOKEN in Colab Secrets with notebook access or in the environment.
+#@markdown - NeuTTS Open License 1.1 covers commercial use of outputs. Check terms at USD 1M annual revenue or above.
+#@markdown - Japanese: haruka / kenji. For clone, set the recording language and supply an authorized local WAV and its transcript.
+NEUTTS_MINI_LANGUAGE = "ja"  #@param ["ja", "en", "fr", "de", "es", "pt", "it", "ko", "zh"]
+NEUTTS_MINI_DEFAULT_VOICE = "default"  #@param ["default", "amelia", "oscar", "jonas", "lucia", "camille", "wei", "lena", "felix", "carmen", "diego", "chloe", "louis", "giulia", "marco", "haruka", "kenji", "minji", "junho", "rafael", "beatriz", "mei", "hao", "clone"]
+NEUTTS_MINI_PROMPT_WAV = ""  #@param {type:"string"}
+NEUTTS_MINI_PROMPT_TEXT = ""  #@param {type:"string"}
+#@markdown ---
+
 #@markdown NeuTTS (CPU OK, EN/ES/DE/FR, voice cloning)
 #@markdown - License is **split** across backbones:
 #@markdown   - Code [neuphonic/neutts](https://github.com/neuphonic/neutts): Apache 2.0.
@@ -985,10 +996,10 @@ import subprocess
 from pathlib import Path
 
 
-def run(cmd, *, cwd=None):
+def run(cmd, *, cwd=None, env=None):
     print("$", shlex.join(cmd))
     proc = subprocess.Popen(
-        cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True
+        cmd, cwd=cwd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True
     )
     for line in proc.stdout:
         print(line, end="", flush=True)
@@ -1278,6 +1289,14 @@ def build_bootstrap_command(workdir: Path) -> list[str]:
         MOSS_LOCAL_V1_5_ATTN_IMPL,
         "--moss-local-v1-5-max-new-tokens",
         str(MOSS_LOCAL_V1_5_MAX_NEW_TOKENS),
+        "--neutts-mini-language",
+        NEUTTS_MINI_LANGUAGE,
+        "--neutts-mini-default-voice",
+        NEUTTS_MINI_DEFAULT_VOICE,
+        "--neutts-mini-prompt-wav",
+        NEUTTS_MINI_PROMPT_WAV,
+        "--neutts-mini-prompt-text",
+        NEUTTS_MINI_PROMPT_TEXT,
         "--neutts-backbone-repo",
         NEUTTS_BACKBONE_REPO,
         "--neutts-codec-repo",
@@ -1835,10 +1854,29 @@ def build_bootstrap_command(workdir: Path) -> list[str]:
     return cmd
 
 
+def neutts_mini_env():
+    import os
+
+    token = os.environ.get("HF_TOKEN", "").strip()
+    if not token:
+        try:
+            from google.colab import userdata
+            token = userdata.get("HF_TOKEN").strip()
+        except Exception:
+            token = ""
+    if not token:
+        raise RuntimeError(
+            "Accept the terms at https://huggingface.co/neuphonic/neutts-mini-1 and set HF_TOKEN "
+            "to a read token in Colab Secrets (allow notebook access) or the environment."
+        )
+    return {**os.environ, "HF_TOKEN": token}
+
+
 def main():
     workdir = Path(WORKDIR)
     ensure_repo(REPO_URL, REPO_REF, workdir)
-    run(build_bootstrap_command(workdir), cwd=str(workdir))
+    env = neutts_mini_env() if ENGINE == "NeuTTS-Mini-1" else None
+    run(build_bootstrap_command(workdir), cwd=str(workdir), env=env)
 
 
 main()
@@ -2148,6 +2186,20 @@ An 8B-parameter LLM-based multilingual TTS using [OpenMOSS/MOSS-TTS](https://git
 ### MOSS-TTS-Local-v1.5
 
 A ~4B-parameter `MossTTSLocal` checkpoint from [OpenMOSS/MOSS-TTS](https://github.com/OpenMOSS/MOSS-TTS) using the `OpenMOSS-Team/MOSS-TTS-Local-Transformer-v1.5` weights on Hugging Face. It shares the same OpenAI-compatible wrapper and the same **31 languages** (Chinese, Cantonese, English, Arabic, Czech, Danish, Dutch, Finnish, French, German, Greek, Hebrew, Hindi, Hungarian, Italian, **Japanese**, Korean, Macedonian, Malay, Persian, Polish, Portuguese, Romanian, Russian, Spanish, Swahili, Swedish, Tagalog, Thai, Turkish, Vietnamese) and zero-shot voice cloning as the 8B `MOSS-TTS-v1.5`, controlled by the `MOSS_LOCAL_V1_5_LANGUAGE` form field and `MOSS_LOCAL_V1_5_PROMPT_WAV` + `voice="clone"`. The key difference is architecture and size: it uses the time-synchronous `MossTTSLocal` design (RVQ depth transformer) at ~4B parameters instead of the 8B `MossTTSDelay`, and decodes through MOSS-Audio-Tokenizer-v2 for native 48 kHz stereo output. Because it is roughly half the size of the 8B v1.5, it fits comfortably within Colab L4's 22 GB VRAM — verified end-to-end on Colab L4 at ~12.4 GB resident, where the 8B v1.5 OOMs (synth emits native 48 kHz stereo WAV, ~6 s for a one-sentence clip). The installer mirrors the v1.5 setup: a dedicated Python 3.12 venv with the upstream `[torch-runtime]` extra (`torch==2.9.1+cu128`, `transformers==5.0.0`) plus `accelerate` (required by `device_map=`). Default `attn_implementation` is `sdpa`; switch to `flash_attention_2` only if you've installed `flash-attn` first. License: code and weights are both **Apache 2.0** (commercial use OK).
+
+### NeuTTS-Mini-1
+
+[NeuTTS Mini 1](https://huggingface.co/neuphonic/neutts-mini-1) runs on CPU with 22 built-in voices across nine languages. Japanese defaults to `haruka` and also supports `kenji`.
+
+1. Accept the terms and obtain access on the model page. Add a read token from the same account to Colab Secrets as `HF_TOKEN` and enable notebook access, or set the environment variable `HF_TOKEN`. Keep the value out of the cell.
+2. Set `NEUTTS_MINI_LANGUAGE` to `ja`, `en`, `fr`, `de`, `es`, `pt`, `it`, `ko` or `zh`. Override it per request with `language`. Omitting `voice` or sending `default` uses `NEUTTS_MINI_DEFAULT_VOICE`. Leaving that at `default` selects the first voice for the requested language. See `GET /v1/voices` for the list.
+3. To enable `clone`, select the recording language and provide a local `NEUTTS_MINI_PROMPT_WAV` and matching `NEUTTS_MINI_PROMPT_TEXT` at startup. Use clear speech you have permission to clone. Upstream recommends 5–8 seconds and limits recordings to 20 seconds. Anyone with the public URL can use the voice. Set `EXPOSE_PUBLIC_URL=False` if you do not need a tunnel.
+
+The installer uses Python 3.12 on Linux x86-64 (AVX2), `neutts[watermark]` 2.0.1 and CPU PyTorch / torchaudio 2.10.0. It includes the Japanese dictionary (~107 MB) and downloads the voice encoder only for cloning. This integration enables the optional Perth watermark. Output is 24 kHz mono WAV at `speed=1.0`. Split long passages to avoid clipping speech at the upstream 30-second limit.
+
+The published [NeuTTS Open License 1.1](https://github.com/neuphonic/neutts/blob/508ae30ef672c0c523365d1671fbbd29851ada4d/LICENSE) covers code and weights. It permits noncommercial and research use. Commercial use, including use of outputs, is permitted below USD 1 million in annual revenue for the legal entity including affiliates under common control. Above that amount a separate license is required. At exactly USD 1 million, check with Neuphonic because sections 1 and 5 use different wording. The public text lists no separate hosting ban or blanket output attribution requirement. The revenue condition applies to commercial hosting. Under section 4, redistribute with the license, mark modified files and retain applicable rights notices and NOTICE attributions. The gated LICENSE has not been compared with the public text. Check the model terms before use.
+
+See the [third-party notices](https://github.com/neuphonic/neutts/blob/508ae30ef672c0c523365d1671fbbd29851ada4d/THIRD_PARTY_NOTICES.md) for the voice encoder (Apache-2.0), Japanese dictionary (BSD-3-Clause), 20 Google FLEURS recordings (CC BY 4.0, underlying FLoRes texts CC BY-SA 4.0) and Common Voice recordings for `amelia` and `oscar` (CC0 1.0).
 
 ### NeuTTS
 
@@ -3007,6 +3059,7 @@ The license for each engine is as follows. When using them, always check each pr
 | MOSS-TTS-Nano | Apache 2.0 | Apache 2.0 | OK | 100M params, CPU OK |
 | MOSS-TTS-v1.5 | Apache 2.0 | Apache 2.0 | OK | 8B params, **A100 required** (~22GB resident at load + audio tokenizer; L4 22GB is insufficient). 31 languages incl JP. Zero-shot voice cloning |
 | MOSS-TTS-Local-v1.5 | Apache 2.0 | Apache 2.0 | OK | ~4B MossTTSLocal params, verified on L4 (~12.4GB; the 8B v1.5 OOMs there). 48kHz stereo. 31 languages incl JP. Zero-shot voice cloning |
+| NeuTTS-Mini-1 | NeuTTS Open License 1.1 | NeuTTS Open License 1.1 | Conditional | Check at USD 1M annual revenue or above. Includes outputs. Perth watermark |
 | NeuTTS | Apache 2.0 | Apache 2.0 (Air) / NeuTTS Open License 1.0 (Nano) | OK (Air) / Check terms (Nano) | Voice cloning. EN / ES / DE / FR |
 | TinyTTS | Apache 2.0 | Apache 2.0 | OK | |
 | chibi-tts | Apache 2.0 ([chibi-tts](https://github.com/simulacra-inc/chibi-tts/blob/3434ee5d6ce0ce844a524ae7e73387c321b34867/LICENSE), [chibi-yomi](https://github.com/simulacra-inc/chibi-yomi/blob/14a55e047fb4457ca527c20e04637280786b8268/LICENSE)) | Apache 2.0 ([chibi-yomi](https://huggingface.co/simulacra-inc/chibi-yomi/blob/d76d99c3c193db5bdd3086cb1723e80fb70749fd/README.md), [chibi-tts](https://huggingface.co/simulacra-inc/chibi-tts/blob/f1d97065f3bd87586e2af41aef24e9acc8569c95/README.md), [torano](https://huggingface.co/tlano/chibi-tts-torano/blob/1e79e7cfd78126bb22f2d6375e65f4ef5cbd86d0/README.md), [shitora](https://huggingface.co/pipolll/chibi-tts-shitora/blob/9a7f2e890ed236de2a832d7aa3c6ae389b14da1e/README.md), [ailog](https://huggingface.co/AILogDev/chibi-tts-ailog/blob/c40de7f23ed963e0195401d69d13c51a4cd90839/README.md)) | OK | Include the license and retain applicable NOTICE and attribution when redistributing. |
@@ -3196,6 +3249,9 @@ This repository itself is intended for short-term operational verification and t
   https://github.com/OpenMOSS/MOSS-TTS
 - MOSS-TTS-Local-v1.5
   https://huggingface.co/OpenMOSS-Team/MOSS-TTS-Local-Transformer-v1.5
+- NeuTTS-Mini-1
+  https://huggingface.co/neuphonic/neutts-mini-1
+  https://github.com/neuphonic/neutts/tree/508ae30ef672c0c523365d1671fbbd29851ada4d
 - NeuTTS
   https://github.com/neuphonic/neutts
 - Voxtral-TTS

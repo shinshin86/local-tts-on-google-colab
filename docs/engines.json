@@ -70,6 +70,7 @@
       "MOSS-TTS-Nano",
       "MOSS-TTS-v1.5",
       "MOSS-TTS-Local-v1.5",
+      "NeuTTS-Mini-1",
       "NeuTTS",
       "OmniVoice",
       "OpenVoice-V2",
@@ -3413,6 +3414,88 @@
           "default": 4096,
           "type": "integer",
           "flag": "--moss-local-v1-5-max-new-tokens"
+        }
+      ]
+    },
+    {
+      "id": "NeuTTS-Mini-1",
+      "title": "NeuTTS-Mini-1 (CPU, 9 languages, 22 voices, Perth watermark)",
+      "status": "Colab verification pending",
+      "status_ja": "Colab 動作確認待ち",
+      "languages": "Japanese / English / French / German / Spanish / Portuguese / Italian / Korean / Chinese",
+      "languages_ja": "日本語 / 英語 / フランス語 / ドイツ語 / スペイン語 / ポルトガル語 / イタリア語 / 韓国語 / 中国語",
+      "description": "[NeuTTS Mini 1](https://huggingface.co/neuphonic/neutts-mini-1) runs on CPU with 22 built-in voices across nine languages. Japanese defaults to `haruka` and also supports `kenji`.",
+      "description_ja": "[NeuTTS Mini 1](https://huggingface.co/neuphonic/neutts-mini-1) は CPU で9言語を読み上げます。内蔵の22話者から選べます。日本語の既定は `haruka` で、`kenji` も使えます。",
+      "notes": [
+        "- Accept the [model terms](https://huggingface.co/neuphonic/neutts-mini-1). Set HF_TOKEN in Colab Secrets with notebook access or in the environment.",
+        "- NeuTTS Open License 1.1 covers commercial use of outputs. Check terms at USD 1M annual revenue or above.",
+        "- Japanese: haruka / kenji. For clone, set the recording language and supply an authorized local WAV and its transcript."
+      ],
+      "notes_ja": [
+        "- ライセンス: コードは NeuTTS Open License 1.1、モデル重みは NeuTTS Open License 1.1。商用利用: 条件付き。 備考: 年商100万米ドル以上は要確認。生成音声も対象。Perth 透かし付き"
+      ],
+      "prefix": "NEUTTS_MINI",
+      "params": [
+        {
+          "name": "NEUTTS_MINI_LANGUAGE",
+          "default": "ja",
+          "type": "select",
+          "options": [
+            "ja",
+            "en",
+            "fr",
+            "de",
+            "es",
+            "pt",
+            "it",
+            "ko",
+            "zh"
+          ],
+          "flag": "--neutts-mini-language"
+        },
+        {
+          "name": "NEUTTS_MINI_DEFAULT_VOICE",
+          "default": "default",
+          "type": "select",
+          "options": [
+            "default",
+            "amelia",
+            "oscar",
+            "jonas",
+            "lucia",
+            "camille",
+            "wei",
+            "lena",
+            "felix",
+            "carmen",
+            "diego",
+            "chloe",
+            "louis",
+            "giulia",
+            "marco",
+            "haruka",
+            "kenji",
+            "minji",
+            "junho",
+            "rafael",
+            "beatriz",
+            "mei",
+            "hao",
+            "clone"
+          ],
+          "flag": "--neutts-mini-default-voice"
+        },
+        {
+          "name": "NEUTTS_MINI_PROMPT_WAV",
+          "default": "",
+          "type": "string",
+          "flag": "--neutts-mini-prompt-wav"
+        },
+        {
+          "name": "NEUTTS_MINI_PROMPT_TEXT",
+          "default": "",
+          "type": "string",
+          "flag": "--neutts-mini-prompt-text"
         }
       ]
     },
