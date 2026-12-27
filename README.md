@@ -34,7 +34,7 @@ Supported engines:
 | NeuTTS-Mini-1 | Colab verification pending | Japanese / English / French / German / Spanish / Portuguese / Italian / Korean / Chinese | Conditional (includes outputs, check terms at USD 1M annual revenue or above) |
 | NeuTTS | Works (CPU OK, voice cloning) | English / Spanish / German / French | Conditional (default Air OK; Nano below $5M revenue) |
 | TinyTTS | Works | English | OK |
-| awa-tts | Colab verification pending | Japanese | OK (Apache-2.0) |
+| awa-tts | Verified on a Colab CPU runtime (no GPU) | Japanese | OK (Apache-2.0) |
 | chibi-tts | Verified in a Colab L4 runtime (CPU only, 0 GB VRAM) | Japanese | OK |
 | kome-tts | Verified in a Colab L4 runtime (CPU only, 0 GB VRAM) | Japanese | OK |
 | mame-tts | Verified in a Colab L4 runtime (CPU only, 0 GB VRAM) | Japanese / English | OK |
@@ -2318,6 +2318,10 @@ An ultra-lightweight English TTS using [ecyht2/tiny-tts](https://github.com/ecyh
 - The [synthesizer](https://github.com/sizumita/awa-tts/blob/af1a0b2173c25994cdaa5096a0d455ed5d60714e/src/awa_tts.cpp) allocates buffers for the whole utterance. This API limits requests to 500 characters to bound memory use. It rejects runs of more than 127 ASCII or full-width Latin letters because the converter can truncate a word in its 128-byte buffer. NUL characters and text that produces no reading also return HTTP 400.
 
 The repository includes the code and models under [Apache-2.0](https://github.com/sizumita/awa-tts/blob/af1a0b2173c25994cdaa5096a0d455ed5d60714e/LICENSE). The upstream README credits kome-tts and chibi-tts as inspirations and does not identify the training audio.
+
+Verified on a Colab CPU runtime (no GPU, built with g++ 13.3) through the public `trycloudflare` URL. All four combinations of voice and G2P models returned 24 kHz WAV. The first launch, including the build, took about 17 seconds. Synthesis took about 0.02 seconds per second of audio on the runtime, but transfer through the tunnel dominated the response time: a 10-second clip took about 4.5 seconds, and 500-character inputs took 34–47 seconds. `clone`, other speeds, non-WAV formats and over-length input returned HTTP 400.
+
+Intelligibility is limited. Whisper large-v3-turbo matched a short greeting and most of a sentence with a date and time, but misheard words in every other test sentence, including one written only in kana. "Google Colab" was also misheard.
 
 ### chibi-tts
 

@@ -34,7 +34,7 @@ Google Colab 上で選択したローカル TTS を一時的に OpenAI 互換 `/
 | NeuTTS-Mini-1 | Colab 動作確認待ち | 日本語 / 英語 / フランス語 / ドイツ語 / スペイン語 / ポルトガル語 / イタリア語 / 韓国語 / 中国語 | 条件付き（生成音声も対象。年商100万米ドル以上は要確認） |
 | NeuTTS | 動作OK (CPU可・voice cloning) | 英語 / スペイン語 / ドイツ語 / フランス語 | 条件付き（既定Airは可 / Nanoは年商$5M未満） |
 | TinyTTS | 動作OK | 英語 | OK |
-| awa-tts | Colab 動作確認待ち | 日本語 | OK（Apache-2.0） |
+| awa-tts | Colab の CPU ランタイムで動作確認済み（GPU なし） | 日本語 | OK（Apache-2.0） |
 | chibi-tts | Colab L4 環境で動作確認済み（CPU のみ、VRAM 0 GB） | 日本語 | OK |
 | kome-tts | Colab L4 環境で動作確認済み（CPU のみ、VRAM 0 GB） | 日本語 | OK |
 | mame-tts | Colab L4 環境で動作確認済み（CPU のみ、VRAM 0 GB） | 日本語 / 英語 | OK |
@@ -2319,6 +2319,10 @@ Linux x86-64（AVX2）で Python 3.12、`neutts[watermark]` 2.0.1、CPU 版 PyTo
 - [音声合成処理](https://github.com/sizumita/awa-tts/blob/af1a0b2173c25994cdaa5096a0d455ed5d60714e/src/awa_tts.cpp)は文全体の音声をメモリに保持します。この API ではメモリ使用量を抑えるため、1回の入力を500文字までとしています。英字の変換には128バイトの作業領域を使い、長い単語の末尾が切れることがあるため、半角・全角の英字は連続127文字までです。上限を超えた場合や、NUL 文字を含む場合、読みを取得できない場合は HTTP 400 を返します。
 
 コードと同梱モデルのライセンスは [Apache-2.0](https://github.com/sizumita/awa-tts/blob/af1a0b2173c25994cdaa5096a0d455ed5d60714e/LICENSE) です。公式 README では kome-tts と chibi-tts に着想を得たと説明しています。学習に使った音声は明記されていません。
+
+Colab の CPU ランタイム（GPU なし、g++ 13.3 でビルド）で、公開 `trycloudflare` URL 経由で確認しました。音声モデルと読みのモデルの全4通りで 24 kHz WAV が返りました。初回起動はビルドを含めて約17秒でした。ランタイム内での合成時間は音声1秒あたり約0.02秒ですが、応答時間の大半はトンネル経由の転送にかかります。約10秒の音声で約4.5秒、500文字の入力で34〜47秒でした。`clone`、1.0 以外の速度、WAV 以外の形式、文字数の超過は HTTP 400 を返しました。
+
+音声の聞き取りやすさには限界があります。Whisper large-v3-turbo の書き起こしは、短いあいさつでは入力と一致し、日時を含む文でもほぼ一致しました。それ以外のテスト文では、かなだけの文も含めてすべてに聞き違いがありました。「Google Colab」も正しく書き起こされませんでした。
 
 ### chibi-tts
 

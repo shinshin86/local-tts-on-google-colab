@@ -301,8 +301,8 @@
     {
       "id": "awa-tts",
       "title": "awa-tts (CPU, Japanese, 24 kHz mono WAV)",
-      "status": "Colab verification pending",
-      "status_ja": "Colab 動作確認待ち",
+      "status": "Verified on a Colab CPU runtime (no GPU)",
+      "status_ja": "Colab の CPU ランタイムで動作確認済み（GPU なし）",
       "languages": "Japanese",
       "languages_ja": "日本語",
       "description": "[awa-tts](https://github.com/sizumita/awa-tts/blob/af1a0b2173c25994cdaa5096a0d455ed5d60714e/README.md) synthesizes Japanese on CPU. The installer builds only `awa-g2p` (standalone) and `awa-tts` from a pinned revision and reuses the binaries for that revision. It tries Clang first, then g++ with C++20 and `-Oz` support. If needed, it installs Clang and build tools on Colab.",
