@@ -40,6 +40,7 @@ from .magpie_tts import install as install_magpie_tts
 from .mame_tts import install as install_mame_tts
 from .maskgct import install as install_maskgct
 from .melo import install as install_melo
+from .ming3_tts import install as install_ming3_tts
 from .ming_omni_tts import install as install_ming_omni_tts
 from .miotts import install as install_miotts
 from .misotts import install as install_misotts
@@ -117,6 +118,7 @@ INSTALLERS = {
     "mame-tts": install_mame_tts,
     "MaskGCT": install_maskgct,
     "MeloTTS": install_melo,
+    "Ming-3.0-TTS": install_ming3_tts,
     "Ming-omni-TTS": install_ming_omni_tts,
     "MioTTS": install_miotts,
     "MisoTTS": install_misotts,

@@ -62,6 +62,7 @@
       "mame-tts",
       "MaskGCT",
       "MeloTTS",
+      "Ming-3.0-TTS",
       "Ming-omni-TTS",
       "MioTTS",
       "MisoTTS",
@@ -2783,6 +2784,64 @@
             "KR"
           ],
           "flag": "--melo-default-voice"
+        }
+      ]
+    },
+    {
+      "id": "Ming-3.0-TTS",
+      "title": "Ming-3.0-TTS (0.5B, CUDA GPU with BF16 support)",
+      "status": "Colab verification pending (BF16 GPU required)",
+      "status_ja": "Colab 動作確認待ち（BF16 対応 GPU が必要）",
+      "languages": "Japanese / Korean / German / French / Spanish / Chinese / English",
+      "languages_ja": "日本語 / 韓国語 / ドイツ語 / フランス語 / スペイン語 / 中国語 / 英語",
+      "description": "[Ming-3.0-TTS](https://github.com/inclusionAI/Ming-3.0-tts/blob/c88c023ea6ccc08fd1e7a1d289cb6246c21deff1/README.md) uses inclusionAI’s [0.5B checkpoint](https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B/blob/ffd36ab5764c39c7e5565dfed66a3aeeced58ab9/README.md) to synthesize seven languages. It requires a CUDA GPU with BF16 support and returns 44.1 kHz mono WAV (16-bit PCM) at `speed=1.0`.",
+      "description_ja": "[Ming-3.0-TTS](https://github.com/inclusionAI/Ming-3.0-tts/blob/c88c023ea6ccc08fd1e7a1d289cb6246c21deff1/README.md) は inclusionAI の [0.5B モデル](https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B/blob/ffd36ab5764c39c7e5565dfed66a3aeeced58ab9/README.md)を使い、7言語の音声を 44.1 kHz のモノラル WAV（16 ビット PCM）で返します。BF16 に対応した CUDA GPU が必要です。`speed` は 1.0 固定です。",
+      "notes": [
+        "- Japanese by default. Choose ja, ko, de, fr, es, zh or en. Set TEST_TEXT in the selected language. WAV only, 44.1 kHz, speed 1.0.",
+        "- default uses no reference. For clone, set both a WAV path on Colab and its transcript. Text normalization with pynini is disabled.",
+        "- MIT license for both the inference code and weights."
+      ],
+      "notes_ja": [
+        "- ライセンス: コードは [MIT](https://github.com/inclusionAI/Ming-3.0-tts/blob/c88c023ea6ccc08fd1e7a1d289cb6246c21deff1/LICENSE)、モデル重みは [MIT](https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B/blob/ffd36ab5764c39c7e5565dfed66a3aeeced58ab9/LICENSE)。商用利用: OK。 備考: 再配布時は著作権表示と MIT ライセンスの許諾文を残してください。"
+      ],
+      "prefix": "MING3_TTS",
+      "params": [
+        {
+          "name": "MING3_TTS_LANGUAGE_ID",
+          "default": "ja",
+          "type": "select",
+          "options": [
+            "ja",
+            "ko",
+            "de",
+            "fr",
+            "es",
+            "zh",
+            "en"
+          ],
+          "flag": "--ming3-tts-language-id"
+        },
+        {
+          "name": "MING3_TTS_DEFAULT_VOICE",
+          "default": "default",
+          "type": "select",
+          "options": [
+            "default",
+            "clone"
+          ],
+          "flag": "--ming3-tts-default-voice"
+        },
+        {
+          "name": "MING3_TTS_PROMPT_WAV",
+          "default": "",
+          "type": "string",
+          "flag": "--ming3-tts-prompt-wav"
+        },
+        {
+          "name": "MING3_TTS_PROMPT_TEXT",
+          "default": "",
+          "type": "string",
+          "flag": "--ming3-tts-prompt-text"
         }
       ]
     },

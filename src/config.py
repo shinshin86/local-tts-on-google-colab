@@ -495,6 +495,12 @@ class Settings:
     magpie_tts_language: str = "ja"
     magpie_tts_default_voice: str = "sofia"
     magpie_tts_text_normalization: bool = True
+    # Ming-3.0-TTS (0.5B dense checkpoint)
+    ming3_tts_language_id: str = "ja"
+    ming3_tts_default_voice: str = "default"
+    ming3_tts_prompt_wav: str = ""
+    ming3_tts_prompt_text: str = ""
+
     # Ming-omni-TTS (inclusionAI): 16.8B-A3B MoE audio LM (~3B active) with a
     # 12.5 Hz continuous tokenizer + DiT head. Runs in-process. `default` = the
     # built-in voice (zero speaker-embedding, no reference); `clone` = zero-shot

@@ -126,6 +126,8 @@ def resolve_selected_voice(settings: Settings) -> str:
         return settings.dots_tts_default_voice
     if settings.engine == "Magpie-TTS":
         return settings.magpie_tts_default_voice
+    if settings.engine == "Ming-3.0-TTS":
+        return settings.ming3_tts_default_voice
     if settings.engine == "Ming-omni-TTS":
         return settings.ming_omni_tts_default_voice
     if settings.engine == "KittenTTS":
@@ -637,6 +639,14 @@ def print_engine_voice_hints(settings: Settings):
         print("Magpie-TTS は日本語を含む12言語に対応します。Colab では L4 を選択してください。")
         print(f"language: {settings.magpie_tts_language} / デフォルト voice: {settings.magpie_tts_default_voice}")
         print("voice 候補: aria / jason / john / leo / sofia（公開チェックポイントは音声クローン非対応）")
+    elif settings.engine == "Ming-3.0-TTS":
+        print("Ming-3.0-TTS（0.5B、CUDA BF16、44.1 kHz WAV、speed=1.0）")
+        print(f"language_id: {settings.ming3_tts_language_id}（ja / ko / de / fr / es / zh / en）")
+        print(f"既定の voice: {settings.ming3_tts_default_voice}。default は参照音声を使いません。")
+        if settings.ming3_tts_prompt_wav and settings.ming3_tts_prompt_text:
+            print("clone は起動時の参照音声と書き起こしを使います。")
+        else:
+            print("clone には --ming3-tts-prompt-wav と --ming3-tts-prompt-text が必要です。")
     elif settings.engine == "Ming-omni-TTS":
         print("Ming-omni-TTS は inclusionAI の 16.8B-A3B MoE 音声 LM です（~3B active、12.5Hz 連続トークナイザ + DiT head、in-process）。")
         print(f"モデル: {settings.ming_omni_tts_hf_model}")

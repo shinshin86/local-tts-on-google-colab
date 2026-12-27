@@ -390,6 +390,10 @@ def parse_args():
     )
     parser.add_argument("--magpie-tts-default-voice", choices=["aria", "jason", "john", "leo", "sofia"], default="sofia")
     parser.add_argument("--magpie-tts-text-normalization", action=argparse.BooleanOptionalAction, default=True)
+    parser.add_argument("--ming3-tts-language-id", choices=["ja", "ko", "de", "fr", "es", "zh", "en"], default="ja")
+    parser.add_argument("--ming3-tts-default-voice", choices=["default", "clone"], default="default")
+    parser.add_argument("--ming3-tts-prompt-wav", default="")
+    parser.add_argument("--ming3-tts-prompt-text", default="")
     parser.add_argument("--ming-omni-tts-hf-model", default="inclusionAI/Ming-omni-tts-16.8B-A3B")
     parser.add_argument("--ming-omni-tts-default-voice", default="default")
     parser.add_argument("--ming-omni-tts-prompt-wav", default="")
@@ -828,6 +832,10 @@ def main():
         magpie_tts_language=args.magpie_tts_language,
         magpie_tts_default_voice=args.magpie_tts_default_voice,
         magpie_tts_text_normalization=args.magpie_tts_text_normalization,
+        ming3_tts_language_id=args.ming3_tts_language_id,
+        ming3_tts_default_voice=args.ming3_tts_default_voice,
+        ming3_tts_prompt_wav=args.ming3_tts_prompt_wav,
+        ming3_tts_prompt_text=args.ming3_tts_prompt_text,
         ming_omni_tts_hf_model=args.ming_omni_tts_hf_model,
         ming_omni_tts_default_voice=args.ming_omni_tts_default_voice,
         ming_omni_tts_prompt_wav=args.ming_omni_tts_prompt_wav,
