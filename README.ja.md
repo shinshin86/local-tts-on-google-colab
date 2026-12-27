@@ -42,7 +42,7 @@ Google Colab 上で選択したローカル TTS を一時的に OpenAI 互換 `/
 | KittenTTS-2-Mini | Colab L4 環境で動作確認済み（CPU のみ、VRAM 0 GB） | 日本語を含む16言語 | OK（Apache-2.0） |
 | KittenTTS-2 | L4 で動作確認（1.7B の音声言語モデル、約5.1GB VRAM、組み込み voice 115種、ボイスクローン対応） | 日本語・英語を含む16言語 | 条件付き（商用は登録が必要。年商または累計調達額が100万ドルを超えると失効） |
 | Sine-Wave-TTS | 動作OK（CPU のみ・モデル重みなし・Node.js 20+） | 日本語の電子音声（言葉としては聞き取れない） | OK |
-| Serifu-TTS | Colab 動作確認待ち | 日本語 | 条件付き（CC BY-SA 4.0、デコーダーは MIT） |
+| Serifu-TTS | Colab L4 環境で動作確認済み（CPU のみ、VRAM 0 GB） | 日本語 | 条件付き（CC BY-SA 4.0、デコーダーは MIT） |
 | Supertonic | 動作OK (CPU可・ONNX・~99M params) | 英語 / 日本語 / 韓国語 他 31言語 | OK |
 | Voxtral-TTS | 動作OK (GPU必須・VRAM 16GB+) | 英語 / フランス語 / スペイン語 他 9言語 | 不可 |
 | Sarashina-TTS | 動作OK (GPU必須・VRAM ~6GB) | 日本語 / 英語 | 不可 |
@@ -2396,12 +2396,14 @@ Colab の L4 で、trycloudflare の URL 経由で動作を確認しました。
 [Serifu-TTS](https://huggingface.co/erlidev/serifu-tts/blob/543ccd5c647bf3d3bd1caba38d334b9536131ab6/README.md) は日本語専用の音声合成モデルです。CPU 版 ONNX Runtime で動作し、GPU は不要です。`SERIFU_TTS_DEFAULT_VOICE` で `Shiori`（栞、既定）、`Nagi`（凪）、`Koharu`（小春）、`Rin`（凛）、`Toya`（冬弥）、`Gen`（玄）から選べます。`voice` を省略するか `default` にすると、この設定を使います。
 
 - `SERIFU_TTS_SEED` には0以上の整数を指定します（既定は0）。この API では `speed` を0.5〜2.0の範囲で指定できます。出力は24 kHz モノラル WAV です。ボイスクローンと感情指定には対応していません。
-- [公式の参照コード](https://huggingface.co/erlidev/serifu-tts/blob/543ccd5c647bf3d3bd1caba38d334b9536131ab6/reference/serifu_voice.py) には単語の読みとアクセントを指定できる Python メソッド `word()` があります。この API は `sentence()` と `say()` を使い、文の読みとアクセントを自動で推定します。公式の説明では、未知の漢字や英字の読みを誤ったり、低い声で音がかすれたりすることがあります。
+- [公式の参照コード](https://huggingface.co/erlidev/serifu-tts/blob/543ccd5c647bf3d3bd1caba38d334b9536131ab6/reference/serifu_voice.py) には単語の読みとアクセントを指定できる Python メソッド `word()` があります。この API は `sentence()` と `say()` を使い、文の読みとアクセントを自動で推定します。公式の説明では、未知の漢字や英字の読みを誤ったり、低い声で音がかすれたりすることがあります。「Colab」のように辞書にない英単語を含む文は、該当する語を示して HTTP 400 を返します。その語をカナで書いてください。空白と改行は上流のコードではエラーになるため、この API では読点に置き換えて読みます。
 - 読みとアクセントの推定には **`haqumei==0.12.4`** が必要です。インストーラーでは Python 3.12、NumPy 2.3.5、ONNX Runtime 1.24.4、huggingface-hub 1.7.2 を使います。
 
 Serifu TTS by erlidev, https://huggingface.co/erlidev/serifu-tts, CC BY-SA 4.0
 
 インストーラーは上流のファイルを改変せずに取得します。[公式ライセンス](https://huggingface.co/erlidev/serifu-tts/blob/543ccd5c647bf3d3bd1caba38d334b9536131ab6/LICENSE)によると、参照コードや重みを含む上流リポジトリの全ファイルに、`models/decoder.onnx` を除き [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ja) が適用されます。商用利用も可能です。出典と変更点を明示し、改変版を共有する場合は同じライセンスを適用してください。Aratako のデコーダーは MIT です。複製物や実質的な部分には著作権表示と許諾文を含めてください。生成音声すべてに出典表示や同一ライセンスでの共有が必要かどうかは、公式ライセンスとモデルカードに明記されていません。
+
+Colab の L4 環境（CPU で実行）で、公開 `trycloudflare` URL 経由で確認しました。6話者すべてと `speed=1.5` で 24 kHz WAV が返りました。初回起動は約35秒、5〜6秒の音声の生成は2〜4秒でした。日付、時刻、小数、「GoogleのAPI」を含む文でも、Whisper large-v3-turbo の書き起こしは同音異字を除いて入力文と一致しました。`clone`、`emotion` の指定、未知の話者は HTTP 400 を返しました。
 
 ### Supertonic
 

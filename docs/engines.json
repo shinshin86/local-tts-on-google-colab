@@ -4418,8 +4418,8 @@
     {
       "id": "Serifu-TTS",
       "title": "Serifu-TTS (Japanese, CPU, ONNX, 6 built-in voices)",
-      "status": "Colab verification pending",
-      "status_ja": "Colab 動作確認待ち",
+      "status": "Verified in a Colab L4 runtime (CPU only, 0 GB VRAM)",
+      "status_ja": "Colab L4 環境で動作確認済み（CPU のみ、VRAM 0 GB）",
       "languages": "Japanese",
       "languages_ja": "日本語",
       "description": "[Serifu-TTS](https://huggingface.co/erlidev/serifu-tts/blob/543ccd5c647bf3d3bd1caba38d334b9536131ab6/README.md) reads Japanese on CPU with ONNX Runtime. No GPU is required. Choose `Shiori` (default), `Nagi`, `Koharu`, `Rin`, `Toya` or `Gen` with `SERIFU_TTS_DEFAULT_VOICE`. Omitting `voice` or sending `default` uses that setting.",

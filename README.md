@@ -42,7 +42,7 @@ Supported engines:
 | KittenTTS-2-Mini | Verified in a Colab L4 runtime (CPU only, 0 GB VRAM) | 16 languages including Japanese | OK (Apache-2.0) |
 | KittenTTS-2 | Works on L4 (1.7B speech LM, ~5.1GB VRAM, 115 built-in voices, voice cloning) | 16 languages incl. Japanese / English | Conditional (register for commercial use; ends above USD 1M revenue or funding) |
 | Sine-Wave-TTS | Works on Colab (CPU only, no model weights, Node.js 20+) | Japanese electronic vocalization (not intelligible speech) | OK |
-| Serifu-TTS | Colab verification pending | Japanese | Conditional (CC BY-SA 4.0, MIT decoder) |
+| Serifu-TTS | Verified in a Colab L4 runtime (CPU only, 0 GB VRAM) | Japanese | Conditional (CC BY-SA 4.0, MIT decoder) |
 | Supertonic | Works (CPU OK, ONNX, ~99M params) | English / Japanese / Korean and 31 languages | OK |
 | Voxtral-TTS | Works (GPU required, VRAM 16GB+) | English / French / Spanish and 9 languages | Not allowed |
 | Orpheus-TTS | Not working (HF-gated weights, requires Llama 3.2 license acceptance + `HF_TOKEN`) | English (Llama-3.2-3B base, vLLM) | Conditional (Llama Community License) |
@@ -2395,12 +2395,14 @@ The upstream Node.js server already implements `/v1/audio/speech`; this project 
 [Serifu-TTS](https://huggingface.co/erlidev/serifu-tts/blob/543ccd5c647bf3d3bd1caba38d334b9536131ab6/README.md) reads Japanese on CPU with ONNX Runtime. No GPU is required. Choose `Shiori` (default), `Nagi`, `Koharu`, `Rin`, `Toya` or `Gen` with `SERIFU_TTS_DEFAULT_VOICE`. Omitting `voice` or sending `default` uses that setting.
 
 - Set `SERIFU_TTS_SEED` to a non-negative integer (default 0). The API accepts `speed` from 0.5 to 2.0 and returns 24 kHz mono WAV. Voice cloning and emotion control are unavailable.
-- The [reference implementation](https://huggingface.co/erlidev/serifu-tts/blob/543ccd5c647bf3d3bd1caba38d334b9536131ab6/reference/serifu_voice.py) estimates readings and pitch accents for sentences. Its separate Python `word()` method supports explicit readings and pitch accents for individual words. The speech endpoint uses `sentence()` and `say()`. Upstream notes that unfamiliar kanji and Latin words can be misread and lower voices may sound rough.
+- The [reference implementation](https://huggingface.co/erlidev/serifu-tts/blob/543ccd5c647bf3d3bd1caba38d334b9536131ab6/reference/serifu_voice.py) estimates readings and pitch accents for sentences. Its separate Python `word()` method supports explicit readings and pitch accents for individual words. The speech endpoint uses `sentence()` and `say()`. Upstream notes that unfamiliar kanji and Latin words can be misread and lower voices may sound rough. A Latin word missing from the dictionary, such as “Colab”, returns HTTP 400 naming the word. Write it in kana instead. The wrapper reads spaces and line breaks as pauses because the upstream code rejects them.
 - The reading and accent networks require **`haqumei==0.12.4`**. This installer uses Python 3.12, NumPy 2.3.5, ONNX Runtime 1.24.4 and huggingface-hub 1.7.2.
 
 Serifu TTS by erlidev, https://huggingface.co/erlidev/serifu-tts, CC BY-SA 4.0
 
 The installer downloads the [upstream files](https://huggingface.co/erlidev/serifu-tts/blob/543ccd5c647bf3d3bd1caba38d334b9536131ab6/LICENSE) unchanged. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) covers all files in that repository, including the reference code and weights, except `models/decoder.onnx`. Commercial use is allowed. Credit the source, indicate changes and share modified versions under the same license. The decoder by Aratako is MIT. Include its copyright and permission notices with copies or substantial portions. The upstream license and model card do not specify whether attribution or ShareAlike applies to every generated recording.
+
+Verified in a Colab L4 runtime on CPU through the public `trycloudflare` URL. All six voices and `speed=1.5` returned 24 kHz WAV. The first launch took about 35 seconds and requests for 5–6 seconds of audio took 2–4 seconds. Whisper large-v3-turbo transcripts matched the input apart from homophones, including a date, a time, a decimal and “GoogleのAPI”. `clone`, an `emotion` field and unknown voices returned HTTP 400.
 
 ### Supertonic
 
