@@ -24,7 +24,7 @@ Google Colab 上で選択したローカル TTS を一時的に OpenAI 互換 `/
 | Irodori-TTS-v5-PDD | T4 で動作確認済み（GPU 必須、DeNA による v5-Small の 4/2 ステップ蒸留版、VRAM 約7.4GiB） | 日本語 | OK |
 | Piper | 動作OK | 英語（デフォルト）/ 多言語 | 既定は不可（既定音声が研究用途のみ） |
 | Piper-Plus | 動作OK | 日本語 / 英語 / 中国語 他 6言語 | OK |
-| LongTail-TTS | Colab 動作確認待ち（BF16 対応 GPU が必要） | 日本語 | 不可 |
+| LongTail-TTS | Colab L4 で動作確認済み（BF16 対応 GPU が必要、VRAM 約 4.6 GiB） | 日本語 | 不可 |
 | Qwen3-TTS | 動作OK (GPU必須) | 日本語 / 英語 / 中国語 他 10言語 | OK |
 | VoxCPM2 | 動作OK (GPU必須) | 日本語 / 英語 / 中国語 他 30言語 | OK |
 | MOSS-TTS-Nano | 動作（出力が約2秒で切れる） | 日本語 / 英語 / 中国語 他 20言語 | OK |
@@ -33,9 +33,9 @@ Google Colab 上で選択したローカル TTS を一時的に OpenAI 互換 `/
 | NeuTTS-Mini-1 | Colab 動作確認待ち | 日本語 / 英語 / フランス語 / ドイツ語 / スペイン語 / ポルトガル語 / イタリア語 / 韓国語 / 中国語 | 条件付き（生成音声も対象。年商100万米ドル以上は要確認） |
 | NeuTTS | 動作OK (CPU可・voice cloning) | 英語 / スペイン語 / ドイツ語 / フランス語 | 条件付き（既定Airは可 / Nanoは年商$5M未満） |
 | TinyTTS | 動作OK | 英語 | OK |
-| chibi-tts | Colab 動作確認待ち | 日本語 | OK |
-| kome-tts | Colab 動作確認待ち | 日本語 | OK |
-| mame-tts | Colab 動作確認待ち | 日本語 / 英語 | OK |
+| chibi-tts | Colab L4 環境で動作確認済み（CPU のみ、VRAM 0 GB） | 日本語 | OK |
+| kome-tts | Colab L4 環境で動作確認済み（CPU のみ、VRAM 0 GB） | 日本語 | OK |
+| mame-tts | Colab L4 環境で動作確認済み（CPU のみ、VRAM 0 GB） | 日本語 / 英語 | OK |
 | tiny-voca | Colab L4 環境で動作確認済み（CPU のみ、VRAM 0 GB） | 英語 | OK |
 | KittenTTS | 動作OK（CPU のみ・ONNX・15M〜80M params） | 英語 | OK |
 | KittenTTS-2 | L4 で動作確認（1.7B の音声言語モデル、約5.1GB VRAM、組み込み voice 115種、ボイスクローン対応） | 日本語・英語を含む16言語 | 条件付き（商用は登録が必要。年商または累計調達額が100万ドルを超えると失効） |
@@ -79,9 +79,9 @@ Google Colab 上で選択したローカル TTS を一時的に OpenAI 互換 `/
 | dots.tts | Colab L4 動作確認済み（GPU 必須、bf16 常駐 ~5.4GB、出力 48 kHz。重みは ungated で `HF_TOKEN` 不要。ゼロショット cloning モデルのため `default` は話者がランダム、安定した声色は `clone` を使用） | 24 言語（日本語含む） | OK |
 | LFM2.5-Audio-JP | Colab L4 動作確認済み（GPU 必須、VRAM 常駐 ~6.3GB。重みは ungated で `HF_TOKEN` 不要。内蔵の日本語ボイス1種のみ、cloning 非対応。出力 24 kHz） | 日本語 | 条件付き（年商上限あり） |
 | Magpie-TTS | Colab L4 で動作確認済み（NVIDIA GPU 必須、VRAM 約 3.9 GB） | 日本語を含む12言語 | ライセンス条件の範囲で可 |
-| Ming-3.0-TTS | Colab 動作確認待ち（BF16 対応 GPU が必要） | 日本語 / 韓国語 / ドイツ語 / フランス語 / スペイン語 / 中国語 / 英語 | OK |
+| Ming-3.0-TTS | Colab L4 で動作確認済み（BF16 対応 GPU が必要、VRAM 約 3.2 GiB） | 日本語 / 韓国語 / ドイツ語 / フランス語 / スペイン語 / 中国語 / 英語 | OK |
 | Ming-omni-TTS | Colab A100 動作確認済み（**A100 40GB 必須** — 16.8B-A3B MoE、ロード時 ~35GB VRAM。40GB に収めるため `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` が必要で L4 24GB では動かない。重みは ungated で `HF_TOKEN` 不要。zero-shot cloning。出力 44.1 kHz） | 中国語 / 英語が中心（広東語などの方言制御あり） | OK |
-| Drama-3-Japanese-v2 | Colab 動作確認待ち（L4 GPU 向け） | 日本語 | 条件付き |
+| Drama-3-Japanese-v2 | Colab L4 で動作確認済み（PRQ2_G16、VRAM 約 15.7 GiB、初回起動 約12分） | 日本語 | 条件付き |
 | drama3-small | Colab L4 動作確認済み（公開URL経由で確認。既定モデルと `--drama3-model japanese` の両方。GPU 必須、VRAM 常駐 約10GB。固定コミットの audio.cpp にモデル同梱のパッチを当てて**初回起動時に CUDA でビルド（約10分）**し、2回目以降はビルドを再利用。Fish Audio Drama 3 を枝刈り・IQ3_XXS 量子化した GGUF で約10.5GB。`default` は話者がランダムで数秒の無音が入ることがあるため、声をそろえるなら `clone` を使用。**Fish Audio Community License のため、第三者向けの Hosted Service は不可**） | 日本語 / 英語 | 条件付き（非商用、または年商50万ドル未満） |
 | DramaBox | Colab A100 動作確認済み（GPU 必須、VRAM ~24GB ピーク、**LTX-2 Community License — 非競合条項あり**） | 英語 | 条件付き（年商$10M以上は要商用ライセンス） |
 | Scenema | **Colab A100（40GB VRAM）必須**。初回起動時に約 38GB ダウンロード。音声モデルは LTX-2.3 派生のため **LTX-2 Community License**（DramaBox と同じ）。Gemma 3 12B IT 利用（HF gated、`HF_TOKEN` 必須） | 英語中心の多言語 | 条件付き（年商$10M以上は要商用ライセンス / Gemma規約） |
@@ -2166,7 +2166,9 @@ GPU 必須: int4 パスは Triton カーネルを使用するため、Linux + CU
 - 出力の公開・共有、モデルや派生モデルの再配布、研究結果の公表・発表時には「LongTail-TTS by Sakana AI」と明記してください。音声を他の人に提供する際は、AI が合成した音声であることも分かりやすく表示してください。非公開のブラインド評価や匿名査読の例外は第 5.3 項を参照してください。
 - 特定の個人の声を再現した音声を公開する場合は、生成と公開の両方について、本人または正当な権限を持つ人から事前に許可を得てください。モデルの再配布には、同じライセンスの適用、全文と [NOTICE](https://huggingface.co/SakanaAI/longtail-tts/blob/3b3882787e4ca1bf8ee3d2768d42c7f34fcd37b2/NOTICE) などの同梱、変更内容の明示も必要です。
 
-[Sakana AI の推論コード](https://github.com/SakanaAI/longtail-tts/blob/e64d128e071ade6980b260755713e7fcbeebb3e9/longtail_tts/inference.py) は vLLM-Omni を使います。このラッパーでは Python 3.12 と `qwen-tts==0.1.1` の CustomVoice を使い、全角数字をそのまま渡します。言語は `Auto`、非ストリーミングで、初期値は `LONGTAIL_TTS_SEED=42`、`LONGTAIL_TTS_MAX_NEW_TOKENS=2048`（1〜2048）です。BF16 対応の CUDA GPU が必要です。重みと音声トークナイザーのファイルは合計約 4.52 GB で、必要な VRAM は未確認です。
+[Sakana AI の推論コード](https://github.com/SakanaAI/longtail-tts/blob/e64d128e071ade6980b260755713e7fcbeebb3e9/longtail_tts/inference.py) は vLLM-Omni を使います。このラッパーでは Python 3.12 と `qwen-tts==0.1.1` の CustomVoice を使い、全角数字をそのまま渡します。言語は `Auto`、非ストリーミングで、初期値は `LONGTAIL_TTS_SEED=42`、`LONGTAIL_TTS_MAX_NEW_TOKENS=2048`（1〜2048）です。BF16 対応の CUDA GPU が必要です。重みと音声トークナイザーのファイルは合計約 4.52 GB です。
+
+Colab の L4 で、検証者だけが使う公開 `trycloudflare` URL 経由で確認しました。VRAM 使用量は約 4.6 GiB、起動は約94秒でした。24 kHz WAV が返り、生成には音声1秒あたり約2.5秒かかりました。難読語（躊躇い、懐）や全角数字を含む文でも、Whisper large-v3-turbo の書き起こしが読みどおりになりました。`clone`、参照音声の指定、1.0 以外の `speed` は HTTP 400 を返しました。
 
 ### Qwen3-TTS
 
@@ -2237,6 +2239,8 @@ Linux x86-64（AVX2）で Python 3.12、`neutts[watermark]` 2.0.1、CPU 版 PyTo
 
 基本モデルの学習には Irodori-TTS v4.1-Small の合成音声を使っています。Irodori-TTS の公式実装は出力に SilentCipher の透かしを入れます。今回使う chibi-tts の推論コードには、透かしを追加する処理は見当たりませんでした。
 
+Colab の L4 環境（CPU で実行）で、公開 `trycloudflare` URL 経由で確認しました。4つのモデルすべてで 24 kHz WAV が返りました。`chibi-tts-shitora` の `mio` 以外は、全話者を試しています。初回起動は約34秒、5〜6秒の音声の生成は2〜4秒でした。Whisper large-v3-turbo の書き起こしは、同音異字を除いて入力文と一致しました。`clone`、空の `voice`、範囲外の `speed`、`mp3` は HTTP 400 を返しました。
+
 ### kome-tts
 
 [kome-tts](https://github.com/satoru-net/kome-tts/blob/244108d8cb5993b39b908f722d8a200032b3c92a/README.md) は、日本語の音声合成エンジンの試作版です。Colab では OS の辞書に依存しない[辞書内蔵版](https://github.com/satoru-net/kome-tts/blob/244108d8cb5993b39b908f722d8a200032b3c92a/standalone/README.md)を使い、mame-yomi が漢字の読みとアクセントを決めます。Node.js 20.12 以降と WebAssembly SIMD が必要です。CPU で合成し、24 kHz のモノラル WAV（16 ビット PCM）を返します。
@@ -2249,7 +2253,9 @@ Linux x86-64（AVX2）で Python 3.12、`neutts[watermark]` 2.0.1、CPU 版 PyTo
 
 `voice` を省略するか `default` を指定すると、`KOME_TTS_DEFAULT_VOICE`（`--kome-tts-default-voice`）の設定を使います。`speed` は 0.25〜4.0 の範囲で指定できます。音声クローンには対応していません。
 
-開発元によると、辞書内蔵版の評価結果は JSUT 1,000 文で読みの文正解率が 79.6%、アクセント一致率が 80.8% です。開発元が動作を確認したのは macOS の Node.js 26 と Chrome です。Colab（Linux）での動作は未確認です。
+開発元によると、辞書内蔵版の評価結果は JSUT 1,000 文で読みの文正解率が 79.6%、アクセント一致率が 80.8% です。開発元が動作を確認したのは macOS の Node.js 26 と Chrome です。
+
+Colab の L4 環境（CPU で実行、Linux、Node.js 22）で、公開 `trycloudflare` URL 経由で確認しました。3サイズすべてと `speed=1.5` で 24 kHz WAV が返りました。起動は約14秒、約6秒の音声の生成は3秒前後でした。Whisper large-v3-turbo の書き起こしは、同音異字を除いて入力文と一致しました。Node.js のワーカーを強制終了しても、次のリクエストで復旧しました。`clone` は HTTP 400 を返しました。
 
 ### mame-tts
 
@@ -2262,6 +2268,8 @@ Linux x86-64（AVX2）で Python 3.12、`neutts[watermark]` 2.0.1、CPU 版 PyTo
 `voice` を省略するか `default` を指定すると、`MAME_TTS_DEFAULT_VOICE`（`--mame-tts-default-voice`、初期値は `yamato`）の設定を使います。`speed` は 0.25〜4.0 の範囲で指定できます。音声クローンには対応していません。
 
 開発元は JSUT コーパスの 1,000 文で日本語の読みを評価しました。長音の表記をそろえてから比較した結果、mame-yomi の読みが文全体で正解と一致した割合は 79.6% でした。
+
+Colab の L4 環境（CPU で実行、Node.js 22）で、公開 `trycloudflare` URL 経由で確認しました。4話者とも日本語と英語で 24 kHz WAV が返りました。起動は約13秒、4〜6秒の音声の生成は2〜3秒でした。Whisper large-v3-turbo の書き起こしは、日本語では同音異字を除いて入力文と一致しました。英語では、3話者で文末の「Colab」だけが別の語になりました。`clone` は HTTP 400 を返しました。
 
 ### tiny-voca
 
@@ -2808,6 +2816,8 @@ NeMo Speech のコードは Apache 2.0 です。Magpie-TTS と NanoCodec の重�
 
 専用の Python 3.11 環境に PyTorch と torchaudio 2.6.0（CUDA 12.4）、Transformers 4.46.3 をインストールします。FlashAttention の追加パッケージは使わず、PyTorch の SDPA を使います。pynini によるテキスト正規化は無効です。数字や単位の読みを指定したい場合は、読み方を文字で入力してください。
 
+Colab の L4 で、公開 `trycloudflare` URL 経由で確認しました。VRAM 使用量は約 3.2 GiB、起動は約80秒でした。日本語と英語は、`default` と `clone` のどちらでも 44.1 kHz WAV が返りました。生成には音声1秒あたり約3秒かかりました。短い文では、Whisper large-v3-turbo の書き起こしが同音異字を除いて入力文と一致しました。参照音声なしで文語調の長文を読ませると、数か所の読み間違いがありました。韓国語、ドイツ語、フランス語、スペイン語、中国語は未検証です。
+
 ### Ming-omni-TTS
 
 inclusionAI の [Ming-omni-tts](https://github.com/inclusionAI/Ming-omni-tts) の **16.8B-A3B** チェックポイントです。Mixture-of-Experts の音声言語モデル（active ~3B パラメータ）で、独自の 12.5 Hz 連続トークナイザ + DiT（diffusion-transformer）音響ヘッド（44.1 kHz codec）で構成されます。zero-shot voice cloning、自然言語による voice design、感情・方言・話速の制御、さらに BGM 付き音声生成や TTA まで対応し、中国語（広東語含む）と英語に強みがあります。デフォルトモデル: `inclusionAI/Ming-omni-tts-16.8B-A3B`。
@@ -2975,7 +2985,7 @@ Colab T4 で確認済み: エンジン・`/v1` エンドポイント・trycloudf
 
 **Built with Fish Audio**。公開 URL は自分だけで使い、他人に共有しないでください。第三者が自分の文章や音声を送って合成できるサービスの提供には、有償・無償を問わず Fish Audio との別途書面契約が必要です。
 
-`DRAMA3_V2_MODEL` の初期値は `PRQ2_G16`（14.31 GB）です。配布元の測定では VRAM 使用量は 16.05 GiB でした。`PRQ3_G16`（18.33 GB）は 20.40 GiB で、L4 では空きメモリに余裕がありません。いずれもこのリポジトリでの Colab 実測値ではありません。
+`DRAMA3_V2_MODEL` の初期値は `PRQ2_G16`（14.31 GB）です。配布元の測定では VRAM 使用量は 16.05 GiB でした。`PRQ3_G16`（18.33 GB）は 20.40 GiB で、L4 では空きメモリに余裕がありません。
 
 - `voice="default"` は参照音声を使いません。`voice_caption` で声質を、`style_caption` で話し方を指定します。たとえば `[voice: 低く柔らかい声][style: ゆっくり丁寧に]おはようございます。` のように本文の先頭にも書けます。キャプションの中に角括弧や改行は使えません。v1 の日本語タグは使えません。
 - `voice="clone"` には、起動時に Colab 上の WAV のパスを `DRAMA3_V2_PROMPT_WAV` に、書き起こしを `DRAMA3_V2_PROMPT_TEXT` に指定します。話し方は指定できますが、声質のキャプションとは併用できません。リクエストに音声データやパスは指定できません。
@@ -2984,6 +2994,8 @@ Colab T4 で確認済み: エンジン・`/v1` エンドポイント・trycloudf
 出力は WAV のみで、`speed` は 1.0 固定です。初期設定は `temperature=0.7`、`top_p=0.7`、`top_k=30` です。生成が止まらない場合に備え、`DRAMA3_V2_MAX_SECONDS` でチャンクごとの上限を設定します（初期値 30 秒、1〜90 秒）。長文の音声全体はこの秒数を超えることがあります。入力はキャプション込みで 500 文字までです。超えると HTTP 400 を返すので、文を分けて送ってください。
 
 [利用条件](https://huggingface.co/StudioYebisu-ship-it/Drama-3-Japanese-v2-speech-cpp-gguf/blob/98e5763128de015487fe2fffe2df8c531bae6a31/LICENSE)では、研究・非商用利用に加え、関連会社を含む年間総売上が 50 万米ドル未満の場合に条件付きで商用利用を認めています。本人の同意などの権限を得ずに声を模倣したり、人を欺くためになりすましたり、出力を他の音声生成モデルの学習に使ったりしないでください。
+
+Colab の L4 と `PRQ2_G16` で、公開 `trycloudflare` URL 経由で確認しました。初回起動はダウンロードと CUDA ビルドを含めて約12分、VRAM 使用量は約 15.7 GiB でした。参照なし、声質と話し方のキャプション、`clone`、複数文の長文で 44.1 kHz WAV が返りました。生成には音声1秒あたり約1.5秒かかりました。Whisper large-v3-turbo の書き起こしは、同音異字を除いて入力文と一致しました。`clone` と声質キャプションの併用、リクエストでの参照音声の指定、500文字を超える入力は HTTP 400 を返しました。`PRQ3_G16` は未検証です。
 
 ### drama3-small
 

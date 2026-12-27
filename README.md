@@ -24,7 +24,7 @@ Supported engines:
 | Irodori-TTS-v5-PDD | Works on T4 (GPU required; DeNA's 4/2-step distillation of v5-Small; ~7.4 GiB VRAM observed) | Japanese | OK |
 | Piper | Works | English (default) / multilingual | Not with defaults (default voice is research-only) |
 | Piper-Plus | Works | Japanese / English / Chinese and 6 languages | OK |
-| LongTail-TTS | Colab verification pending (BF16 GPU required) | Japanese | Not allowed |
+| LongTail-TTS | Verified on Colab L4 (BF16 GPU required, ~4.6 GiB VRAM) | Japanese | Not allowed |
 | Qwen3-TTS | Works (GPU required) | Japanese / English / Chinese and 10 languages | OK |
 | VoxCPM2 | Works (GPU required) | Japanese / English / Chinese and 30 languages | OK |
 | MOSS-TTS-Nano | Works (output truncated to ~2s) | Japanese / English / Chinese and 20 languages | OK |
@@ -33,9 +33,9 @@ Supported engines:
 | NeuTTS-Mini-1 | Colab verification pending | Japanese / English / French / German / Spanish / Portuguese / Italian / Korean / Chinese | Conditional (includes outputs, check terms at USD 1M annual revenue or above) |
 | NeuTTS | Works (CPU OK, voice cloning) | English / Spanish / German / French | Conditional (default Air OK; Nano below $5M revenue) |
 | TinyTTS | Works | English | OK |
-| chibi-tts | Colab verification pending | Japanese | OK |
-| kome-tts | Colab verification pending | Japanese | OK |
-| mame-tts | Colab verification pending | Japanese / English | OK |
+| chibi-tts | Verified in a Colab L4 runtime (CPU only, 0 GB VRAM) | Japanese | OK |
+| kome-tts | Verified in a Colab L4 runtime (CPU only, 0 GB VRAM) | Japanese | OK |
+| mame-tts | Verified in a Colab L4 runtime (CPU only, 0 GB VRAM) | Japanese / English | OK |
 | tiny-voca | Verified in a Colab L4 runtime (CPU only, 0 GB VRAM) | English | OK |
 | KittenTTS | Works (CPU only, ONNX, 15M–80M params) | English | OK |
 | KittenTTS-2 | Works on L4 (1.7B speech LM, ~5.1GB VRAM, 115 built-in voices, voice cloning) | 16 languages incl. Japanese / English | Conditional (register for commercial use; ends above USD 1M revenue or funding) |
@@ -79,9 +79,9 @@ Supported engines:
 | dots.tts | Works on Colab L4 (GPU required, bf16 resident ~5.4GB, 48 kHz output; ungated weights, no `HF_TOKEN`; zero-shot cloning model — `default` is a random speaker, use `clone` for a stable voice) | 24 languages (incl. Japanese) | OK |
 | LFM2.5-Audio-JP | Works on Colab L4 (GPU required, ~6.3GB VRAM resident; ungated weights, no `HF_TOKEN`; single built-in Japanese voice, no cloning; 24 kHz output) | Japanese | Conditional (revenue cap) |
 | Magpie-TTS | Verified on Colab L4 (NVIDIA GPU required, ~3.9 GB VRAM) | 12 languages, including Japanese | OK under license terms |
-| Ming-3.0-TTS | Colab verification pending (BF16 GPU required) | Japanese / Korean / German / French / Spanish / Chinese / English | OK |
+| Ming-3.0-TTS | Verified on Colab L4 (BF16 GPU required, ~3.2 GiB VRAM) | Japanese / Korean / German / French / Spanish / Chinese / English | OK |
 | Ming-omni-TTS | Works on Colab A100 (verified; **A100 40GB required** — 16.8B-A3B MoE, ~35GB VRAM at load, needs `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` to fit and will not run on L4 24GB; ungated weights, no `HF_TOKEN`; zero-shot cloning; 44.1 kHz output) | Chinese / English-centric (dialect control incl. Cantonese) | OK |
-| Drama-3-Japanese-v2 | Colab verification pending (targets L4 GPU) | Japanese | Conditional |
+| Drama-3-Japanese-v2 | Verified on Colab L4 with PRQ2_G16 (~15.7 GiB VRAM, ~12 min first launch) | Japanese | Conditional |
 | drama3-small | Works on Colab L4 (verified through the public URL, default model and `--drama3-model japanese`; GPU required, ~10 GB VRAM resident; audio.cpp at a pinned commit + the model repo's patch is **built with CUDA on first launch (~10 min)**, later launches reuse the build; Fish Audio Drama 3 derivative, pruned + IQ3_XXS GGUF ~10.5 GB; `default` is a random speaker and sometimes leaves multi-second silences, use `clone` for a stable voice; **Fish Audio Community License — no Hosted Service for third parties**) | Japanese / English | Conditional (non-commercial, or under USD 500k annual revenue) |
 | DramaBox | Works on Colab A100 (GPU required, VRAM ~24GB peak, **LTX-2 Community License — non-compete clause**) | English | Conditional (commercial license for $10M+ revenue) |
 | Scenema | **Not verified on Colab** — text encoder is Gemma 3 12B IT (HF-gated), so running this engine requires accepting the Gemma Terms of Use on Hugging Face and providing `HF_TOKEN` via Colab Secrets. Code paths are in place but end-to-end Colab verification was deferred because `HF_TOKEN` setup is out of scope for this repo's default workflow. **Requires Colab A100 (40GB VRAM)**. First-run downloads ~38GB. Audio model derived from LTX-2.3 → **LTX-2 Community License** (same as DramaBox) | English-centric multilingual | Conditional (commercial license for $10M+ revenue; Gemma terms) |
@@ -2165,7 +2165,9 @@ A lightweight, Japanese-capable TTS based on [ayutaz/piper-plus](https://github.
 - Credit **LongTail-TTS by Sakana AI** when publishing or sharing outputs, redistributing the model or derivatives, or publishing or presenting research results. Clearly and prominently identify shared audio as AI-generated speech. See §5.3 for limited exceptions during controlled blind evaluations and confidential double-blind review.
 - Public release of speech replicating a specific person’s voice requires prior permission covering both generation and release from that person or an authorized representative. Model redistribution also requires the same license, its full text, applicable [notices](https://huggingface.co/SakanaAI/longtail-tts/blob/3b3882787e4ca1bf8ee3d2768d42c7f34fcd37b2/NOTICE) and prominent disclosure of changes.
 
-[Sakana AI’s inference code](https://github.com/SakanaAI/longtail-tts/blob/e64d128e071ade6980b260755713e7fcbeebb3e9/longtail_tts/inference.py) uses vLLM-Omni. This wrapper uses Python 3.12 and CustomVoice in `qwen-tts==0.1.1`. It preserves full-width digits and uses `Auto` language mode with non-streaming generation. Defaults are `LONGTAIL_TTS_SEED=42` and `LONGTAIL_TTS_MAX_NEW_TOKENS=2048` (range 1–2048). A BF16-capable CUDA GPU is required. The weights and speech tokenizer total about 4.52 GB on disk. VRAM requirements are unverified.
+[Sakana AI’s inference code](https://github.com/SakanaAI/longtail-tts/blob/e64d128e071ade6980b260755713e7fcbeebb3e9/longtail_tts/inference.py) uses vLLM-Omni. This wrapper uses Python 3.12 and CustomVoice in `qwen-tts==0.1.1`. It preserves full-width digits and uses `Auto` language mode with non-streaming generation. Defaults are `LONGTAIL_TTS_SEED=42` and `LONGTAIL_TTS_MAX_NEW_TOKENS=2048` (range 1–2048). A BF16-capable CUDA GPU is required. The weights and speech tokenizer total about 4.52 GB on disk.
+
+Verified on Colab L4 through the public `trycloudflare` URL, used only by the tester. The server used about 4.6 GiB of VRAM and launch took about 94 seconds. Requests returned 24 kHz WAV and took about 2.5 seconds per second of audio. Whisper large-v3-turbo transcripts matched sentences with rare kanji (躊躇い, 懐) and full-width digits. `clone`, reference fields and other speeds returned HTTP 400.
 
 ### Qwen3-TTS
 
@@ -2236,6 +2238,8 @@ The API accepts `speed` from 0.25 to 4.0. Voice cloning is unavailable. Requesti
 
 The base model learned from speech generated by Irodori-TTS v4.1-Small. The official Irodori-TTS runtime adds a SilentCipher watermark. We found no step that adds a watermark in the pinned chibi-tts inference code.
 
+Verified in a Colab L4 runtime on CPU through the public `trycloudflare` URL. All four models returned 24 kHz WAV, and every voice was tested except `mio` in `chibi-tts-shitora`. The first launch took about 34 seconds. Requests for 5–6 seconds of audio took 2–4 seconds. Whisper large-v3-turbo transcripts matched the input apart from homophones. `clone`, an empty `voice`, an out-of-range `speed` and `mp3` returned HTTP 400.
+
 ### kome-tts
 
 [kome-tts](https://github.com/satoru-net/kome-tts/blob/244108d8cb5993b39b908f722d8a200032b3c92a/README.md) is an experimental Japanese TTS engine. The [standalone edition](https://github.com/satoru-net/kome-tts/blob/244108d8cb5993b39b908f722d8a200032b3c92a/standalone/README.md) uses mame-yomi for kanji readings and pitch accents without relying on an OS dictionary. It runs on CPU with Node.js 20.12+ and WebAssembly SIMD and returns 24 kHz mono WAV (16-bit PCM).
@@ -2248,7 +2252,9 @@ There is one speaker, mio. Use `voice` to choose the acoustic model size. The st
 
 Omitting `voice` or setting it to `default` uses `KOME_TTS_DEFAULT_VOICE` (`--kome-tts-default-voice`). The API accepts `speed` from 0.25 to 4.0. Voice cloning is unavailable.
 
-On 1,000 JSUT sentences, the upstream project reports 79.6% sentence-level reading accuracy and 80.8% accent agreement for the standalone edition. Upstream tested Node.js 26 and Chrome on macOS. Colab (Linux) verification is pending.
+On 1,000 JSUT sentences, the upstream project reports 79.6% sentence-level reading accuracy and 80.8% accent agreement for the standalone edition. Upstream tested Node.js 26 and Chrome on macOS.
+
+Verified in a Colab L4 runtime on CPU (Linux, Node.js 22) through the public `trycloudflare` URL. All three model sizes and `speed=1.5` returned 24 kHz WAV. Launch took about 14 seconds. Requests for about 6 seconds of audio took around 3 seconds. Whisper large-v3-turbo transcripts matched the input apart from homophones. The server recovered after its Node.js worker was killed. `clone` returned HTTP 400.
 
 ### mame-tts
 
@@ -2261,6 +2267,8 @@ Choose `yamato`, `mio`, `heart` or `michael` with `voice`. The last two voices d
 Omitting `voice` or setting it to `default` uses `MAME_TTS_DEFAULT_VOICE` (`--mame-tts-default-voice`, initially `yamato`). The API accepts `speed` from 0.25 to 4.0. Voice cloning is unavailable.
 
 Upstream evaluated Japanese readings on 1,000 JSUT sentences. After normalizing long-vowel notation, mame-yomi matched the reference reading for the entire sentence in 79.6% of cases.
+
+Verified in a Colab L4 runtime on CPU (Node.js 22) through the public `trycloudflare` URL. All four voices returned 24 kHz WAV in Japanese and English. Launch took about 13 seconds and requests for 4–6 seconds of audio took 2–3 seconds. Whisper large-v3-turbo transcripts matched the Japanese input apart from homophones. In English, only the final word “Colab” was transcribed differently for three of the voices. `clone` returned HTTP 400.
 
 ### tiny-voca
 
@@ -2807,6 +2815,8 @@ NeMo Speech code is Apache 2.0. Both weight licenses permit commercial use under
 
 The installer creates a Python 3.11 environment with PyTorch and torchaudio 2.6.0 (CUDA 12.4) and Transformers 4.46.3. Inference uses PyTorch SDPA without the optional FlashAttention package. The pynini text normalizer is disabled. Spell out numbers and units if their pronunciation matters.
 
+Verified on Colab L4 through the public `trycloudflare` URL. The server used about 3.2 GiB of VRAM and launch took about 80 seconds. Japanese and English returned 44.1 kHz WAV with both `default` and `clone`, taking about 3 seconds per second of audio. Whisper large-v3-turbo transcripts matched the short inputs apart from homophones. A longer literary Japanese passage without a reference had several misread words. Korean, German, French, Spanish and Chinese have not been tested.
+
 ### Ming-omni-TTS
 
 inclusionAI's [Ming-omni-tts](https://github.com/inclusionAI/Ming-omni-tts), the **16.8B-A3B** checkpoint — a Mixture-of-Experts audio language model (~3B active parameters) built on a custom 12.5 Hz continuous tokenizer with a DiT (diffusion-transformer) acoustic head over a 44.1 kHz codec. It supports zero-shot voice cloning, natural-language voice design, emotion/dialect/rate control, and even speech-with-BGM and TTA, with strong Chinese (incl. Cantonese) and English coverage. Default model: `inclusionAI/Ming-omni-tts-16.8B-A3B`.
@@ -2974,7 +2984,7 @@ License: speech.cpp code is MIT. Qwen3-TTS weights (and the `sakasegawa/*-GGUF` 
 
 **Built with Fish Audio**. Keep the public URL private. Offering a Hosted Service that lets third parties synthesize their own text or audio requires a separate written agreement with Fish Audio, even if the service is free.
 
-`DRAMA3_V2_MODEL` defaults to `PRQ2_G16` (14.31 GB). The distributor reports 16.05 GiB of VRAM for this model and 20.40 GiB for `PRQ3_G16` (18.33 GB), leaving little headroom on an L4. Colab verification is pending.
+`DRAMA3_V2_MODEL` defaults to `PRQ2_G16` (14.31 GB). The distributor reports 16.05 GiB of VRAM for this model and 20.40 GiB for `PRQ3_G16` (18.33 GB), leaving little headroom on an L4.
 
 - `voice="default"` uses no recording. Set `voice_caption` for the speaker and `style_caption` for delivery, or prefix the text with `[voice: warm low voice][style: slow and clear]おはようございます。`. Caption values cannot contain square brackets or line breaks. The Japanese tags from v1 do not apply.
 - For `voice="clone"`, set `DRAMA3_V2_PROMPT_WAV` to a WAV path on Colab and `DRAMA3_V2_PROMPT_TEXT` to its transcript before launch. A clone accepts a style caption only. Requests cannot supply audio data or file paths.
@@ -2983,6 +2993,8 @@ License: speech.cpp code is MIT. Qwen3-TTS weights (and the `sakasegawa/*-GGUF` 
 Output is WAV only at `speed=1.0`. Sampling defaults to `temperature=0.7`, `top_p=0.7` and `top_k=30`. To bound generations that fail to stop, `DRAMA3_V2_MAX_SECONDS` limits each chunk to 30 seconds by default (range 1–90). The complete WAV can exceed that duration. Requests over 500 characters including captions return HTTP 400. Split longer texts into separate requests.
 
 The [license](https://huggingface.co/StudioYebisu-ship-it/Drama-3-Japanese-v2-speech-cpp-gguf/blob/98e5763128de015487fe2fffe2df8c531bae6a31/LICENSE) permits research and non-commercial use and allows conditional commercial use below USD 500,000 in annual gross revenue including affiliates. Do not imitate identifiable voices without consent or other legal authority, impersonate people deceptively or use outputs to train unrelated speech generation models.
+
+Verified on Colab L4 with `PRQ2_G16` through the public `trycloudflare` URL. The first launch took about 12 minutes including the download and CUDA build, and the server used about 15.7 GiB of VRAM. The default voice, voice and style captions, `clone` and a multi-sentence passage returned 44.1 kHz WAV, taking about 1.5 seconds per second of audio. Whisper large-v3-turbo transcripts matched the input apart from homophones. Combining `clone` with a voice caption, inline references and inputs over 500 characters returned HTTP 400. `PRQ3_G16` has not been tested.
 
 ### drama3-small
 
