@@ -70,6 +70,7 @@ from .styletts2 import install as install_styletts2
 from .serifu_tts import install as install_serifu_tts
 from .supertonic import install as install_supertonic
 from .vibevoice import install as install_vibevoice
+from .voxtream3 import install as install_voxtream3
 from .voxcpm import install as install_voxcpm
 from .tiny_tts import install as install_tiny_tts
 from .tiny_voca import install as install_tiny_voca
@@ -156,6 +157,7 @@ INSTALLERS = {
     "TinyTTS": install_tiny_tts,
     "tiny-voca": install_tiny_voca,
     "VibeVoice-Realtime": install_vibevoice,
+    "VoXtream3": install_voxtream3,
     "VoxCPM2": install_voxcpm,
     "Voxtral-TTS": install_voxtral,
     "Vyvo-Multilingual": install_vyvo_multilingual,

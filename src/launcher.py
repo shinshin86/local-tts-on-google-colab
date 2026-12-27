@@ -76,6 +76,8 @@ def resolve_selected_voice(settings: Settings) -> str:
         return settings.dia_default_voice
     if settings.engine == "OpenVoice-V2":
         return settings.openvoice_default_voice
+    if settings.engine == "VoXtream3":
+        return settings.voxtream3_default_voice
     if settings.engine == "VibeVoice-Realtime":
         return settings.vibevoice_default_speaker
     if settings.engine == "OmniVoice":
@@ -260,6 +262,13 @@ def print_engine_voice_hints(settings: Settings):
         print("注意: 約900MBのFP32重みを取得します。長文は短い発話へ分割してください。")
         print("ライセンス: コード・重みともMIT。音声コーデックdecoderはApache-2.0。")
         print("乱用防止: なりすましや欺瞞目的に使用せず、必要な場面では合成音声と明示してください。")
+    elif settings.engine == "VoXtream3":
+        print("VoXtream3 の重みは CC-BY-NC-4.0、非商用限定です。コードは MIT。")
+        print(f"言語: {settings.voxtream3_language} / 既定の声: {settings.voxtream3_default_voice}")
+        print("ja-female / ja-male は herimor/voxtream3-prompts の FLEURS-R 音声（CC BY 4.0）です。")
+        print("clone は使用許可のある WAV を VOXTREAM3_PROMPT_WAV に指定してください。書き起こし不要。")
+        print("GPU 版。上流の目安は VRAM 3 GB。初回はモデル取得と CUDA グラフの準備に時間がかかります。")
+        print("発音処理に eSpeak NG（GPL-3.0-or-later）を導入します。")
     elif settings.engine == "VoxCPM2":
         print("VoxCPM2 は OpenBMB の高品質 TTS です（30言語対応、言語自動検出）。")
         print(f"モデル: {settings.voxcpm_hf_model}")

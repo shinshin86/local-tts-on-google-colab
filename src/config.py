@@ -226,6 +226,9 @@ class Settings:
     neutts_backbone_repo: str = "neuphonic/neutts-air"
     neutts_codec_repo: str = "neuphonic/neucodec"
     neutts_default_voice: str = "jo"
+    voxtream3_language: str = "ja"
+    voxtream3_default_voice: str = "ja-female"
+    voxtream3_prompt_wav: str = ""
     voxcpm_hf_model: str = "openbmb/VoxCPM2"
     voxcpm_cfg_value: float = 2.0
     voxcpm_inference_timesteps: int = 10

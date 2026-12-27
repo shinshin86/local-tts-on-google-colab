@@ -213,6 +213,9 @@ def parse_args():
     parser.add_argument("--neutts-backbone-repo", default="neuphonic/neutts-air")
     parser.add_argument("--neutts-codec-repo", default="neuphonic/neucodec")
     parser.add_argument("--neutts-default-voice", default="jo")
+    parser.add_argument("--voxtream3-language", default="ja", choices=["ja", "af", "am", "ar", "as", "az", "ba", "be", "bg", "bn", "bs", "ca", "cmn", "cs", "cy", "da", "de", "el", "en", "es", "et", "eu", "fa", "fi", "fr", "ga", "gn", "gu", "he", "hi", "hr", "hu", "hy", "id", "is", "it", "ka", "kk", "kn", "ko", "ku", "ky", "lt", "lv", "mi", "mk", "ml", "mn", "mr", "ms", "mt", "nb", "ne", "nl", "om", "or", "pa", "pl", "pt", "ro", "ru", "sd", "sk", "sl", "sq", "sr", "sv", "sw", "ta", "te", "th", "ti", "tr", "tt", "ug", "uk", "ur", "uz", "vi", "yue"])
+    parser.add_argument("--voxtream3-default-voice", default="ja-female", choices=["ja-female", "ja-male", "clone"])
+    parser.add_argument("--voxtream3-prompt-wav", default="")
     parser.add_argument("--voxcpm-hf-model", default="openbmb/VoxCPM2")
     parser.add_argument("--voxcpm-cfg-value", type=float, default=2.0)
     parser.add_argument("--voxcpm-inference-timesteps", type=int, default=10)
@@ -676,6 +679,9 @@ def main():
         neutts_backbone_repo=args.neutts_backbone_repo,
         neutts_codec_repo=args.neutts_codec_repo,
         neutts_default_voice=args.neutts_default_voice,
+        voxtream3_language=args.voxtream3_language,
+        voxtream3_default_voice=args.voxtream3_default_voice,
+        voxtream3_prompt_wav=args.voxtream3_prompt_wav,
         voxcpm_hf_model=args.voxcpm_hf_model,
         voxcpm_cfg_value=args.voxcpm_cfg_value,
         voxcpm_inference_timesteps=args.voxcpm_inference_timesteps,

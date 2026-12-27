@@ -26,6 +26,7 @@ Supported engines:
 | Piper-Plus | Works | Japanese / English / Chinese and 6 languages | OK |
 | LongTail-TTS | Verified on Colab L4 (BF16 GPU required, ~4.6 GiB VRAM) | Japanese | Not allowed |
 | Qwen3-TTS | Works (GPU required) | Japanese / English / Chinese and 10 languages | OK |
+| VoXtream3 | Colab verification pending | 80 languages including Japanese | No (noncommercial weights) |
 | VoxCPM2 | Works (GPU required) | Japanese / English / Chinese and 30 languages | OK |
 | MOSS-TTS-Nano | Works (output truncated to ~2s) | Japanese / English / Chinese and 20 languages | OK |
 | MOSS-TTS-v1.5 | Works on A100 (L4 22GB is insufficient — model + activations + audio tokenizer exceed 22GB) | Japanese / English / Chinese / Korean and 31 languages | OK |
@@ -156,7 +157,7 @@ REPO_URL = "https://github.com/shinshin86/local-tts-on-google-colab.git"  #@para
 REPO_REF = "main"  #@param {type:"string"}
 WORKDIR = "/content/local-tts-on-google-colab"  #@param {type:"string"}
 
-ENGINE = "Kokoro"  #@param ["ACE-Music-V1-Flash", "Audio8-TTS", "Bark", "Breeze-TTS-2", "ChatTTS", "Chatterbox", "chibi-tts", "CosyVoice2", "CosyVoice3", "CSM-1B", "Dia", "dots.tts", "Drama-3-Japanese-v2", "drama3-small", "DramaBox", "F5-TTS", "FireRedTTS2", "Fish-Speech", "GPT-SoVITS", "Higgs-Audio-v2", "Higgs-Audio-v3", "IndexTTS2", "IndexTTS-2.5", "Irodori-TTS", "Irodori-TTS-Anime", "Irodori-TTS-Large", "Irodori-TTS-Lite", "Irodori-TTS-MF", "Irodori-TTS-v5", "Irodori-TTS-v5-PDD", "KittenTTS", "KittenTTS-2", "KittenTTS-2-Mini", "Kokoro", "Kokoro-ONNX", "kome-tts", "Kyutai-TTS", "LFM2.5-Audio-JP", "LongTail-TTS", "Magpie-TTS", "mame-tts", "MaskGCT", "MeloTTS", "Ming-3.0-TTS", "Ming-omni-TTS", "MioTTS", "MisoTTS", "MOSS-TTS-Nano", "MOSS-TTS-v1.5", "MOSS-TTS-Local-v1.5", "NeuTTS-Mini-1", "NeuTTS", "OmniVoice", "OpenVoice-V2", "Orpheus-TTS", "OuteTTS", "Phonon", "Piper", "Piper-Plus", "Pocket-TTS", "Pokka", "Qwen3-TTS", "Sarashina-TTS", "Scenema", "Serifu-TTS", "Sine-Wave-TTS", "Spark-TTS", "speech.cpp", "Style-Bert-VITS2", "StyleTTS2", "Supertonic", "TinyTTS", "tiny-voca", "VibeVoice-Realtime", "VoxCPM2", "Voxtral-TTS", "Vyvo-Multilingual", "ZeroTTS", "Zonos", "ZONOS2", "ZONOS3-Mini"]
+ENGINE = "Kokoro"  #@param ["ACE-Music-V1-Flash", "Audio8-TTS", "Bark", "Breeze-TTS-2", "ChatTTS", "Chatterbox", "chibi-tts", "CosyVoice2", "CosyVoice3", "CSM-1B", "Dia", "dots.tts", "Drama-3-Japanese-v2", "drama3-small", "DramaBox", "F5-TTS", "FireRedTTS2", "Fish-Speech", "GPT-SoVITS", "Higgs-Audio-v2", "Higgs-Audio-v3", "IndexTTS2", "IndexTTS-2.5", "Irodori-TTS", "Irodori-TTS-Anime", "Irodori-TTS-Large", "Irodori-TTS-Lite", "Irodori-TTS-MF", "Irodori-TTS-v5", "Irodori-TTS-v5-PDD", "KittenTTS", "KittenTTS-2", "KittenTTS-2-Mini", "Kokoro", "Kokoro-ONNX", "kome-tts", "Kyutai-TTS", "LFM2.5-Audio-JP", "LongTail-TTS", "Magpie-TTS", "mame-tts", "MaskGCT", "MeloTTS", "Ming-3.0-TTS", "Ming-omni-TTS", "MioTTS", "MisoTTS", "MOSS-TTS-Nano", "MOSS-TTS-v1.5", "MOSS-TTS-Local-v1.5", "NeuTTS-Mini-1", "NeuTTS", "OmniVoice", "OpenVoice-V2", "Orpheus-TTS", "OuteTTS", "Phonon", "Piper", "Piper-Plus", "Pocket-TTS", "Pokka", "Qwen3-TTS", "Sarashina-TTS", "Scenema", "Serifu-TTS", "Sine-Wave-TTS", "Spark-TTS", "speech.cpp", "Style-Bert-VITS2", "StyleTTS2", "Supertonic", "TinyTTS", "tiny-voca", "VibeVoice-Realtime", "VoxCPM2", "Voxtral-TTS", "VoXtream3", "Vyvo-Multilingual", "ZeroTTS", "Zonos", "ZONOS2", "ZONOS3-Mini"]
 EXPOSE_PUBLIC_URL = True  #@param {type:"boolean"}
 TEST_TEXT = "こんにちは。これは OpenAI 互換 TTS の動作確認です。"  #@param {type:"string"}
 TEST_SPEED = 1.0  #@param {type:"number"}
@@ -422,6 +423,16 @@ QWEN3_LANGUAGE = "Japanese"  #@param ["Chinese", "English", "Japanese", "Korean"
 QWEN3_DEFAULT_SPEAKER = "ono_anna"  #@param ["aiden", "dylan", "eric", "ono_anna", "ryan", "serena", "sohee", "uncle_fu", "vivian"]
 
 #@markdown ---
+#@markdown VoXtream3 (GPU, 80 languages including Japanese)
+#@markdown - **Noncommercial use only**. Weights: CC-BY-NC-4.0. Code: MIT. Installs eSpeak NG (GPL-3.0-or-later).
+#@markdown - A reference is required. ja-female (default) and ja-male use [herimor/voxtream3-prompts](https://huggingface.co/datasets/herimor/voxtream3-prompts) (Google FLEURS-R, CC BY 4.0).
+#@markdown - For clone, set a local WAV you have permission to use (3 to 15 seconds, no transcript). Anyone with the public URL can use it.
+#@markdown - Select the language of the text. WAV only, speed 1.0. First launch downloads models and warms up CUDA graphs.
+VOXTREAM3_LANGUAGE = "ja"  #@param ["ja", "af", "am", "ar", "as", "az", "ba", "be", "bg", "bn", "bs", "ca", "cmn", "cs", "cy", "da", "de", "el", "en", "es", "et", "eu", "fa", "fi", "fr", "ga", "gn", "gu", "he", "hi", "hr", "hu", "hy", "id", "is", "it", "ka", "kk", "kn", "ko", "ku", "ky", "lt", "lv", "mi", "mk", "ml", "mn", "mr", "ms", "mt", "nb", "ne", "nl", "om", "or", "pa", "pl", "pt", "ro", "ru", "sd", "sk", "sl", "sq", "sr", "sv", "sw", "ta", "te", "th", "ti", "tr", "tt", "ug", "uk", "ur", "uz", "vi", "yue"]
+VOXTREAM3_DEFAULT_VOICE = "ja-female"  #@param ["ja-female", "ja-male", "clone"]
+VOXTREAM3_PROMPT_WAV = ""  #@param {type:"string"}
+#@markdown ---
+
 #@markdown VoxCPM2 (GPU required)
 VOXCPM_HF_MODEL = "openbmb/VoxCPM2"  #@param {type:"string"}
 VOXCPM_CFG_VALUE = 2.0  #@param {type:"number"}
@@ -1292,6 +1303,12 @@ def build_bootstrap_command(workdir: Path) -> list[str]:
         QWEN3_LANGUAGE,
         "--qwen3-default-speaker",
         QWEN3_DEFAULT_SPEAKER,
+        "--voxtream3-language",
+        VOXTREAM3_LANGUAGE,
+        "--voxtream3-default-voice",
+        VOXTREAM3_DEFAULT_VOICE,
+        "--voxtream3-prompt-wav",
+        VOXTREAM3_PROMPT_WAV,
         "--voxcpm-hf-model",
         VOXCPM_HF_MODEL,
         "--voxcpm-cfg-value",
@@ -2217,6 +2234,16 @@ Verified on Colab L4 through the public `trycloudflare` URL, used only by the te
 ### Qwen3-TTS
 
 A high-quality multilingual TTS using [QwenLM/Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS). It includes 9 speakers and supports 10 languages including Japanese. A GPU runtime (T4 or higher) is required. The default is the 0.6B model (lightweight), and the 1.7B model can also be selected from the form. Apache 2.0 licensed.
+
+### VoXtream3
+
+[VoXtream3](https://huggingface.co/herimor/voxtream3/blob/85b52c66842b2b6547455be1c258a25d306b09b4/README.md) speaks 80 languages including Japanese. **Noncommercial use only.** The [weights](https://huggingface.co/herimor/voxtream3/blob/85b52c66842b2b6547455be1c258a25d306b09b4/README.md) by Nikita Torgashov, Gustav Eje Henter and Gabriel Skantze are [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The [inference code](https://github.com/herimor/voxtream/blob/5035127fae089522327a28834be59c49495d85fc/LICENSE-MIT) is MIT. The Apache-2.0 notice for the SesameAI component concerns [versions before 2.5](https://github.com/herimor/voxtream/blob/5035127fae089522327a28834be59c49495d85fc/README.md#license).
+
+- Every request needs a reference voice. `VOXTREAM3_DEFAULT_VOICE` selects `ja-female` (default), `ja-male` or `clone`. Omitting `voice` or sending `default` uses that selection. The installer downloads both Japanese clips from [herimor/voxtream3-prompts](https://huggingface.co/datasets/herimor/voxtream3-prompts/blob/4a5ec4e45db13c1f0c27c9b406fbe7f96dcc82e4/README.md). The dataset authors resampled Google FLEURS-R recordings by M. Ma et al. to 24 kHz and normalized their loudness. The installer uses those clips unchanged ([source IDs and credits](https://huggingface.co/datasets/herimor/voxtream3-prompts/blob/4a5ec4e45db13c1f0c27c9b406fbe7f96dcc82e4/metadata.jsonl), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+- For `clone`, set `VOXTREAM3_PROMPT_WAV` at startup to a local WAV you have permission to use. No transcript is needed. Use 3–15 seconds of clear speech in any language. The model card says 20 seconds, but the [0.3.1 configuration](https://github.com/herimor/voxtream/blob/5035127fae089522327a28834be59c49495d85fc/configs/generator.json) accepts at least one second and trims after 30 seconds. An unconfigured clone returns HTTP 400 or stops startup if selected as default. Anyone with the public URL can use the voice. Set `EXPOSE_PUBLIC_URL=False` if you do not need a tunnel.
+- Set `VOXTREAM3_LANGUAGE` or request `language` to the [text language](https://huggingface.co/herimor/voxtream3/blob/85b52c66842b2b6547455be1c258a25d306b09b4/config.json) (default `ja`). The API collects the frames into one 24 kHz mono WAV. Use `speed=1.0`. Upstream controls rate in syllables per second.
+- Select a Colab GPU runtime. This integration uses Python 3.12, voxtream 0.3.1 and PyTorch 2.8.0 (CUDA 12.8). [Upstream](https://github.com/herimor/voxtream/blob/5035127fae089522327a28834be59c49495d85fc/README.md) lists 3 GB VRAM plus 2 GB for optional prompt enhancement. Enhancement and `torch.compile` are off here. Initial downloads, a possible llama-cpp-python build and CUDA graph warm-up can delay the first result. Upstream gives no fixed warm-up time. Its CPU GGUF mode is outside this integration.
+- The installer runs `apt-get install espeak-ng libespeak-ng1` for English. Other languages also use the library supplied by `espeakng-loader`. Japanese uses `pyopenjtalk-plus`. [eSpeak NG](https://github.com/espeak-ng/espeak-ng/blob/1.52.0/README.md#license-information) is GPL-3.0-or-later. The libraries are installed at runtime and loaded through ctypes. Check GPL obligations before redistributing a bundled runtime.
 
 ### VoxCPM2
 
@@ -3149,6 +3176,7 @@ The license for each engine is as follows. When using them, always check each pr
 | Piper-Plus | MIT | MIT | OK | |
 | LongTail-TTS | [MIT](https://github.com/SakanaAI/longtail-tts/blob/e64d128e071ade6980b260755713e7fcbeebb3e9/LICENSE) (Sakana AI), [Apache 2.0](https://github.com/QwenLM/Qwen3-TTS/blob/022e286b98fbec7e1e916cb940cdf532cd9f488e/LICENSE) (qwen-tts) | [Sakana AI LongTail-TTS Non-Commercial License v1.0](https://huggingface.co/SakanaAI/longtail-tts/blob/3b3882787e4ca1bf8ee3d2768d42c7f34fcd37b2/LICENSE) | Not allowed | Speaker assets, derivatives and outputs are also non-commercial only. No third-party inference, even for free. Do not share the URL. Credit LongTail-TTS by Sakana AI and clearly identify shared speech as AI-generated. |
 | Qwen3-TTS | Apache 2.0 | Apache 2.0 | OK | |
+| VoXtream3 | MIT | CC-BY-NC-4.0 | No | Japanese prompts CC BY 4.0. eSpeak NG GPL-3.0-or-later |
 | VoxCPM2 | Apache 2.0 | Apache 2.0 | OK | |
 | MOSS-TTS-Nano | Apache 2.0 | Apache 2.0 | OK | 100M params, CPU OK |
 | MOSS-TTS-v1.5 | Apache 2.0 | Apache 2.0 | OK | 8B params, **A100 required** (~22GB resident at load + audio tokenizer; L4 22GB is insufficient). 31 languages incl JP. Zero-shot voice cloning |
@@ -3313,6 +3341,10 @@ This repository itself is intended for short-term operational verification and t
   https://huggingface.co/SakanaAI/longtail-tts
 - Qwen3-TTS
   https://github.com/QwenLM/Qwen3-TTS
+- VoXtream3
+  https://github.com/herimor/voxtream/tree/5035127fae089522327a28834be59c49495d85fc
+  https://huggingface.co/herimor/voxtream3/tree/85b52c66842b2b6547455be1c258a25d306b09b4
+  https://huggingface.co/datasets/herimor/voxtream3-prompts/tree/4a5ec4e45db13c1f0c27c9b406fbe7f96dcc82e4
 - VoxCPM2
   https://github.com/OpenBMB/VoxCPM
 - TinyTTS
