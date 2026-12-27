@@ -4068,8 +4068,8 @@
     {
       "id": "Pokka",
       "title": "Pokka (CPU, 25 languages / 40 voices, Mini 15 / 30)",
-      "status": "Colab verification pending",
-      "status_ja": "Colab 動作確認待ち",
+      "status": "Verified in a Colab L4 runtime (CPU only, 0 GB VRAM)",
+      "status_ja": "Colab L4 環境で動作確認済み（CPU のみ、VRAM 0 GB）",
       "languages": "25 languages including Japanese (15 for Mini)",
       "languages_ja": "日本語を含む25言語（Mini は15言語）",
       "description": "[Pokka](https://huggingface.co/bgub/pokka/blob/b446ce463298e0b45565b8885c6ab5d74b5e141e/README.md) runs on CPU with 25 languages and 40 built-in voices. Set `POKKA_VARIANT` to `pokka` (default) or `mini` (15 languages, 30 voices). Both support Japanese with `ja` (male, default) and `ja-f` (female).",

@@ -53,7 +53,7 @@ Google Colab 上で選択したローカル TTS を一時的に OpenAI 互換 `/
 | OuteTTS | 動作OK (CPU可) | 日本語 / 英語 / 中国語 他 多言語 | 条件付き（既定0.6Bは可 / 1Bは不可） |
 | Dia | 動作OK (GPU推奨) | 英語（マルチスピーカー対話） | OK |
 | Kyutai-TTS | 動作OK (GPU推奨) | 英語 / フランス語 | 条件付き（要クレジット） |
-| Pokka | Colab 動作確認待ち | 日本語を含む25言語（Mini は15言語） | 条件付き（Mimi と話者の表示義務を確認） |
+| Pokka | Colab L4 環境で動作確認済み（CPU のみ、VRAM 0 GB） | 日本語を含む25言語（Mini は15言語） | 条件付き（Mimi と話者の表示義務を確認） |
 | Pocket-TTS | 動作OK (CPU可・~6x realtime) | 英語 / 仏 / 独 / 伊 / 葡 / 西 | 条件付き（要クレジット / 音声ごとに要確認） |
 | Phonon | Colab L4 環境で動作確認済み（CPU のみ、VRAM 0 GB） | 英語 | OK |
 | Orpheus-TTS | 動作不可（HF gated 重み・Llama 3.2 ライセンス同意 + `HF_TOKEN` 必須） | 英語（Llama-3.2-3B ベース、vLLM） | 条件付き（Llama Community License） |
@@ -2500,6 +2500,8 @@ Colab L4 では初回起動に約71秒かかり、稼働中の VRAM 使用量は
 - 出力は24 kHz モノラル WAV、`speed=1.0` 固定です。Python 3.12 と `pokka-tts[cjk]` 1.0.8 を使い、Rust の CPU バックエンドで合成します。[日本語の読み](https://github.com/bgub/pokka/blob/6a4f6f812abaf599062b551a53387ab70b23e760/pokka/frontend/cjk.py) には Open JTalk のフルコンテキストラベルを使い、音素を取得できない場合はカナ読みに切り替えます。[mecab-naist-jdic を基にした独自辞書](https://github.com/tsukumijima/pyopenjtalk-plus/tree/a55a62281b9e091cc3f7754747c5be36ef882040/pyopenjtalk/dictionary) は `pyopenjtalk-plus` 0.4.1.post11 の wheel に含まれています。
 
 [コード](https://github.com/bgub/pokka/blob/6a4f6f812abaf599062b551a53387ab70b23e760/LICENSE)と[重み](https://huggingface.co/bgub/pokka/blob/b446ce463298e0b45565b8885c6ab5d74b5e141e/LICENSE)は Apache-2.0、[Kyutai Mimi](https://huggingface.co/kyutai/mimi) は CC-BY-4.0 です。内蔵話者には CC0-1.0、CC-BY-4.0、Apache-2.0 のいずれかが適用されます。商用利用や再配布の際は[話者別の条件とクレジット](https://huggingface.co/bgub/pokka/blob/b446ce463298e0b45565b8885c6ab5d74b5e141e/docs/voice-attribution.md)を確認し、必要な著作権表示や出典を残してください。日本語の `ja` は Google FLEURS-R（話者1615）、`ja-f` は Lami の Lux Japanese Speech Corpus が出典で、どちらも CC-BY-4.0 です。
+
+Colab の L4 環境（CPU で実行）で、公開 `trycloudflare` URL 経由で確認しました。通常版と Mini の両方で、`ja`、`ja-f`、英語の既定話者、`clone` から 24 kHz WAV が返りました。通常版の起動は約28秒、5〜6秒の音声の生成は3〜5秒でした。Whisper large-v3-turbo の書き起こしは、同音異字を除いて入力文と一致しました。`voice` へのファイルパスの指定、1.0 以外の `speed`、Mini が対応していない言語は HTTP 400 を返しました。日本語と英語以外は未検証です。
 
 ### Pocket-TTS
 

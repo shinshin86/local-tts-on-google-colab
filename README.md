@@ -57,7 +57,7 @@ Supported engines:
 | OuteTTS | Works (CPU OK) | Japanese / English / Chinese and many languages | Conditional (default 0.6B OK; 1B not allowed) |
 | Dia | Works (GPU recommended) | English (multi-speaker dialogue) | OK |
 | Kyutai-TTS | Works (GPU recommended) | English / French | Conditional (attribution required) |
-| Pokka | Colab verification pending | 25 languages including Japanese (15 for Mini) | Conditional (check Mimi and voice attribution) |
+| Pokka | Verified in a Colab L4 runtime (CPU only, 0 GB VRAM) | 25 languages including Japanese (15 for Mini) | Conditional (check Mimi and voice attribution) |
 | Pocket-TTS | Works (CPU OK, ~6x real-time) | English / French / German / Italian / Portuguese / Spanish | Conditional (attribution; voice licenses vary) |
 | Phonon | Verified in a Colab L4 runtime (CPU only, 0 GB VRAM) | English | OK |
 | OpenVoice-V2 | Not working (Python 3.13 / `av==10` build failure) | Japanese / English / Spanish / French / Chinese / Korean | OK |
@@ -2499,6 +2499,8 @@ A streaming TTS using [kyutai-labs/delayed-streams-modeling](https://github.com/
 - Output is 24 kHz mono WAV at `speed=1.0`. The installer uses Python 3.12 and `pokka-tts[cjk]` 1.0.8 with the Rust CPU backend. [Japanese pronunciation](https://github.com/bgub/pokka/blob/6a4f6f812abaf599062b551a53387ab70b23e760/pokka/frontend/cjk.py) uses Open JTalk full-context labels with a kana fallback. The `pyopenjtalk-plus` 0.4.1.post11 wheel includes its [custom dictionary based on mecab-naist-jdic](https://github.com/tsukumijima/pyopenjtalk-plus/tree/a55a62281b9e091cc3f7754747c5be36ef882040/pyopenjtalk/dictionary).
 
 [Code](https://github.com/bgub/pokka/blob/6a4f6f812abaf599062b551a53387ab70b23e760/LICENSE) and [weights](https://huggingface.co/bgub/pokka/blob/b446ce463298e0b45565b8885c6ab5d74b5e141e/LICENSE) are Apache-2.0. [Kyutai Mimi](https://huggingface.co/kyutai/mimi) is CC-BY-4.0. For commercial use and redistribution, check the [preset credits and terms](https://huggingface.co/bgub/pokka/blob/b446ce463298e0b45565b8885c6ab5d74b5e141e/docs/voice-attribution.md) and retain the required notices and attribution. Presets use CC0-1.0, CC-BY-4.0 or Apache-2.0. Both Japanese sources are CC-BY-4.0, Google FLEURS-R (speaker 1615) for `ja` and Lami’s Lux Japanese Speech Corpus for `ja-f`.
+
+Verified in a Colab L4 runtime on CPU through the public `trycloudflare` URL. The full model and Mini both returned 24 kHz WAV for `ja`, `ja-f`, the default English voice and `clone`. The full model launched in about 28 seconds. Requests for 5–6 seconds of audio took 3–5 seconds. Whisper large-v3-turbo transcripts matched the input apart from homophones. File paths as `voice`, other speeds and languages missing from Mini returned HTTP 400. Languages other than Japanese and English have not been tested.
 
 ### Pocket-TTS
 
