@@ -33,6 +33,7 @@ Supported engines:
 | TinyTTS | Works | English | OK |
 | chibi-tts | Colab verification pending | Japanese | OK |
 | kome-tts | Colab verification pending | Japanese | OK |
+| mame-tts | Colab verification pending | Japanese / English | OK |
 | tiny-voca | Verified in a Colab L4 runtime (CPU only, 0 GB VRAM) | English | OK |
 | KittenTTS | Works (CPU only, ONNX, 15M–80M params) | English | OK |
 | KittenTTS-2 | Works on L4 (1.7B speech LM, ~5.1GB VRAM, 115 built-in voices, voice cloning) | 16 languages incl. Japanese / English | Conditional (register for commercial use; ends above USD 1M revenue or funding) |
@@ -148,7 +149,7 @@ REPO_URL = "https://github.com/shinshin86/local-tts-on-google-colab.git"  #@para
 REPO_REF = "main"  #@param {type:"string"}
 WORKDIR = "/content/local-tts-on-google-colab"  #@param {type:"string"}
 
-ENGINE = "Kokoro"  #@param ["ACE-Music-V1-Flash", "Audio8-TTS", "Bark", "Breeze-TTS-2", "ChatTTS", "Chatterbox", "chibi-tts", "CosyVoice2", "CosyVoice3", "CSM-1B", "Dia", "dots.tts", "drama3-small", "DramaBox", "F5-TTS", "FireRedTTS2", "Fish-Speech", "GPT-SoVITS", "Higgs-Audio-v2", "Higgs-Audio-v3", "IndexTTS2", "IndexTTS-2.5", "Irodori-TTS", "Irodori-TTS-Anime", "Irodori-TTS-Large", "Irodori-TTS-Lite", "Irodori-TTS-MF", "Irodori-TTS-v5", "Irodori-TTS-v5-PDD", "KittenTTS", "KittenTTS-2", "Kokoro", "Kokoro-ONNX", "kome-tts", "Kyutai-TTS", "LFM2.5-Audio-JP", "Magpie-TTS", "MaskGCT", "MeloTTS", "Ming-omni-TTS", "MioTTS", "MisoTTS", "MOSS-TTS-Nano", "MOSS-TTS-v1.5", "MOSS-TTS-Local-v1.5", "NeuTTS", "OmniVoice", "OpenVoice-V2", "Orpheus-TTS", "OuteTTS", "Phonon", "Piper", "Piper-Plus", "Pocket-TTS", "Qwen3-TTS", "Sarashina-TTS", "Scenema", "Sine-Wave-TTS", "Spark-TTS", "speech.cpp", "Style-Bert-VITS2", "StyleTTS2", "Supertonic", "TinyTTS", "tiny-voca", "VibeVoice-Realtime", "VoxCPM2", "Voxtral-TTS", "Vyvo-Multilingual", "ZeroTTS", "Zonos", "ZONOS2", "ZONOS3-Mini"]
+ENGINE = "Kokoro"  #@param ["ACE-Music-V1-Flash", "Audio8-TTS", "Bark", "Breeze-TTS-2", "ChatTTS", "Chatterbox", "chibi-tts", "CosyVoice2", "CosyVoice3", "CSM-1B", "Dia", "dots.tts", "drama3-small", "DramaBox", "F5-TTS", "FireRedTTS2", "Fish-Speech", "GPT-SoVITS", "Higgs-Audio-v2", "Higgs-Audio-v3", "IndexTTS2", "IndexTTS-2.5", "Irodori-TTS", "Irodori-TTS-Anime", "Irodori-TTS-Large", "Irodori-TTS-Lite", "Irodori-TTS-MF", "Irodori-TTS-v5", "Irodori-TTS-v5-PDD", "KittenTTS", "KittenTTS-2", "Kokoro", "Kokoro-ONNX", "kome-tts", "Kyutai-TTS", "LFM2.5-Audio-JP", "Magpie-TTS", "mame-tts", "MaskGCT", "MeloTTS", "Ming-omni-TTS", "MioTTS", "MisoTTS", "MOSS-TTS-Nano", "MOSS-TTS-v1.5", "MOSS-TTS-Local-v1.5", "NeuTTS", "OmniVoice", "OpenVoice-V2", "Orpheus-TTS", "OuteTTS", "Phonon", "Piper", "Piper-Plus", "Pocket-TTS", "Qwen3-TTS", "Sarashina-TTS", "Scenema", "Sine-Wave-TTS", "Spark-TTS", "speech.cpp", "Style-Bert-VITS2", "StyleTTS2", "Supertonic", "TinyTTS", "tiny-voca", "VibeVoice-Realtime", "VoxCPM2", "Voxtral-TTS", "Vyvo-Multilingual", "ZeroTTS", "Zonos", "ZONOS2", "ZONOS3-Mini"]
 EXPOSE_PUBLIC_URL = True  #@param {type:"boolean"}
 TEST_TEXT = "こんにちは。これは OpenAI 互換 TTS の動作確認です。"  #@param {type:"string"}
 TEST_SPEED = 1.0  #@param {type:"number"}
@@ -350,6 +351,13 @@ CHIBI_TTS_DEFAULT_VOICE = "default"  #@param ["default", "yamato", "mio", "toran
 #@markdown - One speaker, three acoustic model sizes: mio (58.9 KB), mio-30k (30.4 KB), mio-min (15.8 KB).
 #@markdown - Code and weights: Apache-2.0. Keep the IPADIC notice for the mame-yomi dictionary.
 KOME_TTS_DEFAULT_VOICE = "mio"  #@param ["mio", "mio-30k", "mio-min"]
+
+#@markdown ---
+#@markdown mame-tts (CPU, Japanese and English)
+#@markdown - Node.js 20.12+, 24 kHz mono WAV. English-only sentences use English pronunciation. English words in Japanese sentences use katakana readings.
+#@markdown - For Japanese, try yamato or mio. The training data for heart and michael contains only English speech.
+#@markdown - Code and weights: Apache-2.0. Retain NOTICE and LICENSES (chibi-tts, IPADIC, CMUdict) when redistributing.
+MAME_TTS_DEFAULT_VOICE = "yamato"  #@param ["yamato", "mio", "heart", "michael"]
 
 #@markdown ---
 #@markdown tiny-voca (CPU, English)
@@ -1164,6 +1172,8 @@ def build_bootstrap_command(workdir: Path) -> list[str]:
         CHIBI_TTS_DEFAULT_VOICE,
         "--kome-tts-default-voice",
         KOME_TTS_DEFAULT_VOICE,
+        "--mame-tts-default-voice",
+        MAME_TTS_DEFAULT_VOICE,
         "--tiny-voca-default-voice",
         TINY_VOCA_DEFAULT_VOICE,
         "--melo-language",
@@ -2106,6 +2116,18 @@ Omitting `voice` or setting it to `default` uses `KOME_TTS_DEFAULT_VOICE` (`--ko
 
 On 1,000 JSUT sentences, the upstream project reports 79.6% sentence-level reading accuracy and 80.8% accent agreement for the standalone edition. Upstream tested Node.js 26 and Chrome on macOS. Colab (Linux) verification is pending.
 
+### mame-tts
+
+[mame-tts](https://github.com/shunmoridev/mame-tts/blob/f44c29d238e4d8ee122990a276c34e3d9fbbbfb8/README.md) synthesizes Japanese and English speech on CPU using an unofficial derivative of the chibi-tts acoustic model. It requires Node.js 20.12+ and returns 24 kHz mono WAV (16-bit PCM).
+
+The engine detects the language of each sentence. It uses English pronunciation for English-only sentences and katakana readings for English words in Japanese sentences.
+
+Choose `yamato`, `mio`, `heart` or `michael` with `voice`. The last two voices derive from English speech generated with Kokoro-82M’s `af_heart` and `am_michael`, respectively. Both can synthesize Japanese, although their [training data](https://github.com/shunmoridev/mame-tts/blob/f44c29d238e4d8ee122990a276c34e3d9fbbbfb8/docs/DATA.md) included no Japanese speech.
+
+Omitting `voice` or setting it to `default` uses `MAME_TTS_DEFAULT_VOICE` (`--mame-tts-default-voice`, initially `yamato`). The API accepts `speed` from 0.25 to 4.0. Voice cloning is unavailable.
+
+Upstream evaluated Japanese readings on 1,000 JSUT sentences. After normalizing long-vowel notation, mame-yomi matched the reference reading for the entire sentence in 79.6% of cases.
+
 ### tiny-voca
 
 [tiny-voca](https://huggingface.co/n4ze3m/tiny-voca) is a 4.5M-parameter American English model. This integration uses the upstream PyTorch CPU inference path and the dizione phonemizer. It returns 24 kHz mono PCM WAV and splits long text into sentences before synthesis.
@@ -2880,6 +2902,7 @@ The license for each engine is as follows. When using them, always check each pr
 | TinyTTS | Apache 2.0 | Apache 2.0 | OK | |
 | chibi-tts | Apache 2.0 ([chibi-tts](https://github.com/simulacra-inc/chibi-tts/blob/3434ee5d6ce0ce844a524ae7e73387c321b34867/LICENSE), [chibi-yomi](https://github.com/simulacra-inc/chibi-yomi/blob/14a55e047fb4457ca527c20e04637280786b8268/LICENSE)) | Apache 2.0 ([chibi-yomi](https://huggingface.co/simulacra-inc/chibi-yomi/blob/d76d99c3c193db5bdd3086cb1723e80fb70749fd/README.md), [chibi-tts](https://huggingface.co/simulacra-inc/chibi-tts/blob/f1d97065f3bd87586e2af41aef24e9acc8569c95/README.md), [torano](https://huggingface.co/tlano/chibi-tts-torano/blob/1e79e7cfd78126bb22f2d6375e65f4ef5cbd86d0/README.md), [shitora](https://huggingface.co/pipolll/chibi-tts-shitora/blob/9a7f2e890ed236de2a832d7aa3c6ae389b14da1e/README.md), [ailog](https://huggingface.co/AILogDev/chibi-tts-ailog/blob/c40de7f23ed963e0195401d69d13c51a4cd90839/README.md)) | OK | Include the license and retain applicable NOTICE and attribution when redistributing. |
 | kome-tts | [Apache 2.0](https://github.com/satoru-net/kome-tts/blob/244108d8cb5993b39b908f722d8a200032b3c92a/LICENSE) | [Apache 2.0](https://github.com/satoru-net/kome-tts/blob/244108d8cb5993b39b908f722d8a200032b3c92a/NOTICE) | OK | Retain the [NOTICE](https://github.com/satoru-net/kome-tts/blob/244108d8cb5993b39b908f722d8a200032b3c92a/NOTICE) and the [IPADIC notice](https://github.com/satoru-net/kome-tts/blob/244108d8cb5993b39b908f722d8a200032b3c92a/standalone/LICENSE-ipadic.txt) for the mame-yomi dictionary when redistributing. |
+| mame-tts | [Apache 2.0](https://github.com/shunmoridev/mame-tts/blob/f44c29d238e4d8ee122990a276c34e3d9fbbbfb8/LICENSE) | [Apache 2.0](https://huggingface.co/shunmoridev/mame-tts/blob/76044685f94f81dc08041c047a6a36e8b289ae2c/README.md) | OK | Retain [NOTICE](https://github.com/shunmoridev/mame-tts/blob/f44c29d238e4d8ee122990a276c34e3d9fbbbfb8/NOTICE) and the chibi-tts, IPADIC and CMUdict notices in [LICENSES](https://github.com/shunmoridev/mame-tts/tree/f44c29d238e4d8ee122990a276c34e3d9fbbbfb8/LICENSES) when redistributing. |
 | tiny-voca | [Apache 2.0](https://github.com/n4ze3m/tiny-voca/blob/0eea2be213b53ec0b1949c169b80e611544718e1/LICENSE) | [Apache 2.0](https://huggingface.co/n4ze3m/tiny-voca/blob/1e73262226dbf4ef02e9df277e81aaa1db5ce16c/LICENSE) | OK | Keep the phonemizer's [CMUdict](https://huggingface.co/n4ze3m/tiny-voca/blob/1e73262226dbf4ef02e9df277e81aaa1db5ce16c/phonemizer/LICENSE.cmudict) and [homograph data](https://huggingface.co/n4ze3m/tiny-voca/blob/1e73262226dbf4ef02e9df277e81aaa1db5ce16c/phonemizer/LICENSE.homograph-data) notices when redistributing its data. |
 | KittenTTS | Apache 2.0 | Apache 2.0 | OK | English-only CPU ONNX TTS. Eight preset voices. Developer preview; wrapper pins v0.8.1 |
 | KittenTTS-2 | Apache 2.0 (`kittenml`) | Stellon Labs Community License (`KittenML/kitten-tts-2`); `speaker/` MIT; s3gen decoder MIT (`ResembleAI/chatterbox-turbo`) | Conditional | Free for research and non-commercial use. Commercial use requires registering with Stellon Labs and ends above USD 1M annual revenue or total funding. Ship the license and notice and display "Powered by KittenML". No training other models on outputs |
@@ -3037,6 +3060,9 @@ This repository itself is intended for short-term operational verification and t
   https://github.com/satoru-net/kome-tts
 - kome-tts (standalone)
   https://github.com/satoru-net/kome-tts/tree/244108d8cb5993b39b908f722d8a200032b3c92a/standalone
+- mame-tts
+  https://github.com/shunmoridev/mame-tts
+- mame-tts [NOTICE](https://github.com/shunmoridev/mame-tts/blob/f44c29d238e4d8ee122990a276c34e3d9fbbbfb8/NOTICE) / [LICENSES](https://github.com/shunmoridev/mame-tts/tree/f44c29d238e4d8ee122990a276c34e3d9fbbbfb8/LICENSES)
 - tiny-voca
   https://github.com/n4ze3m/tiny-voca
 - tiny-voca weights

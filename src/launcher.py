@@ -92,6 +92,8 @@ def resolve_selected_voice(settings: Settings) -> str:
         return settings.chibi_tts_default_voice
     if settings.engine == "kome-tts":
         return settings.kome_tts_default_voice
+    if settings.engine == "mame-tts":
+        return settings.mame_tts_default_voice
     if settings.engine == "tiny-voca":
         return settings.tiny_voca_default_voice
     if settings.engine == "Orpheus-TTS":
@@ -324,6 +326,10 @@ def print_engine_voice_hints(settings: Settings):
         print("kome-tts 辞書内蔵版（試作版、CPU、日本語、24 kHz WAV）")
         print(f"既定の voice: {settings.kome_tts_default_voice}")
         print("話者は mio です。音響モデルのサイズを mio / mio-30k / mio-min から選べます。")
+    elif settings.engine == "mame-tts":
+        print("mame-tts（CPU、日本語・英語、24 kHz WAV）")
+        print(f"内蔵話者: yamato / mio / heart / michael（既定: {settings.mame_tts_default_voice}）")
+        print("英語だけの文は英語で、日本語の文に含まれる英単語はカタカナで読みます。")
     elif settings.engine == "tiny-voca":
         print("tiny-voca は CPU で動く 4.5M パラメータの英語 TTS です。")
         print(f"内蔵話者: F2 / M2（既定: {settings.tiny_voca_default_voice}）")

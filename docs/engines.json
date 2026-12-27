@@ -58,6 +58,7 @@
       "Kyutai-TTS",
       "LFM2.5-Audio-JP",
       "Magpie-TTS",
+      "mame-tts",
       "MaskGCT",
       "MeloTTS",
       "Ming-omni-TTS",
@@ -2538,6 +2539,39 @@
           "type": "boolean",
           "true_flag": "--magpie-tts-text-normalization",
           "false_flag": "--no-magpie-tts-text-normalization"
+        }
+      ]
+    },
+    {
+      "id": "mame-tts",
+      "title": "mame-tts (CPU, Japanese and English)",
+      "status": "Colab verification pending",
+      "status_ja": "Colab 動作確認待ち",
+      "languages": "Japanese / English",
+      "languages_ja": "日本語 / 英語",
+      "description": "[mame-tts](https://github.com/shunmoridev/mame-tts/blob/f44c29d238e4d8ee122990a276c34e3d9fbbbfb8/README.md) synthesizes Japanese and English speech on CPU using an unofficial derivative of the chibi-tts acoustic model. It requires Node.js 20.12+ and returns 24 kHz mono WAV (16-bit PCM).",
+      "description_ja": "[mame-tts](https://github.com/shunmoridev/mame-tts/blob/f44c29d238e4d8ee122990a276c34e3d9fbbbfb8/README.md) は日本語と英語に対応した音声合成エンジンです。chibi-tts から派生した非公式の音響モデルを使います。Node.js 20.12 以降の CPU 環境で動き、24 kHz のモノラル WAV（16 ビット PCM）を返します。",
+      "notes": [
+        "- Node.js 20.12+, 24 kHz mono WAV. English-only sentences use English pronunciation. English words in Japanese sentences use katakana readings.",
+        "- For Japanese, try yamato or mio. The training data for heart and michael contains only English speech.",
+        "- Code and weights: Apache-2.0. Retain NOTICE and LICENSES (chibi-tts, IPADIC, CMUdict) when redistributing."
+      ],
+      "notes_ja": [
+        "- ライセンス: コードは [Apache 2.0](https://github.com/shunmoridev/mame-tts/blob/f44c29d238e4d8ee122990a276c34e3d9fbbbfb8/LICENSE)、モデル重みは [Apache 2.0](https://huggingface.co/shunmoridev/mame-tts/blob/76044685f94f81dc08041c047a6a36e8b289ae2c/README.md)。商用利用: OK。 備考: 再配布時は [NOTICE](https://github.com/shunmoridev/mame-tts/blob/f44c29d238e4d8ee122990a276c34e3d9fbbbfb8/NOTICE) と [LICENSES](https://github.com/shunmoridev/mame-tts/tree/f44c29d238e4d8ee122990a276c34e3d9fbbbfb8/LICENSES) 内の chibi-tts、IPADIC、CMUdict の表示を残してください。"
+      ],
+      "prefix": "MAME_TTS_DEFAULT",
+      "params": [
+        {
+          "name": "MAME_TTS_DEFAULT_VOICE",
+          "default": "yamato",
+          "type": "select",
+          "options": [
+            "yamato",
+            "mio",
+            "heart",
+            "michael"
+          ],
+          "flag": "--mame-tts-default-voice"
         }
       ]
     },

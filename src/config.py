@@ -153,6 +153,7 @@ class Settings:
     chibi_tts_model: str = "simulacra-inc/chibi-tts"
     chibi_tts_default_voice: str = "default"
     kome_tts_default_voice: str = "mio"
+    mame_tts_default_voice: str = "yamato"
     tiny_voca_default_voice: str = "F2"
     melo_language: str = "JP"
     melo_default_voice: str = "JP"
