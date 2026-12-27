@@ -78,6 +78,7 @@ Google Colab 上で選択したローカル TTS を一時的に OpenAI 互換 `/
 | LFM2.5-Audio-JP | Colab L4 動作確認済み（GPU 必須、VRAM 常駐 ~6.3GB。重みは ungated で `HF_TOKEN` 不要。内蔵の日本語ボイス1種のみ、cloning 非対応。出力 24 kHz） | 日本語 | 条件付き（年商上限あり） |
 | Magpie-TTS | Colab L4 で動作確認済み（NVIDIA GPU 必須、VRAM 約 3.9 GB） | 日本語を含む12言語 | ライセンス条件の範囲で可 |
 | Ming-omni-TTS | Colab A100 動作確認済み（**A100 40GB 必須** — 16.8B-A3B MoE、ロード時 ~35GB VRAM。40GB に収めるため `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` が必要で L4 24GB では動かない。重みは ungated で `HF_TOKEN` 不要。zero-shot cloning。出力 44.1 kHz） | 中国語 / 英語が中心（広東語などの方言制御あり） | OK |
+| Drama-3-Japanese-v2 | Colab 動作確認待ち（L4 GPU 向け） | 日本語 | 条件付き |
 | drama3-small | Colab L4 動作確認済み（公開URL経由で確認。既定モデルと `--drama3-model japanese` の両方。GPU 必須、VRAM 常駐 約10GB。固定コミットの audio.cpp にモデル同梱のパッチを当てて**初回起動時に CUDA でビルド（約10分）**し、2回目以降はビルドを再利用。Fish Audio Drama 3 を枝刈り・IQ3_XXS 量子化した GGUF で約10.5GB。`default` は話者がランダムで数秒の無音が入ることがあるため、声をそろえるなら `clone` を使用。**Fish Audio Community License のため、第三者向けの Hosted Service は不可**） | 日本語 / 英語 | 条件付き（非商用、または年商50万ドル未満） |
 | DramaBox | Colab A100 動作確認済み（GPU 必須、VRAM ~24GB ピーク、**LTX-2 Community License — 非競合条項あり**） | 英語 | 条件付き（年商$10M以上は要商用ライセンス） |
 | Scenema | **Colab A100（40GB VRAM）必須**。初回起動時に約 38GB ダウンロード。音声モデルは LTX-2.3 派生のため **LTX-2 Community License**（DramaBox と同じ）。Gemma 3 12B IT 利用（HF gated、`HF_TOKEN` 必須） | 英語中心の多言語 | 条件付き（年商$10M以上は要商用ライセンス / Gemma規約） |
@@ -150,7 +151,7 @@ REPO_URL = "https://github.com/shinshin86/local-tts-on-google-colab.git"  #@para
 REPO_REF = "main"  #@param {type:"string"}
 WORKDIR = "/content/local-tts-on-google-colab"  #@param {type:"string"}
 
-ENGINE = "Kokoro"  #@param ["ACE-Music-V1-Flash", "Audio8-TTS", "Bark", "Breeze-TTS-2", "ChatTTS", "Chatterbox", "chibi-tts", "CosyVoice2", "CosyVoice3", "CSM-1B", "Dia", "dots.tts", "drama3-small", "DramaBox", "F5-TTS", "FireRedTTS2", "Fish-Speech", "GPT-SoVITS", "Higgs-Audio-v2", "Higgs-Audio-v3", "IndexTTS2", "IndexTTS-2.5", "Irodori-TTS", "Irodori-TTS-Anime", "Irodori-TTS-Large", "Irodori-TTS-Lite", "Irodori-TTS-MF", "Irodori-TTS-v5", "Irodori-TTS-v5-PDD", "KittenTTS", "KittenTTS-2", "Kokoro", "Kokoro-ONNX", "kome-tts", "Kyutai-TTS", "LFM2.5-Audio-JP", "Magpie-TTS", "mame-tts", "MaskGCT", "MeloTTS", "Ming-omni-TTS", "MioTTS", "MisoTTS", "MOSS-TTS-Nano", "MOSS-TTS-v1.5", "MOSS-TTS-Local-v1.5", "NeuTTS", "OmniVoice", "OpenVoice-V2", "Orpheus-TTS", "OuteTTS", "Phonon", "Piper", "Piper-Plus", "Pocket-TTS", "Qwen3-TTS", "Sarashina-TTS", "Scenema", "Sine-Wave-TTS", "Spark-TTS", "speech.cpp", "Style-Bert-VITS2", "StyleTTS2", "Supertonic", "TinyTTS", "tiny-voca", "VibeVoice-Realtime", "VoxCPM2", "Voxtral-TTS", "Vyvo-Multilingual", "ZeroTTS", "Zonos", "ZONOS2", "ZONOS3-Mini"]
+ENGINE = "Kokoro"  #@param ["ACE-Music-V1-Flash", "Audio8-TTS", "Bark", "Breeze-TTS-2", "ChatTTS", "Chatterbox", "chibi-tts", "CosyVoice2", "CosyVoice3", "CSM-1B", "Dia", "dots.tts", "Drama-3-Japanese-v2", "drama3-small", "DramaBox", "F5-TTS", "FireRedTTS2", "Fish-Speech", "GPT-SoVITS", "Higgs-Audio-v2", "Higgs-Audio-v3", "IndexTTS2", "IndexTTS-2.5", "Irodori-TTS", "Irodori-TTS-Anime", "Irodori-TTS-Large", "Irodori-TTS-Lite", "Irodori-TTS-MF", "Irodori-TTS-v5", "Irodori-TTS-v5-PDD", "KittenTTS", "KittenTTS-2", "Kokoro", "Kokoro-ONNX", "kome-tts", "Kyutai-TTS", "LFM2.5-Audio-JP", "Magpie-TTS", "mame-tts", "MaskGCT", "MeloTTS", "Ming-omni-TTS", "MioTTS", "MisoTTS", "MOSS-TTS-Nano", "MOSS-TTS-v1.5", "MOSS-TTS-Local-v1.5", "NeuTTS", "OmniVoice", "OpenVoice-V2", "Orpheus-TTS", "OuteTTS", "Phonon", "Piper", "Piper-Plus", "Pocket-TTS", "Qwen3-TTS", "Sarashina-TTS", "Scenema", "Sine-Wave-TTS", "Spark-TTS", "speech.cpp", "Style-Bert-VITS2", "StyleTTS2", "Supertonic", "TinyTTS", "tiny-voca", "VibeVoice-Realtime", "VoxCPM2", "Voxtral-TTS", "Vyvo-Multilingual", "ZeroTTS", "Zonos", "ZONOS2", "ZONOS3-Mini"]
 EXPOSE_PUBLIC_URL = True  #@param {type:"boolean"}
 TEST_TEXT = "こんにちは。これは OpenAI 互換 TTS の動作確認です。"  #@param {type:"string"}
 TEST_SPEED = 1.0  #@param {type:"number"}
@@ -913,6 +914,23 @@ SPEECH_CPP_LANGUAGE = "ja"  #@param {type:"string"}
 SPEECH_CPP_STEPS = 0  #@param {type:"integer"}
 SPEECH_CPP_DEVICE = "auto"  #@param ["auto", "gpu", "cpu"]
 SPEECH_CPP_USE_VULKAN = True  #@param {type:"boolean"}
+
+#@markdown ---
+#@markdown Drama-3-Japanese-v2 (Japanese, L4 GPU)
+#@markdown - Built with Fish Audio. Fish Audio Community License 1.0. Keep the URL private. Offering a Hosted Service to third parties requires a separate written license.
+#@markdown - First launch builds patched speech.cpp with CUDA. Upstream VRAM: PRQ2_G16 16.05 GiB, PRQ3_G16 20.40 GiB (little headroom on L4).
+#@markdown - For clone, set a local WAV and its transcript and leave the voice caption blank. Style works with either voice. No brackets or line breaks in captions.
+#@markdown - 500 characters including captions. MAX_SECONDS applies per chunk (1–90). Use TEST_SPEED = 1.0.
+DRAMA3_V2_MODEL = "PRQ2_G16"  #@param ["PRQ2_G16", "PRQ3_G16"]
+DRAMA3_V2_DEFAULT_VOICE = "default"  #@param ["default", "clone"]
+DRAMA3_V2_PROMPT_WAV = ""  #@param {type:"string"}
+DRAMA3_V2_PROMPT_TEXT = ""  #@param {type:"string"}
+DRAMA3_V2_VOICE_CAPTION = ""  #@param {type:"string"}
+DRAMA3_V2_STYLE_CAPTION = ""  #@param {type:"string"}
+DRAMA3_V2_TEMPERATURE = 0.7  #@param {type:"number"}
+DRAMA3_V2_TOP_P = 0.7  #@param {type:"number"}
+DRAMA3_V2_TOP_K = 30  #@param {type:"integer"}
+DRAMA3_V2_MAX_SECONDS = 30  #@param {type:"integer"}
 
 #@markdown ---
 #@markdown drama3-small (Fish Audio Drama 3 derivative GGUF on audio.cpp, Japanese / English, L4 GPU required)
@@ -1705,6 +1723,26 @@ def build_bootstrap_command(workdir: Path) -> list[str]:
         str(SPEECH_CPP_STEPS),
         "--speech-cpp-device",
         SPEECH_CPP_DEVICE,
+        "--drama3-v2-model",
+        DRAMA3_V2_MODEL,
+        "--drama3-v2-default-voice",
+        DRAMA3_V2_DEFAULT_VOICE,
+        "--drama3-v2-prompt-wav",
+        DRAMA3_V2_PROMPT_WAV,
+        "--drama3-v2-prompt-text",
+        DRAMA3_V2_PROMPT_TEXT,
+        "--drama3-v2-voice-caption",
+        DRAMA3_V2_VOICE_CAPTION,
+        "--drama3-v2-style-caption",
+        DRAMA3_V2_STYLE_CAPTION,
+        "--drama3-v2-temperature",
+        str(DRAMA3_V2_TEMPERATURE),
+        "--drama3-v2-top-p",
+        str(DRAMA3_V2_TOP_P),
+        "--drama3-v2-top-k",
+        str(DRAMA3_V2_TOP_K),
+        "--drama3-v2-max-seconds",
+        str(DRAMA3_V2_MAX_SECONDS),
         "--drama3-model",
         DRAMA3_MODEL,
         "--drama3-default-voice",
@@ -2825,6 +2863,22 @@ Colab T4 で確認済み: エンジン・`/v1` エンドポイント・trycloudf
 
 ライセンス: speech.cpp のコードは MIT。Qwen3-TTS の重み（と `sakasegawa/*-GGUF` の変換版）は Apache-2.0。Irodori-TTS v4.1-Small / Small-MF の重みと、GGUF に含まれる Semantic-DACVAE-Japanese-32dim コーデックは MIT です（コーデックは Meta の Apache-2.0 の `facebook/dacvae-watermarked` から派生）。
 
+### Drama-3-Japanese-v2
+
+[Drama-3-Japanese-v2](https://huggingface.co/Aratako/Drama-3-Japanese-v2/blob/32612a380cceede02ef940b89c48e32336ac5d40/README.md) は Fish Audio Drama 3 を日本語向けに追加学習したモデルです。[GGUF 版](https://huggingface.co/StudioYebisu-ship-it/Drama-3-Japanese-v2-speech-cpp-gguf/blob/98e5763128de015487fe2fffe2df8c531bae6a31/README.md)を使い、初回に speech.cpp v0.20.2 と ggml v0.27.0 に配布元のパッチを当てて CUDA でビルドします。モデルとパッチは SHA256SUMS.txt で照合します。ビルド条件が同じなら次回も実行ファイルを使えます。
+
+**Built with Fish Audio**。公開 URL は自分だけで使い、他人に共有しないでください。第三者が自分の文章や音声を送って合成できるサービスの提供には、有償・無償を問わず Fish Audio との別途書面契約が必要です。
+
+`DRAMA3_V2_MODEL` の初期値は `PRQ2_G16`（14.31 GB）です。配布元の測定では VRAM 使用量は 16.05 GiB でした。`PRQ3_G16`（18.33 GB）は 20.40 GiB で、L4 では空きメモリに余裕がありません。いずれもこのリポジトリでの Colab 実測値ではありません。
+
+- `voice="default"` は参照音声を使いません。`voice_caption` で声質を、`style_caption` で話し方を指定します。たとえば `[voice: 低く柔らかい声][style: ゆっくり丁寧に]おはようございます。` のように本文の先頭にも書けます。キャプションの中に角括弧や改行は使えません。v1 の日本語タグは使えません。
+- `voice="clone"` には、起動時に Colab 上の WAV のパスを `DRAMA3_V2_PROMPT_WAV` に、書き起こしを `DRAMA3_V2_PROMPT_TEXT` に指定します。話し方は指定できますが、声質のキャプションとは併用できません。リクエストに音声データやパスは指定できません。
+- `voice` を省略すると `DRAMA3_V2_DEFAULT_VOICE`（初期値は `default`）を使います。キャプションの初期値は `DRAMA3_V2_VOICE_CAPTION` と `DRAMA3_V2_STYLE_CAPTION` です。リクエストで空文字を指定すると、その項目の初期値を解除できます。
+
+出力は WAV のみで、`speed` は 1.0 固定です。初期設定は `temperature=0.7`、`top_p=0.7`、`top_k=30` です。生成が止まらない場合に備え、`DRAMA3_V2_MAX_SECONDS` でチャンクごとの上限を設定します（初期値 30 秒、1〜90 秒）。長文の音声全体はこの秒数を超えることがあります。入力はキャプション込みで 500 文字までです。超えると HTTP 400 を返すので、文を分けて送ってください。
+
+[利用条件](https://huggingface.co/StudioYebisu-ship-it/Drama-3-Japanese-v2-speech-cpp-gguf/blob/98e5763128de015487fe2fffe2df8c531bae6a31/LICENSE)では、研究・非商用利用に加え、関連会社を含む年間総売上が 50 万米ドル未満の場合に条件付きで商用利用を認めています。本人の同意などの権限を得ずに声を模倣したり、人を欺くためになりすましたり、出力を他の音声生成モデルの学習に使ったりしないでください。
+
 ### drama3-small
 
 [pentacoxian-dev/drama3-small-GGUF](https://huggingface.co/pentacoxian-dev/drama3-small-GGUF) は、[Fish Audio Drama 3](https://huggingface.co/fishaudio/drama-3) を小さくした派生モデルで、日本語と英語を話せます(英語の技術用語が混ざる日本語にも対応)。35B-A3B の MoE バックボーンは、大半の層で 256 個のエキスパートのうち 100 個だけを残し、エキスパートを IQ3_XXS に量子化しています。出力ヘッドも音声トークンだけに絞っていて、GGUF 1ファイルで約 10.5GB です。Fish Audio の公式リリースではなく、Fish Audio が支援・推奨しているものでもありません。Built with Fish Audio.
@@ -2955,6 +3009,7 @@ Colab T4 で確認済み: エンジン・`/v1` エンドポイント・trycloudf
 | LFM2.5-Audio-JP (audio codec / Mimi) | — | CC-BY 4.0 | OK | Kyutai Mimi codec（24 kHz、8 codebooks）。帰属表示が必要 |
 | Magpie-TTS | [Apache 2.0](https://github.com/NVIDIA-NeMo/Speech/blob/24c4f58a764350a62248094c70e487892e9d1a00/LICENSE)（NeMo Speech） | [NVIDIA Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/)（v2607）、[NVIDIA Open Model License (June 2024)](https://developer.download.nvidia.com/licenses/nvidia-open-model-license-agreement-june-2024.pdf)（NanoCodec） | ライセンス条件の範囲で可 | 商用利用可。重みの再配布時は該当ライセンスと NVIDIA の帰属表示が必要。 |
 | Ming-omni-TTS | MIT | Apache 2.0 | OK | 16.8B-A3B MoE 音声 LM（active ~3B）。**A100 40GB 必須**（bf16 で ~34GB の重み）。中国語/英語が中心、方言制御あり。zero-shot cloning。コード MIT（GitHub）、重み Apache-2.0（HF カード）。ungated（HF_TOKEN 不要） |
+| Drama-3-Japanese-v2 | MIT ([speech.cpp](https://github.com/nyosegawa/speech.cpp/blob/a32deb7a439d3329af5d1d302ef72884bf0999bf/LICENSE), [ggml](https://github.com/nyosegawa/ggml/blob/2e0321200c448d94b3528ff69e432125967a8430/LICENSE), [PRQ](https://huggingface.co/StudioYebisu-ship-it/Drama-3-Japanese-v2-speech-cpp-gguf/blob/98e5763128de015487fe2fffe2df8c531bae6a31/NOTICE)) | [Fish Audio Community License v1.0](https://huggingface.co/StudioYebisu-ship-it/Drama-3-Japanese-v2-speech-cpp-gguf/blob/98e5763128de015487fe2fffe2df8c531bae6a31/LICENSE) | 条件付き | Built with Fish Audio. 商用利用は原則として年間売上 50 万米ドル未満。第三者向け Hosted Service には収益を問わず別途書面契約が必要です。 |
 | drama3-small | Apache-2.0（audio.cpp、`JarodMica/audio.cpp`） | Fish Audio Community License v1.0（`pentacoxian-dev/drama3-small-GGUF`、`fishaudio/drama-3` の派生モデル） | 条件付き | 研究・非商用は無料。商用は年商50万ドル未満のときだけ可。**第三者向けの Hosted Service は Fish Audio との別契約が必要**。「Built with Fish Audio」の表示が必要。同意のない声の模倣・なりすまし・出力を使った他の音声モデルの学習は禁止 |
 | drama3-small（`--drama3-model japanese`） | Apache-2.0（audio.cpp、`JarodMica/audio.cpp`） | Fish Audio Community License v1.0（`StudioYebisu-ship-it/Drama-3-Japanese-speech-cpp-gguf`、`fishaudio/drama-3` をファインチューニングした `Aratako/Drama-3-Japanese` の量子化版） | 条件付き | drama3-small と同じ条件。商用は年商50万ドル未満のときだけ可。**第三者向けの Hosted Service は不可**。「Built with Fish Audio」の表示が必要 |
 | DramaBox | LTX-2 Community License (Lightricks) | LTX-2 Community License | **年商 $10M+ の組織は商用ライセンス必須** | 英語。非競合条項あり、再配布時は同ライセンス継承必須、Perth ウォーターマーク常時付与 |
@@ -3178,6 +3233,12 @@ Colab T4 で確認済み: エンジン・`/v1` エンドポイント・trycloudf
   https://github.com/inclusionAI/Ming-omni-tts
 - Ming-omni-tts-16.8B-A3B (Hugging Face)
   https://huggingface.co/inclusionAI/Ming-omni-tts-16.8B-A3B
+- Drama-3-Japanese-v2
+  https://huggingface.co/Aratako/Drama-3-Japanese-v2
+- Drama-3-Japanese-v2 GGUF
+  https://huggingface.co/StudioYebisu-ship-it/Drama-3-Japanese-v2-speech-cpp-gguf
+- speech.cpp v0.20.2
+  https://github.com/nyosegawa/speech.cpp/blob/a32deb7a439d3329af5d1d302ef72884bf0999bf/docs/server.md
 - drama3-small (Hugging Face)
   https://huggingface.co/pentacoxian-dev/drama3-small-GGUF
 - Drama-3-Japanese GGUF (Hugging Face)

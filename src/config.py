@@ -553,6 +553,19 @@ class Settings:
     speech_cpp_device: str = "auto"
     speech_cpp_use_vulkan: bool = True
     speech_cpp_backend_port: int = 5007
+    # Drama-3-Japanese-v2 on patched speech.cpp (independent of drama3-small).
+    drama3_v2_model: str = "PRQ2_G16"
+    drama3_v2_default_voice: str = "default"
+    drama3_v2_prompt_wav: str = ""
+    drama3_v2_prompt_text: str = ""
+    drama3_v2_voice_caption: str = ""
+    drama3_v2_style_caption: str = ""
+    drama3_v2_temperature: float = 0.7
+    drama3_v2_top_p: float = 0.7
+    drama3_v2_top_k: int = 30
+    drama3_v2_max_seconds: int = 30
+    drama3_v2_backend_port: int = 5011
+
     # drama3-small (pentacoxian-dev): a pruned + IQ3_XXS GGUF derivative of
     # Fish Audio Drama 3, served by audio.cpp (JarodMica) at a pinned commit plus
     # the patch shipped in the model repo, built with CUDA on first launch.

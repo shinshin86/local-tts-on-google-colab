@@ -150,6 +150,8 @@ def resolve_selected_voice(settings: Settings) -> str:
         return "default"
     if settings.engine == "speech.cpp":
         return settings.speech_cpp_default_voice
+    if settings.engine == "Drama-3-Japanese-v2":
+        return settings.drama3_v2_default_voice
     if settings.engine == "drama3-small":
         return settings.drama3_default_voice
     if settings.engine == "ACE-Music-V1-Flash":
@@ -1052,6 +1054,12 @@ def print_engine_voice_hints(settings: Settings):
             print("注意: speech.cpp 版の Irodori-TTS は SilentCipher の透かしを付けません（上流 speech.cpp が未対応）。")
             print("乱用防止: 本人の同意なく声を複製しない・ディープフェイクに使わない（Irodori-TTS のモデルカードの制限）。")
         print("ライセンス: speech.cpp のコードは MIT。Qwen3-TTS の重みは Apache-2.0、Irodori-TTS v4.1 の重みとコーデックは MIT。")
+    elif settings.engine == "Drama-3-Japanese-v2":
+        print(f"Drama-3-Japanese-v2（{settings.drama3_v2_model}、CUDA） Built with Fish Audio")
+        print(f"既定の voice: {settings.drama3_v2_default_voice}。default は参照なし、clone は参照 WAV と書き起こしが必要です。")
+        print("voice_caption は default 専用です。style_caption はどちらでも使えます。")
+        print(f"入力はキャプション込みで 500 文字まで、生成はチャンクごとに最大 {settings.drama3_v2_max_seconds} 秒です。")
+        print("公開 URL を他人と共有しないでください。第三者へのホスティングには Fish Audio との別途書面契約が必要です。")
     elif settings.engine == "drama3-small":
         print("drama3-small は Fish Audio Drama 3 を枝刈り・3bit 量子化した GGUF を audio.cpp で動かすエンジンです（日本語 / 英語）。Built with Fish Audio.")
         print(f"audio.cpp: {settings.drama3_audiocpp_commit[:8]} + モデル同梱パッチ（初回は CUDA ビルドに時間がかかります）")

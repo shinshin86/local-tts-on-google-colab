@@ -475,6 +475,17 @@ def parse_args():
     parser.add_argument("--speech-cpp-device", default="auto")
     parser.add_argument("--speech-cpp-no-vulkan", action="store_true")
     parser.add_argument("--speech-cpp-backend-port", type=int, default=5007)
+    parser.add_argument("--drama3-v2-model", choices=["PRQ2_G16", "PRQ3_G16"], default="PRQ2_G16")
+    parser.add_argument("--drama3-v2-default-voice", choices=["default", "clone"], default="default")
+    parser.add_argument("--drama3-v2-prompt-wav", default="")
+    parser.add_argument("--drama3-v2-prompt-text", default="")
+    parser.add_argument("--drama3-v2-voice-caption", default="")
+    parser.add_argument("--drama3-v2-style-caption", default="")
+    parser.add_argument("--drama3-v2-temperature", type=float, default=0.7)
+    parser.add_argument("--drama3-v2-top-p", type=float, default=0.7)
+    parser.add_argument("--drama3-v2-top-k", type=int, default=30)
+    parser.add_argument("--drama3-v2-max-seconds", type=int, default=30)
+    parser.add_argument("--drama3-v2-backend-port", type=int, default=5011)
     parser.add_argument("--drama3-model", choices=["small", "japanese"], default="small")
     parser.add_argument("--drama3-hf-revision", default="4a3078e885344bb9b24d511cec389d2726854d15")
     parser.add_argument("--drama3-japanese-hf-revision", default="cca4c0d8cfab67a2bccbb634d52e544199ac5108")
@@ -893,6 +904,17 @@ def main():
         speech_cpp_device=args.speech_cpp_device,
         speech_cpp_use_vulkan=not args.speech_cpp_no_vulkan,
         speech_cpp_backend_port=args.speech_cpp_backend_port,
+        drama3_v2_model=args.drama3_v2_model,
+        drama3_v2_default_voice=args.drama3_v2_default_voice,
+        drama3_v2_prompt_wav=args.drama3_v2_prompt_wav,
+        drama3_v2_prompt_text=args.drama3_v2_prompt_text,
+        drama3_v2_voice_caption=args.drama3_v2_voice_caption,
+        drama3_v2_style_caption=args.drama3_v2_style_caption,
+        drama3_v2_temperature=args.drama3_v2_temperature,
+        drama3_v2_top_p=args.drama3_v2_top_p,
+        drama3_v2_top_k=args.drama3_v2_top_k,
+        drama3_v2_max_seconds=args.drama3_v2_max_seconds,
+        drama3_v2_backend_port=args.drama3_v2_backend_port,
         drama3_model=args.drama3_model,
         drama3_hf_revision=args.drama3_hf_revision,
         drama3_japanese_hf_revision=args.drama3_japanese_hf_revision,

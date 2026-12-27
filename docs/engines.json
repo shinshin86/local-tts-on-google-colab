@@ -33,6 +33,7 @@
       "CSM-1B",
       "Dia",
       "dots.tts",
+      "Drama-3-Japanese-v2",
       "drama3-small",
       "DramaBox",
       "F5-TTS",
@@ -867,6 +868,96 @@
           "default": 1.5,
           "type": "number",
           "flag": "--dots-tts-speaker-scale"
+        }
+      ]
+    },
+    {
+      "id": "Drama-3-Japanese-v2",
+      "title": "Drama-3-Japanese-v2 (Japanese, L4 GPU)",
+      "status": "Colab verification pending (targets L4 GPU)",
+      "status_ja": "Colab 動作確認待ち（L4 GPU 向け）",
+      "languages": "Japanese",
+      "languages_ja": "日本語",
+      "description": "[Drama-3-Japanese-v2](https://huggingface.co/Aratako/Drama-3-Japanese-v2/blob/32612a380cceede02ef940b89c48e32336ac5d40/README.md) is a Japanese fine-tune of Fish Audio Drama 3. The first launch applies the [GGUF distributor’s patches](https://huggingface.co/StudioYebisu-ship-it/Drama-3-Japanese-v2-speech-cpp-gguf/blob/98e5763128de015487fe2fffe2df8c531bae6a31/README.md) to speech.cpp v0.20.2 and ggml v0.27.0 and builds with CUDA. The installer checks the weights and patches against SHA256SUMS.txt and reuses the executable when the build settings and sources match.",
+      "description_ja": "[Drama-3-Japanese-v2](https://huggingface.co/Aratako/Drama-3-Japanese-v2/blob/32612a380cceede02ef940b89c48e32336ac5d40/README.md) は Fish Audio Drama 3 を日本語向けに追加学習したモデルです。[GGUF 版](https://huggingface.co/StudioYebisu-ship-it/Drama-3-Japanese-v2-speech-cpp-gguf/blob/98e5763128de015487fe2fffe2df8c531bae6a31/README.md)を使い、初回に speech.cpp v0.20.2 と ggml v0.27.0 に配布元のパッチを当てて CUDA でビルドします。モデルとパッチは SHA256SUMS.txt で照合します。ビルド条件が同じなら次回も実行ファイルを使えます。",
+      "notes": [
+        "- Built with Fish Audio. Fish Audio Community License 1.0. Keep the URL private. Offering a Hosted Service to third parties requires a separate written license.",
+        "- First launch builds patched speech.cpp with CUDA. Upstream VRAM: PRQ2_G16 16.05 GiB, PRQ3_G16 20.40 GiB (little headroom on L4).",
+        "- For clone, set a local WAV and its transcript and leave the voice caption blank. Style works with either voice. No brackets or line breaks in captions.",
+        "- 500 characters including captions. MAX_SECONDS applies per chunk (1–90). Use TEST_SPEED = 1.0."
+      ],
+      "notes_ja": [
+        "- ライセンス: コードは MIT ([speech.cpp](https://github.com/nyosegawa/speech.cpp/blob/a32deb7a439d3329af5d1d302ef72884bf0999bf/LICENSE), [ggml](https://github.com/nyosegawa/ggml/blob/2e0321200c448d94b3528ff69e432125967a8430/LICENSE), [PRQ](https://huggingface.co/StudioYebisu-ship-it/Drama-3-Japanese-v2-speech-cpp-gguf/blob/98e5763128de015487fe2fffe2df8c531bae6a31/NOTICE))、モデル重みは [Fish Audio Community License v1.0](https://huggingface.co/StudioYebisu-ship-it/Drama-3-Japanese-v2-speech-cpp-gguf/blob/98e5763128de015487fe2fffe2df8c531bae6a31/LICENSE)。商用利用: 条件付き。 備考: Built with Fish Audio. 商用利用は原則として年間売上 50 万米ドル未満。第三者向け Hosted Service には収益を問わず別途書面契約が必要です。"
+      ],
+      "prefix": "DRAMA3_V2",
+      "params": [
+        {
+          "name": "DRAMA3_V2_MODEL",
+          "default": "PRQ2_G16",
+          "type": "select",
+          "options": [
+            "PRQ2_G16",
+            "PRQ3_G16"
+          ],
+          "flag": "--drama3-v2-model"
+        },
+        {
+          "name": "DRAMA3_V2_DEFAULT_VOICE",
+          "default": "default",
+          "type": "select",
+          "options": [
+            "default",
+            "clone"
+          ],
+          "flag": "--drama3-v2-default-voice"
+        },
+        {
+          "name": "DRAMA3_V2_PROMPT_WAV",
+          "default": "",
+          "type": "string",
+          "flag": "--drama3-v2-prompt-wav"
+        },
+        {
+          "name": "DRAMA3_V2_PROMPT_TEXT",
+          "default": "",
+          "type": "string",
+          "flag": "--drama3-v2-prompt-text"
+        },
+        {
+          "name": "DRAMA3_V2_VOICE_CAPTION",
+          "default": "",
+          "type": "string",
+          "flag": "--drama3-v2-voice-caption"
+        },
+        {
+          "name": "DRAMA3_V2_STYLE_CAPTION",
+          "default": "",
+          "type": "string",
+          "flag": "--drama3-v2-style-caption"
+        },
+        {
+          "name": "DRAMA3_V2_TEMPERATURE",
+          "default": 0.7,
+          "type": "number",
+          "flag": "--drama3-v2-temperature"
+        },
+        {
+          "name": "DRAMA3_V2_TOP_P",
+          "default": 0.7,
+          "type": "number",
+          "flag": "--drama3-v2-top-p"
+        },
+        {
+          "name": "DRAMA3_V2_TOP_K",
+          "default": 30,
+          "type": "integer",
+          "flag": "--drama3-v2-top-k"
+        },
+        {
+          "name": "DRAMA3_V2_MAX_SECONDS",
+          "default": 30,
+          "type": "integer",
+          "flag": "--drama3-v2-max-seconds"
         }
       ]
     },
