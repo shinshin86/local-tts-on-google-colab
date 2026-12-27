@@ -2315,8 +2315,8 @@
     {
       "id": "KittenTTS-2-Mini",
       "title": "KittenTTS-2-Mini (CPU, ONNX, 16 languages, 82M)",
-      "status": "Colab verification pending",
-      "status_ja": "Colab 動作確認待ち",
+      "status": "Verified in a Colab L4 runtime (CPU only, 0 GB VRAM)",
+      "status_ja": "Colab L4 環境で動作確認済み（CPU のみ、VRAM 0 GB）",
       "languages": "16 languages including Japanese",
       "languages_ja": "日本語を含む16言語",
       "description": "[KittenTTS-2-Mini](https://huggingface.co/KittenML/kitten-tts-2-mini/blob/8e89ae2a718ee4bb893c67d67657e520e6112faf/README.md) is an 82M-parameter CPU model for 16 languages. Its five Japanese voices are `Yuki` (default), `Sakura`, `Haruka`, `Aoi` and `Haruto`. Mini uses built-in voices only. It has its own environment and settings, separate from the 1.7B KittenTTS-2.",

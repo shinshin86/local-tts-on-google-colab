@@ -38,7 +38,7 @@ Google Colab 上で選択したローカル TTS を一時的に OpenAI 互換 `/
 | mame-tts | Colab L4 環境で動作確認済み（CPU のみ、VRAM 0 GB） | 日本語 / 英語 | OK |
 | tiny-voca | Colab L4 環境で動作確認済み（CPU のみ、VRAM 0 GB） | 英語 | OK |
 | KittenTTS | 動作OK（CPU のみ・ONNX・15M〜80M params） | 英語 | OK |
-| KittenTTS-2-Mini | Colab 動作確認待ち | 日本語を含む16言語 | OK（Apache-2.0） |
+| KittenTTS-2-Mini | Colab L4 環境で動作確認済み（CPU のみ、VRAM 0 GB） | 日本語を含む16言語 | OK（Apache-2.0） |
 | KittenTTS-2 | L4 で動作確認（1.7B の音声言語モデル、約5.1GB VRAM、組み込み voice 115種、ボイスクローン対応） | 日本語・英語を含む16言語 | 条件付き（商用は登録が必要。年商または累計調達額が100万ドルを超えると失効） |
 | Sine-Wave-TTS | 動作OK（CPU のみ・モデル重みなし・Node.js 20+） | 日本語の電子音声（言葉としては聞き取れない） | OK |
 | Serifu-TTS | Colab 動作確認待ち | 日本語 | 条件付き（CC BY-SA 4.0、デコーダーは MIT） |
@@ -2339,6 +2339,8 @@ OpenAI 互換の `voice` パラメータでは、内蔵 8 プリセット（`Bel
 - 出力は24 kHz モノラル WAV です。この API では `speed` を0.5〜2.0の範囲で指定できます。`clone`、参照音声、話者が対応していない言語を指定すると HTTP 400 を返します。
 
 [コード](https://github.com/KittenML/KittenTTS/blob/7dbd28f8d5183a2c1657675977813c91fb6d2c0c/LICENSE)と[重み・話者データ・同梱の発音変換用ファイル](https://huggingface.co/KittenML/kitten-tts-2-mini/blob/8e89ae2a718ee4bb893c67d67657e520e6112faf/README.md#license)のライセンスは Apache-2.0 です。
+
+Colab の L4 環境（CPU で実行）で、公開 `trycloudflare` URL 経由で確認しました。`int8` は日本語の5話者すべて、`int4` は `Yuki` と `Haruto`、英語は両方とも `Eleanor` で試しました。初回起動は約99秒でした。約4秒の日本語音声の生成は3〜5秒、最初の英語リクエストは約17秒かかりました。`speed=1.0` で日本語だけの文を読ませると、Whisper large-v3-turbo の書き起こしは同音異字を除いて入力文と一致しました。日本語文中の「Google Colab」は正しく聞き取れず、`speed=1.5` では一部の単語が別の語になりました。ほかの言語は未検証です。
 
 ### KittenTTS-2
 

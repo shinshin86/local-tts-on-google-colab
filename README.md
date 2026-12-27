@@ -38,7 +38,7 @@ Supported engines:
 | mame-tts | Verified in a Colab L4 runtime (CPU only, 0 GB VRAM) | Japanese / English | OK |
 | tiny-voca | Verified in a Colab L4 runtime (CPU only, 0 GB VRAM) | English | OK |
 | KittenTTS | Works (CPU only, ONNX, 15M–80M params) | English | OK |
-| KittenTTS-2-Mini | Colab verification pending | 16 languages including Japanese | OK (Apache-2.0) |
+| KittenTTS-2-Mini | Verified in a Colab L4 runtime (CPU only, 0 GB VRAM) | 16 languages including Japanese | OK (Apache-2.0) |
 | KittenTTS-2 | Works on L4 (1.7B speech LM, ~5.1GB VRAM, 115 built-in voices, voice cloning) | 16 languages incl. Japanese / English | Conditional (register for commercial use; ends above USD 1M revenue or funding) |
 | Sine-Wave-TTS | Works on Colab (CPU only, no model weights, Node.js 20+) | Japanese electronic vocalization (not intelligible speech) | OK |
 | Serifu-TTS | Colab verification pending | Japanese | Conditional (CC BY-SA 4.0, MIT decoder) |
@@ -2338,6 +2338,8 @@ The OpenAI-compatible `voice` parameter exposes eight built-in presets: `Bella`,
 - The API returns 24 kHz mono WAV and accepts `speed` from 0.5 to 2.0. It rejects `clone`, reference audio and unsupported voice/language combinations with HTTP 400.
 
 The [code](https://github.com/KittenML/KittenTTS/blob/7dbd28f8d5183a2c1657675977813c91fb6d2c0c/LICENSE), [model weights, voice packs and bundled G2P files](https://huggingface.co/KittenML/kitten-tts-2-mini/blob/8e89ae2a718ee4bb893c67d67657e520e6112faf/README.md#license) are Apache-2.0.
+
+Verified in a Colab L4 runtime on CPU through the public `trycloudflare` URL. `int8` was tested with all five Japanese voices and `int4` with `Yuki` and `Haruto`; `Eleanor` was tested in English with both. The first launch took about 99 seconds. Requests for about 4 seconds of Japanese audio took 3–5 seconds, and the first English request took about 17 seconds. At `speed=1.0`, Whisper large-v3-turbo transcripts of the Japanese-only inputs matched apart from homophones. “Google Colab” inside a Japanese sentence was not intelligible, and at `speed=1.5` some words were transcribed differently. Other languages have not been tested.
 
 ### KittenTTS-2
 
