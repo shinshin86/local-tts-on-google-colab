@@ -3,6 +3,7 @@ from .audio8_tts import install as install_audio8_tts
 from .bark import install as install_bark
 from .breeze_tts2 import install as install_breeze_tts2
 from .chatterbox import install as install_chatterbox
+from .chibi_tts import install as install_chibi_tts
 from .chattts import install as install_chattts
 from .cosyvoice2 import install as install_cosyvoice2
 from .cosyvoice3 import install as install_cosyvoice3
@@ -78,6 +79,7 @@ INSTALLERS = {
     "Breeze-TTS-2": install_breeze_tts2,
     "ChatTTS": install_chattts,
     "Chatterbox": install_chatterbox,
+    "chibi-tts": install_chibi_tts,
     "CosyVoice2": install_cosyvoice2,
     "CosyVoice3": install_cosyvoice3,
     "CSM-1B": install_csm,

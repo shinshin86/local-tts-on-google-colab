@@ -150,6 +150,8 @@ class Settings:
     pocket_prompt_wav: str = ""
     pocket_default_voice: str = "default"
     phonon_temperature: float = 0.3
+    chibi_tts_model: str = "simulacra-inc/chibi-tts"
+    chibi_tts_default_voice: str = "default"
     tiny_voca_default_voice: str = "F2"
     melo_language: str = "JP"
     melo_default_voice: str = "JP"

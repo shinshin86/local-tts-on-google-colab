@@ -27,6 +27,7 @@
       "Breeze-TTS-2",
       "ChatTTS",
       "Chatterbox",
+      "chibi-tts",
       "CosyVoice2",
       "CosyVoice3",
       "CSM-1B",
@@ -524,6 +525,52 @@
             "clone"
           ],
           "flag": "--chatterbox-default-voice"
+        }
+      ]
+    },
+    {
+      "id": "chibi-tts",
+      "title": "chibi-tts (CPU, Japanese)",
+      "status": "Colab verification pending",
+      "status_ja": "Colab 動作確認待ち",
+      "languages": "Japanese",
+      "languages_ja": "日本語",
+      "description": "[chibi-tts](https://github.com/simulacra-inc/chibi-tts) synthesizes Japanese speech on CPU. It uses chibi-yomi for readings and pitch accents and returns 24 kHz mono WAV (16-bit PCM).",
+      "description_ja": "[chibi-tts](https://github.com/simulacra-inc/chibi-tts) は CPU で動く日本語の音声合成モデルです。chibi-yomi が読みとアクセントを決め、24 kHz のモノラル WAV（16 ビット PCM）で音声を返します。",
+      "notes": [
+        "- Voices (default first): base → yamato / mio, torano → torano, shitora → shitora / yamato / mio, ailog → あいろぐ.",
+        "- Leave the voice at `default` when switching models. Output is 24 kHz mono WAV. Code and weights are Apache-2.0."
+      ],
+      "notes_ja": [
+        "- ライセンス: コードは Apache 2.0 ([chibi-tts](https://github.com/simulacra-inc/chibi-tts/blob/3434ee5d6ce0ce844a524ae7e73387c321b34867/LICENSE), [chibi-yomi](https://github.com/simulacra-inc/chibi-yomi/blob/14a55e047fb4457ca527c20e04637280786b8268/LICENSE))、モデル重みは Apache 2.0 ([chibi-yomi](https://huggingface.co/simulacra-inc/chibi-yomi/blob/d76d99c3c193db5bdd3086cb1723e80fb70749fd/README.md), [chibi-tts](https://huggingface.co/simulacra-inc/chibi-tts/blob/f1d97065f3bd87586e2af41aef24e9acc8569c95/README.md), [torano](https://huggingface.co/tlano/chibi-tts-torano/blob/1e79e7cfd78126bb22f2d6375e65f4ef5cbd86d0/README.md), [shitora](https://huggingface.co/pipolll/chibi-tts-shitora/blob/9a7f2e890ed236de2a832d7aa3c6ae389b14da1e/README.md), [ailog](https://huggingface.co/AILogDev/chibi-tts-ailog/blob/c40de7f23ed963e0195401d69d13c51a4cd90839/README.md))。商用利用: OK。 備考: 再配布時はライセンスを添付し、該当する NOTICE と帰属表示を残してください。"
+      ],
+      "prefix": "CHIBI_TTS",
+      "params": [
+        {
+          "name": "CHIBI_TTS_MODEL",
+          "default": "simulacra-inc/chibi-tts",
+          "type": "select",
+          "options": [
+            "simulacra-inc/chibi-tts",
+            "tlano/chibi-tts-torano",
+            "pipolll/chibi-tts-shitora",
+            "AILogDev/chibi-tts-ailog"
+          ],
+          "flag": "--chibi-tts-model"
+        },
+        {
+          "name": "CHIBI_TTS_DEFAULT_VOICE",
+          "default": "default",
+          "type": "select",
+          "options": [
+            "default",
+            "yamato",
+            "mio",
+            "torano",
+            "shitora",
+            "あいろぐ"
+          ],
+          "flag": "--chibi-tts-default-voice"
         }
       ]
     },
