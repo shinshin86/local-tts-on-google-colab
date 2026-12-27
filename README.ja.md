@@ -26,7 +26,7 @@ Google Colab 上で選択したローカル TTS を一時的に OpenAI 互換 `/
 | Piper-Plus | 動作OK | 日本語 / 英語 / 中国語 他 6言語 | OK |
 | LongTail-TTS | Colab L4 で動作確認済み（BF16 対応 GPU が必要、VRAM 約 4.6 GiB） | 日本語 | 不可 |
 | Qwen3-TTS | 動作OK (GPU必須) | 日本語 / 英語 / 中国語 他 10言語 | OK |
-| VoXtream3 | Colab 動作確認待ち | 日本語を含む80言語 | 不可（重みは非商用限定） |
+| VoXtream3 | Colab L4 で動作確認済み（GPU 必須、VRAM 約 2.5 GiB） | 日本語を含む80言語 | 不可（重みは非商用限定） |
 | VoxCPM2 | 動作OK (GPU必須) | 日本語 / 英語 / 中国語 他 30言語 | OK |
 | MOSS-TTS-Nano | 動作（出力が約2秒で切れる） | 日本語 / 英語 / 中国語 他 20言語 | OK |
 | MOSS-TTS-v1.5 | A100 で動作確認（L4 22GB は VRAM 不足：モデル+activation+音声トークナイザーで超過） | 日本語 / 英語 / 中国語 / 韓国語 他 31言語 | OK |
@@ -2245,6 +2245,8 @@ Colab の L4 で、検証者だけが使う公開 `trycloudflare` URL 経由で�
 - [読み上げる言語](https://huggingface.co/herimor/voxtream3/blob/85b52c66842b2b6547455be1c258a25d306b09b4/config.json)は `VOXTREAM3_LANGUAGE` またはリクエストの `language` で指定します（既定は `ja`）。この API は音声をまとめて24 kHz モノラル WAV で返します。上流では毎秒の音節数で速さを指定するため、この API の `speed` は1.0固定です。
 - Colab では GPU ランタイムを選んでください。Python 3.12、voxtream 0.3.1、PyTorch 2.8.0（CUDA 12.8）を使います。[公式の目安](https://github.com/herimor/voxtream/blob/5035127fae089522327a28834be59c49495d85fc/README.md)は VRAM 3 GB で、参照音声の補正を有効にするとさらに2 GB 必要です。ここでは補正と `torch.compile` を無効にしています。初回はモデルの取得や CUDA グラフの準備に時間がかかり、llama-cpp-python のビルドが発生する場合もあります。公式には具体的な待ち時間の記載がありません。上流の CPU 用 GGUF にはこの API では対応していません。
 - 英語の発音処理用に `apt-get install espeak-ng libespeak-ng1` を実行します。一部の言語では `espeakng-loader` 同梱のライブラリを使い、日本語には `pyopenjtalk-plus` を使います。[eSpeak NG](https://github.com/espeak-ng/espeak-ng/blob/1.52.0/README.md#license-information) は GPL-3.0-or-later です。ライブラリは起動時に導入し、ctypes で読み込みます。実行環境をまとめて再配布する場合は GPL の条件を確認してください。
+
+Colab の L4 で、公開 `trycloudflare` URL 経由で確認しました。VRAM 使用量は約 2.5 GiB、初回起動は約4分でした。`ja-female`、`ja-male`、`clone` から 24 kHz WAV が返り、3〜6秒の音声の生成は2〜4秒でした。日本語だけの文では、Whisper large-v3-turbo の書き起こしが同音異字を除いて入力文と一致しました。「Google Colab」を含む日本語文では、この名前と日本語の1語が別の語になりました。英語では文末の「Colab」だけが別の語になりました。日本語と英語以外は未検証です。
 
 ### VoxCPM2
 

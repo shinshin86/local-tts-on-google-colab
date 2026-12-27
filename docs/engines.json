@@ -5062,8 +5062,8 @@
     {
       "id": "VoXtream3",
       "title": "VoXtream3 (GPU, 80 languages including Japanese)",
-      "status": "Colab verification pending",
-      "status_ja": "Colab 動作確認待ち",
+      "status": "Verified on Colab L4 (GPU required, ~2.5 GiB VRAM)",
+      "status_ja": "Colab L4 で動作確認済み（GPU 必須、VRAM 約 2.5 GiB）",
       "languages": "80 languages including Japanese",
       "languages_ja": "日本語を含む80言語",
       "description": "[VoXtream3](https://huggingface.co/herimor/voxtream3/blob/85b52c66842b2b6547455be1c258a25d306b09b4/README.md) speaks 80 languages including Japanese. **Noncommercial use only.** The [weights](https://huggingface.co/herimor/voxtream3/blob/85b52c66842b2b6547455be1c258a25d306b09b4/README.md) by Nikita Torgashov, Gustav Eje Henter and Gabriel Skantze are [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The [inference code](https://github.com/herimor/voxtream/blob/5035127fae089522327a28834be59c49495d85fc/LICENSE-MIT) is MIT. The Apache-2.0 notice for the SesameAI component concerns [versions before 2.5](https://github.com/herimor/voxtream/blob/5035127fae089522327a28834be59c49495d85fc/README.md#license).",

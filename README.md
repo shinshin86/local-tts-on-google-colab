@@ -26,7 +26,7 @@ Supported engines:
 | Piper-Plus | Works | Japanese / English / Chinese and 6 languages | OK |
 | LongTail-TTS | Verified on Colab L4 (BF16 GPU required, ~4.6 GiB VRAM) | Japanese | Not allowed |
 | Qwen3-TTS | Works (GPU required) | Japanese / English / Chinese and 10 languages | OK |
-| VoXtream3 | Colab verification pending | 80 languages including Japanese | No (noncommercial weights) |
+| VoXtream3 | Verified on Colab L4 (GPU required, ~2.5 GiB VRAM) | 80 languages including Japanese | No (noncommercial weights) |
 | VoxCPM2 | Works (GPU required) | Japanese / English / Chinese and 30 languages | OK |
 | MOSS-TTS-Nano | Works (output truncated to ~2s) | Japanese / English / Chinese and 20 languages | OK |
 | MOSS-TTS-v1.5 | Works on A100 (L4 22GB is insufficient — model + activations + audio tokenizer exceed 22GB) | Japanese / English / Chinese / Korean and 31 languages | OK |
@@ -2244,6 +2244,8 @@ A high-quality multilingual TTS using [QwenLM/Qwen3-TTS](https://github.com/Qwen
 - Set `VOXTREAM3_LANGUAGE` or request `language` to the [text language](https://huggingface.co/herimor/voxtream3/blob/85b52c66842b2b6547455be1c258a25d306b09b4/config.json) (default `ja`). The API collects the frames into one 24 kHz mono WAV. Use `speed=1.0`. Upstream controls rate in syllables per second.
 - Select a Colab GPU runtime. This integration uses Python 3.12, voxtream 0.3.1 and PyTorch 2.8.0 (CUDA 12.8). [Upstream](https://github.com/herimor/voxtream/blob/5035127fae089522327a28834be59c49495d85fc/README.md) lists 3 GB VRAM plus 2 GB for optional prompt enhancement. Enhancement and `torch.compile` are off here. Initial downloads, a possible llama-cpp-python build and CUDA graph warm-up can delay the first result. Upstream gives no fixed warm-up time. Its CPU GGUF mode is outside this integration.
 - The installer runs `apt-get install espeak-ng libespeak-ng1` for English. Other languages also use the library supplied by `espeakng-loader`. Japanese uses `pyopenjtalk-plus`. [eSpeak NG](https://github.com/espeak-ng/espeak-ng/blob/1.52.0/README.md#license-information) is GPL-3.0-or-later. The libraries are installed at runtime and loaded through ctypes. Check GPL obligations before redistributing a bundled runtime.
+
+Verified on Colab L4 through the public `trycloudflare` URL. The server used about 2.5 GiB of VRAM and the first launch took about 4 minutes. `ja-female`, `ja-male` and `clone` returned 24 kHz WAV, and requests for 3–6 seconds of audio took 2–4 seconds. Whisper large-v3-turbo transcripts of the Japanese-only inputs matched apart from homophones. In a Japanese sentence containing “Google Colab”, the name and one Japanese word were transcribed differently. In English, only the final word “Colab” was. Languages other than Japanese and English have not been tested.
 
 ### VoxCPM2
 
