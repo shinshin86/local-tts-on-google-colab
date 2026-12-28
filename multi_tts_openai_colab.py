@@ -465,8 +465,8 @@ SPARK_PROMPT_TEXT = ""  #@param {type:"string"}
 #@markdown - Pinned to vllm==0.7.3 due to a known regression in newer vLLM 0.7.x.
 #@markdown - **Before running**: request access to canopylabs/orpheus-3b-0.1-ft AND
 #@markdown   meta-llama/Llama-3.2-3B-Instruct on HF, accept the Llama 3.2 license,
-#@markdown   then set `HF_TOKEN` (Colab Secrets → New secret with notebook access).
-#@markdown   See the README "Orpheus-TTS" section for the full setup.
+#@markdown   then set the `HF_TOKEN` environment variable before this cell (a Colab Secret alone is not enough).
+#@markdown   See "Engines that need a Hugging Face token" in the README.
 ORPHEUS_HF_MODEL = "canopylabs/orpheus-tts-0.1-finetune-prod"  #@param {type:"string"}
 ORPHEUS_DEFAULT_VOICE = "tara"  #@param ["tara", "leah", "jess", "leo", "dan", "mia", "zac", "zoe"]
 ORPHEUS_MAX_MODEL_LEN = 2048  #@param {type:"integer"}
@@ -546,7 +546,7 @@ CHATTTS_TEMPERATURE = 0.3  #@param {type:"number"}
 
 #@markdown ---
 #@markdown Sesame CSM-1B (GPU required, English-only, Apache 2.0)
-#@markdown - **HF gated**: accept terms for `sesame/csm-1b` AND `meta-llama/Llama-3.2-1B`, then set `HF_TOKEN`.
+#@markdown - **HF gated**: accept terms for `sesame/csm-1b` AND `meta-llama/Llama-3.2-1B`, then set the `HF_TOKEN` environment variable (see "Engines that need a Hugging Face token" in the README).
 #@markdown - License: CSM weights ([sesame/csm-1b](https://huggingface.co/sesame/csm-1b)) and code ([SesameAILabs/csm](https://github.com/SesameAILabs/csm)) are Apache 2.0, but the **effective stack is governed by the Llama 3.2 Community License** because of the meta-llama/Llama-3.2-1B backbone. Commercial use is OK below ~700M MAU and requires "Built with Llama" attribution + Meta's Acceptable Use Policy compliance.
 CSM_HF_MODEL = "sesame/csm-1b"  #@param {type:"string"}
 CSM_LLAMA_MODEL = "meta-llama/Llama-3.2-1B"  #@param {type:"string"}
@@ -735,7 +735,7 @@ DRAMABOX_NO_BNB_4BIT = False  #@param {type:"boolean"}
 #@markdown Scenema (A100 required, 40GB VRAM, English-centric multilingual, voice cloning)
 #@markdown - Zero-shot expressive voice cloning + speech generation (Scenema AI).
 #@markdown - Audio model is derived from LTX-2.3 → **LTX-2 Community License** (Lightricks, same as DramaBox).
-#@markdown - Uses Gemma 3 12B IT (gated): accept https://huggingface.co/google/gemma-3-12b-it and set `HF_TOKEN`.
+#@markdown - Uses Gemma 3 12B IT (gated): accept https://huggingface.co/google/gemma-3-12b-it and set the `HF_TOKEN` environment variable (see "Engines that need a Hugging Face token" in the README).
 #@markdown - First-run downloads ~38GB (audio transformer + pipeline + Gemma 3 12B + SeedVC + BigVGAN + Whisper).
 #@markdown - Pass plain text → wrapped in `<speak voice="..." gender="...">` automatically.
 #@markdown   Or write the full `<speak>...<action>...</action>...</speak>` XML yourself for emotion control.

@@ -738,7 +738,7 @@
       "description": "A conversational speech model from Sesame using [SesameAILabs/csm](https://github.com/SesameAILabs/csm). The architecture is a Llama-3.2-1B backbone plus an audio decoder that produces Mimi codec audio (the same codec lineage as Kyutai-TTS). EN only.",
       "description_ja": "[SesameAILabs/csm](https://github.com/SesameAILabs/csm) を使った Sesame の対話特化 TTS です。アーキテクチャは Llama-3.2-1B backbone + Mimi codec を出力する音声デコーダ（Kyutai-TTS と同じ codec 系統）。英語のみ対応。",
       "notes": [
-        "- **HF gated**: accept terms for `sesame/csm-1b` AND `meta-llama/Llama-3.2-1B`, then set `HF_TOKEN`.",
+        "- **HF gated**: accept terms for `sesame/csm-1b` AND `meta-llama/Llama-3.2-1B`, then set the `HF_TOKEN` environment variable (see \"Engines that need a Hugging Face token\" in the README).",
         "- License: CSM weights ([sesame/csm-1b](https://huggingface.co/sesame/csm-1b)) and code ([SesameAILabs/csm](https://github.com/SesameAILabs/csm)) are Apache 2.0, but the **effective stack is governed by the Llama 3.2 Community License** because of the meta-llama/Llama-3.2-1B backbone. Commercial use is OK below ~700M MAU and requires \"Built with Llama\" attribution + Meta's Acceptable Use Policy compliance."
       ],
       "notes_ja": [
@@ -3849,8 +3849,8 @@
         "- Pinned to vllm==0.7.3 due to a known regression in newer vLLM 0.7.x.",
         "- **Before running**: request access to canopylabs/orpheus-3b-0.1-ft AND",
         "meta-llama/Llama-3.2-3B-Instruct on HF, accept the Llama 3.2 license,",
-        "then set `HF_TOKEN` (Colab Secrets → New secret with notebook access).",
-        "See the README \"Orpheus-TTS\" section for the full setup."
+        "then set the `HF_TOKEN` environment variable before this cell (a Colab Secret alone is not enough).",
+        "See \"Engines that need a Hugging Face token\" in the README."
       ],
       "notes_ja": [
         "- ライセンス: コードは Apache 2.0、モデル重みは Apache 2.0 + Llama 3.2 Community License。商用利用: 要注意。 備考: ベースが Llama-3.2-3B-Instruct のため Llama Community License も実質適用。英語のみ。**現在動作不可: 重みが HF gated で Llama 3.2 ライセンス同意 + `HF_TOKEN` が必須**"
@@ -4346,7 +4346,7 @@
     {
       "id": "Scenema",
       "title": "Scenema (A100 required, 40GB VRAM, English-centric multilingual, voice cloning)",
-      "status": "**Not verified on Colab** — text encoder is Gemma 3 12B IT (HF-gated), so running this engine requires accepting the Gemma Terms of Use on Hugging Face and providing `HF_TOKEN` via Colab Secrets. Code paths are in place but end-to-end Colab verification was deferred because `HF_TOKEN` setup is out of scope for this repo's default workflow. **Requires Colab A100 (40GB VRAM)**. First-run downloads ~38GB. Audio model derived from LTX-2.3 → **LTX-2 Community License** (same as DramaBox)",
+      "status": "**Not verified on Colab** — text encoder is Gemma 3 12B IT (HF-gated), so running this engine requires accepting the Gemma Terms of Use on Hugging Face and setting the `HF_TOKEN` environment variable (see [Engines that need a Hugging Face token](#engines-that-need-a-hugging-face-token)). Code paths are in place but end-to-end Colab verification was deferred because `HF_TOKEN` setup is out of scope for this repo's default workflow. **Requires Colab A100 (40GB VRAM)**. First-run downloads ~38GB. Audio model derived from LTX-2.3 → **LTX-2 Community License** (same as DramaBox)",
       "status_ja": "**Colab A100（40GB VRAM）必須**。初回起動時に約 38GB ダウンロード。音声モデルは LTX-2.3 派生のため **LTX-2 Community License**（DramaBox と同じ）。Gemma 3 12B IT 利用（HF gated、`HF_TOKEN` 必須）",
       "languages": "English-centric multilingual",
       "languages_ja": "英語中心の多言語",
@@ -4355,7 +4355,7 @@
       "notes": [
         "- Zero-shot expressive voice cloning + speech generation (Scenema AI).",
         "- Audio model is derived from LTX-2.3 → **LTX-2 Community License** (Lightricks, same as DramaBox).",
-        "- Uses Gemma 3 12B IT (gated): accept https://huggingface.co/google/gemma-3-12b-it and set `HF_TOKEN`.",
+        "- Uses Gemma 3 12B IT (gated): accept https://huggingface.co/google/gemma-3-12b-it and set the `HF_TOKEN` environment variable (see \"Engines that need a Hugging Face token\" in the README).",
         "- First-run downloads ~38GB (audio transformer + pipeline + Gemma 3 12B + SeedVC + BigVGAN + Whisper).",
         "- Pass plain text → wrapped in `<speak voice=\"...\" gender=\"...\">` automatically.",
         "Or write the full `<speak>...<action>...</action>...</speak>` XML yourself for emotion control."
