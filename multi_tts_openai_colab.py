@@ -228,7 +228,7 @@ CHIBI_TTS_DEFAULT_VOICE = "default"  #@param ["default", "yamato", "mio", "toran
 #@markdown ---
 #@markdown tsubu-tts (CPU, Japanese, one whisper voice)
 #@markdown - Code: Apache-2.0. Keep NOTICE.txt on redistribution. No separate license is stated for sasayaki.tsubu.
-#@markdown - Pitch in semitones (-6 to 6). Only voice=default, WAV at 24 kHz, speed 0.6 to 1.6. No cloning.
+#@markdown - Pitch in semitones (-6 to 6; little audible effect on this whisper voice). Only voice=default, WAV at 24 kHz, speed 0.6 to 1.6. No cloning.
 #@markdown - Up to 500 characters. Split long sentences with 。 or newlines. Use hiragana to correct misreadings.
 TSUBU_TTS_PITCH = 0.0  #@param {type:"number"}
 

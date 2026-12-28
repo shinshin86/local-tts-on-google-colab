@@ -36,7 +36,7 @@ Supported engines:
 | TinyTTS | Works | English | OK |
 | awa-tts | Verified on a Colab CPU runtime (no GPU) | Japanese | OK (Apache-2.0) |
 | chibi-tts | Verified in a Colab L4 runtime (CPU only, 0 GB VRAM) | Japanese | OK |
-| tsubu-tts | Colab verification pending | Japanese | Check terms (no separate voice license stated) |
+| tsubu-tts | Verified on a Colab CPU runtime (no GPU) | Japanese | Check terms (no separate voice license stated) |
 | kome-tts | Verified in a Colab L4 runtime (CPU only, 0 GB VRAM) | Japanese | OK |
 | mame-tts | Verified in a Colab L4 runtime (CPU only, 0 GB VRAM) | Japanese / English | OK |
 | tiny-voca | Verified in a Colab L4 runtime (CPU only, 0 GB VRAM) | English | OK |
@@ -376,7 +376,7 @@ CHIBI_TTS_DEFAULT_VOICE = "default"  #@param ["default", "yamato", "mio", "toran
 #@markdown ---
 #@markdown tsubu-tts (CPU, Japanese, one whisper voice)
 #@markdown - Code: Apache-2.0. Keep NOTICE.txt on redistribution. No separate license is stated for sasayaki.tsubu.
-#@markdown - Pitch in semitones (-6 to 6). Only voice=default, WAV at 24 kHz, speed 0.6 to 1.6. No cloning.
+#@markdown - Pitch in semitones (-6 to 6; little audible effect on this whisper voice). Only voice=default, WAV at 24 kHz, speed 0.6 to 1.6. No cloning.
 #@markdown - Up to 500 characters. Split long sentences with 。 or newlines. Use hiragana to correct misreadings.
 TSUBU_TTS_PITCH = 0.0  #@param {type:"number"}
 
@@ -2374,11 +2374,15 @@ Verified in a Colab L4 runtime on CPU through the public `trycloudflare` URL. Al
 
 [tsubu-tts](https://github.com/852wa/tsubu-tts/blob/aff8c6dca8f4094919c431901ad62fe468e97e73/README.md) reads Japanese on CPU with a single whisper voice. Its voice file, `sasayaki.tsubu`, is 505 bytes. A persistent Node.js worker loads the voice and the bundled awa-tts reader once at startup.
 
-- Set `TSUBU_TTS_PITCH` between −6 and +6 semitones (default 0). Omit `voice` or send `default`. Voice cloning is unavailable. The API accepts `speed` from 0.6 to 1.6 and returns 24 kHz mono 16-bit WAV.
+- Set `TSUBU_TTS_PITCH` between −6 and +6 semitones (default 0). The whisper voice is almost entirely breath noise, so the setting changes the sound very little. Omit `voice` or send `default`. Voice cloning is unavailable. The API accepts `speed` from 0.6 to 1.6 and returns 24 kHz mono 16-bit WAV.
 - The API limits input to 500 characters because the worker processes one request at a time and holds all the audio until synthesis finishes. It splits on `。`, `！`, `？`, `!`, `?` and line breaks. Commas keep their role as pauses. If a sentence reaches 7,000 frames (about 75 seconds), the API returns HTTP 400. Split that sentence with a Japanese full stop or a line break.
 - The author reports that the reader got every reading right in about 46% of 900 sentences they tested. Write misread words in hiragana. This integration uses the bundled reader only.
 
 The [program](https://github.com/852wa/tsubu-tts/blob/aff8c6dca8f4094919c431901ad62fe468e97e73/LICENSE) is Apache-2.0. The upstream README does not state a separate license for `sasayaki.tsubu`. Check the voice terms before commercial use. Retain [NOTICE.txt](https://github.com/852wa/tsubu-tts/blob/aff8c6dca8f4094919c431901ad62fe468e97e73/NOTICE.txt) when redistributing. The notice credits awa-tts for the unmodified kanji reader and dictionary and for the kana processing ported to JavaScript and modified for tsubu-tts. The phoneme set and accent handling follow chibi-tts. VoxCPM2 generated the training audio and is not included.
+
+Verified on a Colab CPU runtime (2 cores, no GPU, Node.js 22) through the public `trycloudflare` URL. Kanji, kana, mixed Latin text, numbers and multi-line input returned 24 kHz WAV, as did `speed` 0.6 and 1.6 and pitch −6 and +6. Launch took about 16 seconds. A 10-second clip took about 1.3 seconds on the runtime and about 5 seconds through the tunnel. A 500-character input produced 74 seconds of audio and took about 37 seconds through the tunnel. The server recovered after its Node.js worker was killed. `clone`, out-of-range speeds, non-WAV formats and over-length input returned HTTP 400.
+
+Intelligibility is limited. Whisper large-v3-turbo transcribed one short two-sentence input correctly but misheard words in every other sentence tested, including kana-only text. At `speed=1.6` the transcript was unrecognizable.
 
 ### kome-tts
 

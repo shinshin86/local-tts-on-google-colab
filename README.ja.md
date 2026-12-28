@@ -36,7 +36,7 @@ Google Colab 上で選択したローカル TTS を一時的に OpenAI 互換 `/
 | TinyTTS | 動作OK | 英語 | OK |
 | awa-tts | Colab の CPU ランタイムで動作確認済み（GPU なし） | 日本語 | OK（Apache-2.0） |
 | chibi-tts | Colab L4 環境で動作確認済み（CPU のみ、VRAM 0 GB） | 日本語 | OK |
-| tsubu-tts | Colab 動作確認待ち | 日本語 | 要確認（声のデータ単独のライセンス表記なし） |
+| tsubu-tts | Colab の CPU ランタイムで動作確認済み（GPU なし） | 日本語 | 要確認（声のデータ単独のライセンス表記なし） |
 | kome-tts | Colab L4 環境で動作確認済み（CPU のみ、VRAM 0 GB） | 日本語 | OK |
 | mame-tts | Colab L4 環境で動作確認済み（CPU のみ、VRAM 0 GB） | 日本語 / 英語 | OK |
 | tiny-voca | Colab L4 環境で動作確認済み（CPU のみ、VRAM 0 GB） | 英語 | OK |
@@ -377,7 +377,7 @@ CHIBI_TTS_DEFAULT_VOICE = "default"  #@param ["default", "yamato", "mio", "toran
 #@markdown ---
 #@markdown tsubu-tts (CPU, Japanese, one whisper voice)
 #@markdown - Code: Apache-2.0. Keep NOTICE.txt on redistribution. No separate license is stated for sasayaki.tsubu.
-#@markdown - Pitch in semitones (-6 to 6). Only voice=default, WAV at 24 kHz, speed 0.6 to 1.6. No cloning.
+#@markdown - Pitch in semitones (-6 to 6; little audible effect on this whisper voice). Only voice=default, WAV at 24 kHz, speed 0.6 to 1.6. No cloning.
 #@markdown - Up to 500 characters. Split long sentences with 。 or newlines. Use hiragana to correct misreadings.
 TSUBU_TTS_PITCH = 0.0  #@param {type:"number"}
 
@@ -2375,11 +2375,15 @@ Colab の L4 環境（CPU で実行）で、公開 `trycloudflare` URL 経由で
 
 [tsubu-tts](https://github.com/852wa/tsubu-tts/blob/aff8c6dca8f4094919c431901ad62fe468e97e73/README.md) は CPU で日本語を読み上げます。声はささやき声の1種類で、声のデータ `sasayaki.tsubu` は505バイトです。起動時に Node.js の常駐プロセスが声のデータと同梱の漢字読み取り用プログラムを読み込みます。
 
-- `TSUBU_TTS_PITCH` で声の高さを−6〜＋6半音の範囲で調整できます（既定は0）。`voice` は省略するか `default` を指定してください。ボイスクローンには対応していません。`speed` は0.6〜1.6、出力は24 kHz モノラル16ビット WAV です。
+- `TSUBU_TTS_PITCH` で声の高さを−6〜＋6半音の範囲で調整できます（既定は0）。ただし、このささやき声はほとんどが息の音なので、値を変えても音はほぼ変わりません。`voice` は省略するか `default` を指定してください。ボイスクローンには対応していません。`speed` は0.6〜1.6、出力は24 kHz モノラル16ビット WAV です。
 - 1件ずつ処理し、合成が終わるまで音声全体をメモリに保持するため、この API では1回の入力を500文字までに制限しています。文は「。」「！」「？」「!」「?」と改行で分け、読点は文中の間として扱います。1文が7,000フレーム（約75秒）に達すると HTTP 400 を返します。長い文は句点か改行で分けてください。
 - 作者が手元の900文で試したところ、全文を正しく読めたのは約46%でした。誤読する箇所はひらがなで入力してください。この API では同梱の辞書を使います。
 
 [プログラムのライセンス](https://github.com/852wa/tsubu-tts/blob/aff8c6dca8f4094919c431901ad62fe468e97e73/LICENSE)は Apache-2.0 です。公式 README に `sasayaki.tsubu` 単独のライセンス表記はありません。商用利用の前に声のデータの利用条件を確認してください。再配布時は [NOTICE.txt](https://github.com/852wa/tsubu-tts/blob/aff8c6dca8f4094919c431901ad62fe468e97e73/NOTICE.txt) を保持してください。これによると、awa-tts の漢字読み取り用プログラムと辞書はそのまま使い、かなの処理は JavaScript に移植して改変しています。音素の種類とアクセント処理は chibi-tts に倣っています。学習用の音声は VoxCPM2 で生成され、VoxCPM2 本体は含まれていません。
+
+Colab の CPU ランタイム（2コア、GPU なし、Node.js 22）で、公開 `trycloudflare` URL 経由で確認しました。漢字、かな、英字混じり、数字、改行を含む入力のほか、`speed` の0.6と1.6、高さの−6と＋6でも 24 kHz WAV が返りました。起動は約16秒でした。約10秒の音声の合成は、ランタイム内で約1.3秒、トンネル経由で約5秒でした。500文字の入力では74秒の音声ができ、トンネル経由で約37秒かかりました。Node.js のプロセスを強制終了しても、次のリクエストで復旧しました。`clone`、範囲外の速度、WAV 以外の形式、文字数の超過は HTTP 400 を返しました。
+
+音声の聞き取りやすさには限界があります。Whisper large-v3-turbo の書き起こしが正しかったのは短い2文の入力1件だけで、それ以外のテスト文では、かなだけの文も含めてすべてに聞き違いがありました。`speed=1.6` では、元の文が分からない書き起こしになりました。
 
 ### kome-tts
 
