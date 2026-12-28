@@ -142,6 +142,7 @@ def parse_args():
     parser.add_argument("--awa-tts-g2p-model", default="5kb", choices=["5kb", "6kb"])
     parser.add_argument("--chibi-tts-model", choices=sorted(CHIBI_TTS_MODELS), default="simulacra-inc/chibi-tts")
     parser.add_argument("--chibi-tts-default-voice", default="default")
+    parser.add_argument("--tsubu-tts-pitch", type=float, default=0.0)
     parser.add_argument("--kome-tts-default-voice", choices=["mio", "mio-30k", "mio-min"], default="mio")
     parser.add_argument("--mame-tts-default-voice", choices=["yamato", "mio", "heart", "michael"], default="yamato")
     parser.add_argument("--tiny-voca-default-voice", choices=["F2", "M2"], default="F2")
@@ -619,6 +620,7 @@ def main():
         awa_tts_g2p_model=args.awa_tts_g2p_model,
         chibi_tts_model=args.chibi_tts_model,
         chibi_tts_default_voice=args.chibi_tts_default_voice,
+        tsubu_tts_pitch=args.tsubu_tts_pitch,
         kome_tts_default_voice=args.kome_tts_default_voice,
         mame_tts_default_voice=args.mame_tts_default_voice,
         tiny_voca_default_voice=args.tiny_voca_default_voice,
