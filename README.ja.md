@@ -36,6 +36,7 @@ Google Colab 上で選択したローカル TTS を一時的に OpenAI 互換 `/
 | TinyTTS | 動作OK | 英語 | OK |
 | awa-tts | Colab の CPU ランタイムで動作確認済み（GPU なし） | 日本語 | OK（Apache-2.0） |
 | chibi-tts | Colab L4 環境で動作確認済み（CPU のみ、VRAM 0 GB） | 日本語 | OK |
+| tsubu-tts | Colab の CPU ランタイムで動作確認済み（GPU なし） | 日本語 | 要確認（声のデータ単独のライセンス表記なし） |
 | kome-tts | Colab L4 環境で動作確認済み（CPU のみ、VRAM 0 GB） | 日本語 | OK |
 | mame-tts | Colab L4 環境で動作確認済み（CPU のみ、VRAM 0 GB） | 日本語 / 英語 | OK |
 | tiny-voca | Colab L4 環境で動作確認済み（CPU のみ、VRAM 0 GB） | 英語 | OK |
@@ -159,7 +160,7 @@ REPO_URL = "https://github.com/shinshin86/local-tts-on-google-colab.git"  #@para
 REPO_REF = "main"  #@param {type:"string"}
 WORKDIR = "/content/local-tts-on-google-colab"  #@param {type:"string"}
 
-ENGINE = "Kokoro"  #@param ["ACE-Music-V1-Flash", "Audio8-TTS", "awa-tts", "Bark", "Breeze-TTS-2", "ChatTTS", "Chatterbox", "chibi-tts", "CosyVoice2", "CosyVoice3", "CSM-1B", "Dia", "dots.tts", "Drama-3-Japanese-v2", "drama3-small", "DramaBox", "F5-TTS", "FireRedTTS2", "Fish-Speech", "GPT-SoVITS", "Higgs-Audio-v2", "Higgs-Audio-v3", "IndexTTS2", "IndexTTS-2.5", "Irodori-TTS", "Irodori-TTS-Anime", "Irodori-TTS-Large", "Irodori-TTS-Lite", "Irodori-TTS-MF", "Irodori-TTS-v5", "Irodori-TTS-v5-PDD", "KittenTTS", "KittenTTS-2", "KittenTTS-2-Mini", "Kokoro", "Kokoro-ONNX", "kome-tts", "Kyutai-TTS", "LFM2.5-Audio-JP", "LongTail-TTS", "Magpie-TTS", "mame-tts", "MaskGCT", "MeloTTS", "Ming-3.0-TTS", "Ming-omni-TTS", "MioTTS", "MisoTTS", "MOSS-TTS-Nano", "MOSS-TTS-v1.5", "MOSS-TTS-Local-v1.5", "NeuTTS-Mini-1", "NeuTTS", "OmniVoice", "OpenVoice-V2", "Orpheus-TTS", "OuteTTS", "Phonon", "Piper", "Piper-Plus", "Pocket-TTS", "Pokka", "Qwen3-TTS", "Sarashina-TTS", "Scenema", "Serifu-TTS", "Sine-Wave-TTS", "Spark-TTS", "speech.cpp", "Style-Bert-VITS2", "StyleTTS2", "Supertonic", "TinyTTS", "tiny-voca", "VibeVoice-Realtime", "VoxCPM2", "Voxtral-TTS", "VoXtream3", "Vyvo-Multilingual", "ZeroTTS", "Zonos", "ZONOS2", "ZONOS3-Mini"]
+ENGINE = "Kokoro"  #@param ["ACE-Music-V1-Flash", "Audio8-TTS", "awa-tts", "Bark", "Breeze-TTS-2", "ChatTTS", "Chatterbox", "chibi-tts", "CosyVoice2", "CosyVoice3", "CSM-1B", "Dia", "dots.tts", "Drama-3-Japanese-v2", "drama3-small", "DramaBox", "F5-TTS", "FireRedTTS2", "Fish-Speech", "GPT-SoVITS", "Higgs-Audio-v2", "Higgs-Audio-v3", "IndexTTS2", "IndexTTS-2.5", "Irodori-TTS", "Irodori-TTS-Anime", "Irodori-TTS-Large", "Irodori-TTS-Lite", "Irodori-TTS-MF", "Irodori-TTS-v5", "Irodori-TTS-v5-PDD", "KittenTTS", "KittenTTS-2", "KittenTTS-2-Mini", "Kokoro", "Kokoro-ONNX", "kome-tts", "Kyutai-TTS", "LFM2.5-Audio-JP", "LongTail-TTS", "Magpie-TTS", "mame-tts", "MaskGCT", "MeloTTS", "Ming-3.0-TTS", "Ming-omni-TTS", "MioTTS", "MisoTTS", "MOSS-TTS-Nano", "MOSS-TTS-v1.5", "MOSS-TTS-Local-v1.5", "NeuTTS-Mini-1", "NeuTTS", "OmniVoice", "OpenVoice-V2", "Orpheus-TTS", "OuteTTS", "Phonon", "Piper", "Piper-Plus", "Pocket-TTS", "Pokka", "Qwen3-TTS", "Sarashina-TTS", "Scenema", "Serifu-TTS", "Sine-Wave-TTS", "Spark-TTS", "speech.cpp", "Style-Bert-VITS2", "StyleTTS2", "Supertonic", "TinyTTS", "tiny-voca", "tsubu-tts", "VibeVoice-Realtime", "VoxCPM2", "Voxtral-TTS", "VoXtream3", "Vyvo-Multilingual", "ZeroTTS", "Zonos", "ZONOS2", "ZONOS3-Mini"]
 EXPOSE_PUBLIC_URL = True  #@param {type:"boolean"}
 TEST_TEXT = "こんにちは。これは OpenAI 互換 TTS の動作確認です。"  #@param {type:"string"}
 TEST_SPEED = 1.0  #@param {type:"number"}
@@ -372,6 +373,13 @@ AWA_TTS_G2P_MODEL = "5kb"  #@param ["5kb", "6kb"]
 #@markdown - Leave the voice at `default` when switching models. Output is 24 kHz mono WAV. Code and weights are Apache-2.0.
 CHIBI_TTS_MODEL = "simulacra-inc/chibi-tts"  #@param ["simulacra-inc/chibi-tts", "tlano/chibi-tts-torano", "pipolll/chibi-tts-shitora", "AILogDev/chibi-tts-ailog"]
 CHIBI_TTS_DEFAULT_VOICE = "default"  #@param ["default", "yamato", "mio", "torano", "shitora", "あいろぐ"]
+
+#@markdown ---
+#@markdown tsubu-tts (CPU, Japanese, one whisper voice)
+#@markdown - Code: Apache-2.0. Keep NOTICE.txt on redistribution. No separate license is stated for sasayaki.tsubu.
+#@markdown - Pitch in semitones (-6 to 6; little audible effect on this whisper voice). Only voice=default, WAV at 24 kHz, speed 0.6 to 1.6. No cloning.
+#@markdown - Up to 500 characters. Split long sentences with 。 or newlines. Use hiragana to correct misreadings.
+TSUBU_TTS_PITCH = 0.0  #@param {type:"number"}
 
 #@markdown ---
 #@markdown kome-tts (CPU, Japanese)
@@ -1281,6 +1289,8 @@ def build_bootstrap_command(workdir: Path) -> list[str]:
         CHIBI_TTS_MODEL,
         "--chibi-tts-default-voice",
         CHIBI_TTS_DEFAULT_VOICE,
+        "--tsubu-tts-pitch",
+        str(TSUBU_TTS_PITCH),
         "--kome-tts-default-voice",
         KOME_TTS_DEFAULT_VOICE,
         "--mame-tts-default-voice",
@@ -2361,6 +2371,20 @@ Colab の CPU ランタイム（GPU なし、g++ 13.3 でビルド）で、公�
 
 Colab の L4 環境（CPU で実行）で、公開 `trycloudflare` URL 経由で確認しました。4つのモデルすべてで 24 kHz WAV が返りました。`chibi-tts-shitora` の `mio` 以外は、全話者を試しています。初回起動は約34秒、5〜6秒の音声の生成は2〜4秒でした。Whisper large-v3-turbo の書き起こしは、同音異字を除いて入力文と一致しました。`clone`、空の `voice`、範囲外の `speed`、`mp3` は HTTP 400 を返しました。
 
+### tsubu-tts
+
+[tsubu-tts](https://github.com/852wa/tsubu-tts/blob/aff8c6dca8f4094919c431901ad62fe468e97e73/README.md) は CPU で日本語を読み上げます。声はささやき声の1種類で、声のデータ `sasayaki.tsubu` は505バイトです。起動時に Node.js の常駐プロセスが声のデータと同梱の漢字読み取り用プログラムを読み込みます。
+
+- `TSUBU_TTS_PITCH` で声の高さを−6〜＋6半音の範囲で調整できます（既定は0）。ただし、このささやき声はほとんどが息の音なので、値を変えても音はほぼ変わりません。`voice` は省略するか `default` を指定してください。ボイスクローンには対応していません。`speed` は0.6〜1.6、出力は24 kHz モノラル16ビット WAV です。
+- 1件ずつ処理し、合成が終わるまで音声全体をメモリに保持するため、この API では1回の入力を500文字までに制限しています。文は「。」「！」「？」「!」「?」と改行で分け、読点は文中の間として扱います。1文が7,000フレーム（約75秒）に達すると HTTP 400 を返します。長い文は句点か改行で分けてください。
+- 作者が手元の900文で試したところ、全文を正しく読めたのは約46%でした。誤読する箇所はひらがなで入力してください。この API では同梱の辞書を使います。
+
+[プログラムのライセンス](https://github.com/852wa/tsubu-tts/blob/aff8c6dca8f4094919c431901ad62fe468e97e73/LICENSE)は Apache-2.0 です。公式 README に `sasayaki.tsubu` 単独のライセンス表記はありません。商用利用の前に声のデータの利用条件を確認してください。再配布時は [NOTICE.txt](https://github.com/852wa/tsubu-tts/blob/aff8c6dca8f4094919c431901ad62fe468e97e73/NOTICE.txt) を保持してください。これによると、awa-tts の漢字読み取り用プログラムと辞書はそのまま使い、かなの処理は JavaScript に移植して改変しています。音素の種類とアクセント処理は chibi-tts に倣っています。学習用の音声は VoxCPM2 で生成され、VoxCPM2 本体は含まれていません。
+
+Colab の CPU ランタイム（2コア、GPU なし、Node.js 22）で、公開 `trycloudflare` URL 経由で確認しました。漢字、かな、英字混じり、数字、改行を含む入力のほか、`speed` の0.6と1.6、高さの−6と＋6でも 24 kHz WAV が返りました。起動は約16秒でした。約10秒の音声の合成は、ランタイム内で約1.3秒、トンネル経由で約5秒でした。500文字の入力では74秒の音声ができ、トンネル経由で約37秒かかりました。Node.js のプロセスを強制終了しても、次のリクエストで復旧しました。`clone`、範囲外の速度、WAV 以外の形式、文字数の超過は HTTP 400 を返しました。
+
+音声の聞き取りやすさには限界があります。Whisper large-v3-turbo の書き起こしが正しかったのは短い2文の入力1件だけで、それ以外のテスト文では、かなだけの文も含めてすべてに聞き違いがありました。`speed=1.6` では、元の文が分からない書き起こしになりました。
+
 ### kome-tts
 
 [kome-tts](https://github.com/satoru-net/kome-tts/blob/244108d8cb5993b39b908f722d8a200032b3c92a/README.md) は、日本語の音声合成エンジンの試作版です。Colab では OS の辞書に依存しない[辞書内蔵版](https://github.com/satoru-net/kome-tts/blob/244108d8cb5993b39b908f722d8a200032b3c92a/standalone/README.md)を使い、mame-yomi が漢字の読みとアクセントを決めます。Node.js 20.12 以降と WebAssembly SIMD が必要です。CPU で合成し、24 kHz のモノラル WAV（16 ビット PCM）を返します。
@@ -3237,6 +3261,7 @@ Colab の L4 と `PRQ2_G16` で、公開 `trycloudflare` URL 経由で確認し�
 | TinyTTS | Apache 2.0 | Apache 2.0 | OK | |
 | awa-tts | Apache-2.0 | Apache-2.0 | OK | 日本語専用。学習に使った音声は記載なし |
 | chibi-tts | Apache 2.0 ([chibi-tts](https://github.com/simulacra-inc/chibi-tts/blob/3434ee5d6ce0ce844a524ae7e73387c321b34867/LICENSE), [chibi-yomi](https://github.com/simulacra-inc/chibi-yomi/blob/14a55e047fb4457ca527c20e04637280786b8268/LICENSE)) | Apache 2.0 ([chibi-yomi](https://huggingface.co/simulacra-inc/chibi-yomi/blob/d76d99c3c193db5bdd3086cb1723e80fb70749fd/README.md), [chibi-tts](https://huggingface.co/simulacra-inc/chibi-tts/blob/f1d97065f3bd87586e2af41aef24e9acc8569c95/README.md), [torano](https://huggingface.co/tlano/chibi-tts-torano/blob/1e79e7cfd78126bb22f2d6375e65f4ef5cbd86d0/README.md), [shitora](https://huggingface.co/pipolll/chibi-tts-shitora/blob/9a7f2e890ed236de2a832d7aa3c6ae389b14da1e/README.md), [ailog](https://huggingface.co/AILogDev/chibi-tts-ailog/blob/c40de7f23ed963e0195401d69d13c51a4cd90839/README.md)) | OK | 再配布時はライセンスを添付し、該当する NOTICE と帰属表示を残してください。 |
+| tsubu-tts | Apache-2.0 | 単独の表記なし（`sasayaki.tsubu`） | 要確認 | 再配布時は NOTICE.txt を保持 |
 | kome-tts | [Apache 2.0](https://github.com/satoru-net/kome-tts/blob/244108d8cb5993b39b908f722d8a200032b3c92a/LICENSE) | [Apache 2.0](https://github.com/satoru-net/kome-tts/blob/244108d8cb5993b39b908f722d8a200032b3c92a/NOTICE) | OK | 再配布時は [NOTICE](https://github.com/satoru-net/kome-tts/blob/244108d8cb5993b39b908f722d8a200032b3c92a/NOTICE) と mame-yomi の辞書に関する [IPADIC の表示](https://github.com/satoru-net/kome-tts/blob/244108d8cb5993b39b908f722d8a200032b3c92a/standalone/LICENSE-ipadic.txt) を残してください。 |
 | mame-tts | [Apache 2.0](https://github.com/shunmoridev/mame-tts/blob/f44c29d238e4d8ee122990a276c34e3d9fbbbfb8/LICENSE) | [Apache 2.0](https://huggingface.co/shunmoridev/mame-tts/blob/76044685f94f81dc08041c047a6a36e8b289ae2c/README.md) | OK | 再配布時は [NOTICE](https://github.com/shunmoridev/mame-tts/blob/f44c29d238e4d8ee122990a276c34e3d9fbbbfb8/NOTICE) と [LICENSES](https://github.com/shunmoridev/mame-tts/tree/f44c29d238e4d8ee122990a276c34e3d9fbbbfb8/LICENSES) 内の chibi-tts、IPADIC、CMUdict の表示を残してください。 |
 | tiny-voca | [Apache 2.0](https://github.com/n4ze3m/tiny-voca/blob/0eea2be213b53ec0b1949c169b80e611544718e1/LICENSE) | [Apache 2.0](https://huggingface.co/n4ze3m/tiny-voca/blob/1e73262226dbf4ef02e9df277e81aaa1db5ce16c/LICENSE) | OK | 音素化データを再配布する場合は、[CMUdict](https://huggingface.co/n4ze3m/tiny-voca/blob/1e73262226dbf4ef02e9df277e81aaa1db5ce16c/phonemizer/LICENSE.cmudict) と [homograph data](https://huggingface.co/n4ze3m/tiny-voca/blob/1e73262226dbf4ef02e9df277e81aaa1db5ce16c/phonemizer/LICENSE.homograph-data) のライセンス表記を保持。 |
@@ -3407,6 +3432,8 @@ Colab の L4 と `PRQ2_G16` で、公開 `trycloudflare` URL 経由で確認し�
   https://github.com/simulacra-inc/chibi-tts
 - chibi-yomi
   https://github.com/simulacra-inc/chibi-yomi
+- tsubu-tts
+  https://github.com/852wa/tsubu-tts/tree/aff8c6dca8f4094919c431901ad62fe468e97e73
 - kome-tts
   https://github.com/satoru-net/kome-tts
 - kome-tts (standalone)

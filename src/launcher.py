@@ -100,6 +100,8 @@ def resolve_selected_voice(settings: Settings) -> str:
         return "default"
     if settings.engine == "chibi-tts":
         return settings.chibi_tts_default_voice
+    if settings.engine == "tsubu-tts":
+        return "default"
     if settings.engine == "kome-tts":
         return settings.kome_tts_default_voice
     if settings.engine == "mame-tts":
@@ -364,6 +366,11 @@ def print_engine_voice_hints(settings: Settings):
         print(f"既定の voice 設定: {settings.chibi_tts_default_voice}")
         print("本体は yamato（初期値）/ mio、shitora 版は shitora（初期値）/ yamato / mio を使えます。")
         print("torano 版は torano、ailog 版は あいろぐ のみです。")
+    elif settings.engine == "tsubu-tts":
+        print(f"tsubu-tts（CPU、日本語、ささやき声）: 高さ {settings.tsubu_tts_pitch} 半音")
+        print("voice は default のみ。クローン非対応、speed 0.6〜1.6、24 kHz モノラル WAV。")
+        print("入力は500文字以内。長い文は句点か改行で分け、誤読する漢字はひらがなで入力してください。")
+        print("プログラムは Apache-2.0。声のデータ単独のライセンス表記はありません。再配布時は NOTICE.txt を保持してください。")
     elif settings.engine == "kome-tts":
         print("kome-tts 辞書内蔵版（試作版、CPU、日本語、24 kHz WAV）")
         print(f"既定の voice: {settings.kome_tts_default_voice}")

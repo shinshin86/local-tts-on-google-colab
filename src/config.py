@@ -158,6 +158,7 @@ class Settings:
     awa_tts_g2p_model: str = "5kb"
     chibi_tts_model: str = "simulacra-inc/chibi-tts"
     chibi_tts_default_voice: str = "default"
+    tsubu_tts_pitch: float = 0.0
     kome_tts_default_voice: str = "mio"
     mame_tts_default_voice: str = "yamato"
     tiny_voca_default_voice: str = "F2"

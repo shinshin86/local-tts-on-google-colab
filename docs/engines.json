@@ -95,6 +95,7 @@
       "Supertonic",
       "TinyTTS",
       "tiny-voca",
+      "tsubu-tts",
       "VibeVoice-Realtime",
       "VoxCPM2",
       "Voxtral-TTS",
@@ -5003,6 +5004,33 @@
             "M2"
           ],
           "flag": "--tiny-voca-default-voice"
+        }
+      ]
+    },
+    {
+      "id": "tsubu-tts",
+      "title": "tsubu-tts (CPU, Japanese, one whisper voice)",
+      "status": "Verified on a Colab CPU runtime (no GPU)",
+      "status_ja": "Colab の CPU ランタイムで動作確認済み（GPU なし）",
+      "languages": "Japanese",
+      "languages_ja": "日本語",
+      "description": "[tsubu-tts](https://github.com/852wa/tsubu-tts/blob/aff8c6dca8f4094919c431901ad62fe468e97e73/README.md) reads Japanese on CPU with a single whisper voice. Its voice file, `sasayaki.tsubu`, is 505 bytes. A persistent Node.js worker loads the voice and the bundled awa-tts reader once at startup.",
+      "description_ja": "[tsubu-tts](https://github.com/852wa/tsubu-tts/blob/aff8c6dca8f4094919c431901ad62fe468e97e73/README.md) は CPU で日本語を読み上げます。声はささやき声の1種類で、声のデータ `sasayaki.tsubu` は505バイトです。起動時に Node.js の常駐プロセスが声のデータと同梱の漢字読み取り用プログラムを読み込みます。",
+      "notes": [
+        "- Code: Apache-2.0. Keep NOTICE.txt on redistribution. No separate license is stated for sasayaki.tsubu.",
+        "- Pitch in semitones (-6 to 6; little audible effect on this whisper voice). Only voice=default, WAV at 24 kHz, speed 0.6 to 1.6. No cloning.",
+        "- Up to 500 characters. Split long sentences with 。 or newlines. Use hiragana to correct misreadings."
+      ],
+      "notes_ja": [
+        "- ライセンス: コードは Apache-2.0、モデル重みは 単独の表記なし（`sasayaki.tsubu`）。商用利用: 要確認。 備考: 再配布時は NOTICE.txt を保持"
+      ],
+      "prefix": "TSUBU_TTS",
+      "params": [
+        {
+          "name": "TSUBU_TTS_PITCH",
+          "default": 0.0,
+          "type": "number",
+          "flag": "--tsubu-tts-pitch"
         }
       ]
     },
