@@ -145,11 +145,21 @@ class Settings:
     kyutai_voice: str = "expresso/ex03-ex01_happy_001_channel1_334s.wav"
     kyutai_prompt_wav: str = ""
     kyutai_default_voice: str = "default"
+    pokka_variant: str = "pokka"
+    pokka_language: str = "ja"
+    pokka_default_voice: str = "default"
+    pokka_prompt_wav: str = ""
     pocket_language: str = "english"
     pocket_default_speaker: str = "alba"
     pocket_prompt_wav: str = ""
     pocket_default_voice: str = "default"
     phonon_temperature: float = 0.3
+    awa_tts_voice_model: str = "awa-voice-2kb"
+    awa_tts_g2p_model: str = "5kb"
+    chibi_tts_model: str = "simulacra-inc/chibi-tts"
+    chibi_tts_default_voice: str = "default"
+    kome_tts_default_voice: str = "mio"
+    mame_tts_default_voice: str = "yamato"
     tiny_voca_default_voice: str = "F2"
     melo_language: str = "JP"
     melo_default_voice: str = "JP"
@@ -161,6 +171,8 @@ class Settings:
     piper_voice: str = "en_US-lessac-medium"
     piper_speaker_id: int = -1
     piper_plus_model: str = "tsukuyomi"
+    longtail_tts_seed: int = 42
+    longtail_tts_max_new_tokens: int = 2048
     qwen3_hf_model: str = "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice"
     qwen3_language: str = "Japanese"
     qwen3_default_speaker: str = "ono_anna"
@@ -209,9 +221,16 @@ class Settings:
     moss_local_v1_5_default_voice: str = "default"
     moss_local_v1_5_attn_impl: str = "sdpa"
     moss_local_v1_5_max_new_tokens: int = 4096
+    neutts_mini_language: str = "ja"
+    neutts_mini_default_voice: str = "default"
+    neutts_mini_prompt_wav: str = ""
+    neutts_mini_prompt_text: str = ""
     neutts_backbone_repo: str = "neuphonic/neutts-air"
     neutts_codec_repo: str = "neuphonic/neucodec"
     neutts_default_voice: str = "jo"
+    voxtream3_language: str = "ja"
+    voxtream3_default_voice: str = "ja-female"
+    voxtream3_prompt_wav: str = ""
     voxcpm_hf_model: str = "openbmb/VoxCPM2"
     voxcpm_cfg_value: float = 2.0
     voxcpm_inference_timesteps: int = 10
@@ -417,6 +436,8 @@ class Settings:
     # Code and all selectable official weights are Apache-2.0.
     kitten_tts_hf_model: str = "KittenML/kitten-tts-mini-0.8"
     kitten_tts_default_voice: str = "Jasper"
+    kitten_tts2_mini_weights: str = "int8"
+    kitten_tts2_mini_default_voice: str = "Yuki"
     # KittenTTS 2: 1.7B speech LM (S3 codec + Chatterbox-Turbo s3gen decoder)
     # with 115 built-in voices in 16 languages and in-context voice cloning.
     # Code Apache-2.0; weights Stellon Labs Community License.
@@ -428,6 +449,8 @@ class Settings:
     kitten_tts2_prompt_text: str = ""
     kitten_tts2_preset: str = "stable"
     kitten_tts2_seed: int = -1
+    serifu_tts_default_voice: str = "Shiori"
+    serifu_tts_seed: int = 0
     supertonic_model: str = "supertonic-3"
     supertonic_default_voice: str = "M1"
     supertonic_default_lang: str = "en"
@@ -491,6 +514,12 @@ class Settings:
     magpie_tts_language: str = "ja"
     magpie_tts_default_voice: str = "sofia"
     magpie_tts_text_normalization: bool = True
+    # Ming-3.0-TTS (0.5B dense checkpoint)
+    ming3_tts_language_id: str = "ja"
+    ming3_tts_default_voice: str = "default"
+    ming3_tts_prompt_wav: str = ""
+    ming3_tts_prompt_text: str = ""
+
     # Ming-omni-TTS (inclusionAI): 16.8B-A3B MoE audio LM (~3B active) with a
     # 12.5 Hz continuous tokenizer + DiT head. Runs in-process. `default` = the
     # built-in voice (zero speaker-embedding, no reference); `clone` = zero-shot
@@ -549,6 +578,19 @@ class Settings:
     speech_cpp_device: str = "auto"
     speech_cpp_use_vulkan: bool = True
     speech_cpp_backend_port: int = 5007
+    # Drama-3-Japanese-v2 on patched speech.cpp (independent of drama3-small).
+    drama3_v2_model: str = "PRQ2_G16"
+    drama3_v2_default_voice: str = "default"
+    drama3_v2_prompt_wav: str = ""
+    drama3_v2_prompt_text: str = ""
+    drama3_v2_voice_caption: str = ""
+    drama3_v2_style_caption: str = ""
+    drama3_v2_temperature: float = 0.7
+    drama3_v2_top_p: float = 0.7
+    drama3_v2_top_k: int = 30
+    drama3_v2_max_seconds: int = 30
+    drama3_v2_backend_port: int = 5011
+
     # drama3-small (pentacoxian-dev): a pruned + IQ3_XXS GGUF derivative of
     # Fish Audio Drama 3, served by audio.cpp (JarodMica) at a pinned commit plus
     # the patch shipped in the model repo, built with CUDA on first launch.

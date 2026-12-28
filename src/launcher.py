@@ -30,6 +30,8 @@ from src.runtime import (
 def resolve_selected_voice(settings: Settings) -> str:
     if settings.test_voice:
         return settings.test_voice
+    if settings.engine == "LongTail-TTS":
+        return "ref_audio"
     if settings.engine == "Kokoro":
         return settings.kokoro_default_voice
     if settings.engine == "Audio8-TTS":
@@ -52,6 +54,8 @@ def resolve_selected_voice(settings: Settings) -> str:
         return settings.kokoro_onnx_default_voice
     if settings.engine == "MeloTTS":
         return settings.melo_default_voice
+    if settings.engine == "NeuTTS-Mini-1":
+        return settings.neutts_mini_default_voice
     if settings.engine == "NeuTTS":
         return settings.neutts_default_voice
     if settings.engine == "Sarashina-TTS":
@@ -72,6 +76,8 @@ def resolve_selected_voice(settings: Settings) -> str:
         return settings.dia_default_voice
     if settings.engine == "OpenVoice-V2":
         return settings.openvoice_default_voice
+    if settings.engine == "VoXtream3":
+        return settings.voxtream3_default_voice
     if settings.engine == "VibeVoice-Realtime":
         return settings.vibevoice_default_speaker
     if settings.engine == "OmniVoice":
@@ -84,10 +90,20 @@ def resolve_selected_voice(settings: Settings) -> str:
         return settings.indextts25_default_voice
     if settings.engine == "Kyutai-TTS":
         return settings.kyutai_default_voice
+    if settings.engine == "Pokka":
+        return settings.pokka_default_voice
     if settings.engine == "Pocket-TTS":
         return settings.pocket_default_voice
     if settings.engine == "Phonon":
         return "default"
+    if settings.engine == "awa-tts":
+        return "default"
+    if settings.engine == "chibi-tts":
+        return settings.chibi_tts_default_voice
+    if settings.engine == "kome-tts":
+        return settings.kome_tts_default_voice
+    if settings.engine == "mame-tts":
+        return settings.mame_tts_default_voice
     if settings.engine == "tiny-voca":
         return settings.tiny_voca_default_voice
     if settings.engine == "Orpheus-TTS":
@@ -120,12 +136,18 @@ def resolve_selected_voice(settings: Settings) -> str:
         return settings.dots_tts_default_voice
     if settings.engine == "Magpie-TTS":
         return settings.magpie_tts_default_voice
+    if settings.engine == "Ming-3.0-TTS":
+        return settings.ming3_tts_default_voice
     if settings.engine == "Ming-omni-TTS":
         return settings.ming_omni_tts_default_voice
     if settings.engine == "KittenTTS":
         return settings.kitten_tts_default_voice
+    if settings.engine == "KittenTTS-2-Mini":
+        return settings.kitten_tts2_mini_default_voice
     if settings.engine == "KittenTTS-2":
         return settings.kitten_tts2_default_voice
+    if settings.engine == "Serifu-TTS":
+        return settings.serifu_tts_default_voice
     if settings.engine == "Supertonic":
         return settings.supertonic_default_voice
     if settings.engine == "Sine-Wave-TTS":
@@ -144,6 +166,8 @@ def resolve_selected_voice(settings: Settings) -> str:
         return "default"
     if settings.engine == "speech.cpp":
         return settings.speech_cpp_default_voice
+    if settings.engine == "Drama-3-Japanese-v2":
+        return settings.drama3_v2_default_voice
     if settings.engine == "drama3-small":
         return settings.drama3_default_voice
     if settings.engine == "ACE-Music-V1-Flash":
@@ -192,6 +216,13 @@ def print_engine_voice_hints(settings: Settings):
         print("Piper-Plus は日本語対応の軽量 TTS です（MIT ライセンス）。")
         print(f"モデル: {settings.piper_plus_model}")
         print("デフォルトは tsukuyomi（日本語女性）。GPU 不要。")
+    elif settings.engine == "LongTail-TTS":
+        print("LongTail-TTS by Sakana AI（日本語、24 kHz WAV、speed=1.0）")
+        print("話者は ref_audio のみです。voice の省略時と default も同じ声です。音声クローンは使えません。")
+        print("重み・話者データ・派生モデル・生成音声は非商用限定です。")
+        print("有償・無償を問わず第三者に推論機能を提供できません。公開 URL は他人に共有しないでください。")
+        print("出力を共有・公開する際は LongTail-TTS by Sakana AI と明記し、AI 合成音声であることを明示してください。")
+        print("モデルの再配布や研究結果の発表にも同じクレジットが必要です。利用条件は LICENSE 第 5 条を確認してください。")
     elif settings.engine == "Qwen3-TTS":
         print("Qwen3-TTS は多言語対応の高品質 TTS です。")
         print(f"モデル: {settings.qwen3_hf_model}")
@@ -233,6 +264,13 @@ def print_engine_voice_hints(settings: Settings):
         print("注意: 約900MBのFP32重みを取得します。長文は短い発話へ分割してください。")
         print("ライセンス: コード・重みともMIT。音声コーデックdecoderはApache-2.0。")
         print("乱用防止: なりすましや欺瞞目的に使用せず、必要な場面では合成音声と明示してください。")
+    elif settings.engine == "VoXtream3":
+        print("VoXtream3 の重みは CC-BY-NC-4.0、非商用限定です。コードは MIT。")
+        print(f"言語: {settings.voxtream3_language} / 既定の声: {settings.voxtream3_default_voice}")
+        print("ja-female / ja-male は herimor/voxtream3-prompts の FLEURS-R 音声（CC BY 4.0）です。")
+        print("clone は使用許可のある WAV を VOXTREAM3_PROMPT_WAV に指定してください。書き起こし不要。")
+        print("GPU 版。上流の目安は VRAM 3 GB。初回はモデル取得と CUDA グラフの準備に時間がかかります。")
+        print("発音処理に eSpeak NG（GPL-3.0-or-later）を導入します。")
     elif settings.engine == "VoxCPM2":
         print("VoxCPM2 は OpenBMB の高品質 TTS です（30言語対応、言語自動検出）。")
         print(f"モデル: {settings.voxcpm_hf_model}")
@@ -247,6 +285,11 @@ def print_engine_voice_hints(settings: Settings):
         print("      it_male, neutral_female, neutral_male, nl_female, nl_male, pt_female, pt_male")
         print("対応言語: en, fr, es, pt, it, nl, de, ar, hi")
         print("注意: A100 GPU 推奨（T4 では VRAM 不足の可能性あり）。ライセンス: CC BY-NC 4.0")
+    elif settings.engine == "NeuTTS-Mini-1":
+        print("NeuTTS-Mini-1 は CPU で動作します。9言語・22話者、日本語は haruka / kenji。")
+        print(f"言語: {settings.neutts_mini_language} / voice: {settings.neutts_mini_default_voice}")
+        print("clone は使用許可のある WAV と書き起こしを起動時に指定してください。Perth 透かし付き。")
+        print("NeuTTS Open License 1.1 は生成音声の商用利用にも適用。年商100万米ドル以上は要確認。")
     elif settings.engine == "NeuTTS":
         print("NeuTTS は Neuphonic のオンデバイス TTS です（インスタント voice cloning、CPU 動作可）。")
         print(f"backbone: {settings.neutts_backbone_repo}")
@@ -311,6 +354,24 @@ def print_engine_voice_hints(settings: Settings):
         print("特徴: MOSS-Audio-Tokenizer-v2 による 48kHz ステレオ出力。8B の MOSS-TTS-v1.5 より軽量で L4 でも動作。")
         print("      Python 3.12 venv で torch 2.9.1+cu128 / transformers 5.0.0 / accelerate を導入します。")
         print("ライセンス: コード / 重みとも Apache 2.0（商用 OK）。")
+    elif settings.engine == "awa-tts":
+        print(f"awa-tts（CPU、日本語）: 音声 {settings.awa_tts_voice_model} / G2P {settings.awa_tts_g2p_model}")
+        print("voice は default のみ。クローン非対応、speed 1.0 固定、24 kHz モノラル WAV。")
+        print("入力は500文字以内、連続する英字は127文字以内。間を入れるには句読点を使ってください。")
+        print("コードと同梱モデルは Apache-2.0。学習に使った音声は上流 README に記載がありません。")
+    elif settings.engine == "chibi-tts":
+        print(f"chibi-tts（CPU、日本語、24 kHz WAV）: {settings.chibi_tts_model}")
+        print(f"既定の voice 設定: {settings.chibi_tts_default_voice}")
+        print("本体は yamato（初期値）/ mio、shitora 版は shitora（初期値）/ yamato / mio を使えます。")
+        print("torano 版は torano、ailog 版は あいろぐ のみです。")
+    elif settings.engine == "kome-tts":
+        print("kome-tts 辞書内蔵版（試作版、CPU、日本語、24 kHz WAV）")
+        print(f"既定の voice: {settings.kome_tts_default_voice}")
+        print("話者は mio です。音響モデルのサイズを mio / mio-30k / mio-min から選べます。")
+    elif settings.engine == "mame-tts":
+        print("mame-tts（CPU、日本語・英語、24 kHz WAV）")
+        print(f"内蔵話者: yamato / mio / heart / michael（既定: {settings.mame_tts_default_voice}）")
+        print("英語だけの文は英語で、日本語の文に含まれる英単語はカタカナで読みます。")
     elif settings.engine == "tiny-voca":
         print("tiny-voca は CPU で動く 4.5M パラメータの英語 TTS です。")
         print(f"内蔵話者: F2 / M2（既定: {settings.tiny_voca_default_voice}）")
@@ -327,6 +388,11 @@ def print_engine_voice_hints(settings: Settings):
         print("出力: 24kHz WAV。GPU は使用しません。速度は OpenAI 互換 speed で調整できます。")
         print("注意: 英語のみ対応。Developer preview のため API は将来変更される可能性があります。")
         print("ライセンス: コード・公式 v0.8 重みとも Apache-2.0（商用 OK）。")
+    elif settings.engine == "KittenTTS-2-Mini":
+        print(f"KittenTTS-2-Mini は CPU 版 ONNX（{settings.kitten_tts2_mini_weights}）を使います。")
+        print(f"既定の話者: {settings.kitten_tts2_mini_default_voice} / 日本語: Yuki, Sakura, Haruka, Aoi, Haruto")
+        print("16言語の内蔵話者のみ。クローン非対応。WAV 24 kHz、speed 0.5〜2.0。")
+        print("コード・重み・話者・同梱 G2P は Apache-2.0 です。")
     elif settings.engine == "KittenTTS-2":
         print("KittenTTS 2 は 1.7B の音声言語モデルです（16言語、組み込み voice 115種、ボイスクローン対応）。")
         print(f"モデル: {settings.kitten_tts2_hf_model}（weights={settings.kitten_tts2_weights}, decoder={settings.kitten_tts2_decoder}）")
@@ -464,6 +530,11 @@ def print_engine_voice_hints(settings: Settings):
         print("対応言語: 英語 / フランス語のみ（日本語非対応）。")
         print("注意: GPU 推奨（VRAM ~6GB）。Python 3.10+。")
         print("ライセンス: コードは MIT (Python) / Apache 2.0 (Rust)、重みは CC-BY-4.0。")
+    elif settings.engine == "Pokka":
+        print(f"Pokka ({settings.pokka_variant}) CPU / 言語: {settings.pokka_language} / voice: {settings.pokka_default_voice}")
+        print("Pokka は25言語・40話者、Mini は15言語・30話者。日本語は ja / ja-f。")
+        print("clone は使用許可のある WAV を POKKA_PROMPT_WAV に指定してください。")
+        print("本体は Apache-2.0、Mimi は CC-BY-4.0。各話者の条件は docs/voice-attribution.md を確認してください。")
     elif settings.engine == "Pocket-TTS":
         print("Pocket TTS は Kyutai の超軽量 CPU TTS です（100M パラメータ、~6x realtime on M4）。")
         print(f"language: {settings.pocket_language}")
@@ -616,6 +687,14 @@ def print_engine_voice_hints(settings: Settings):
         print("Magpie-TTS は日本語を含む12言語に対応します。Colab では L4 を選択してください。")
         print(f"language: {settings.magpie_tts_language} / デフォルト voice: {settings.magpie_tts_default_voice}")
         print("voice 候補: aria / jason / john / leo / sofia（公開チェックポイントは音声クローン非対応）")
+    elif settings.engine == "Ming-3.0-TTS":
+        print("Ming-3.0-TTS（0.5B、CUDA BF16、44.1 kHz WAV、speed=1.0）")
+        print(f"language_id: {settings.ming3_tts_language_id}（ja / ko / de / fr / es / zh / en）")
+        print(f"既定の voice: {settings.ming3_tts_default_voice}。default は参照音声を使いません。")
+        if settings.ming3_tts_prompt_wav and settings.ming3_tts_prompt_text:
+            print("clone は起動時の参照音声と書き起こしを使います。")
+        else:
+            print("clone には --ming3-tts-prompt-wav と --ming3-tts-prompt-text が必要です。")
     elif settings.engine == "Ming-omni-TTS":
         print("Ming-omni-TTS は inclusionAI の 16.8B-A3B MoE 音声 LM です（~3B active、12.5Hz 連続トークナイザ + DiT head、in-process）。")
         print(f"モデル: {settings.ming_omni_tts_hf_model}")
@@ -816,6 +895,11 @@ def print_engine_voice_hints(settings: Settings):
         print("            **LTX-2 Community License Agreement**（Lightricks）が適用されます（DramaBox と同じ）。")
         print("            Gemma 3 12B IT は Gemma Terms of Use（Google）。")
         print("            年商 $10M+ の組織は LTX-2 商用ライセンス、Gemma も商用利用は Gemma 規約遵守が必要です。")
+    elif settings.engine == "Serifu-TTS":
+        print(f"Serifu-TTS は日本語専用です。CPU / ONNX、voice: {settings.serifu_tts_default_voice}、seed: {settings.serifu_tts_seed}")
+        print("内蔵6話者、感情指定・クローン非対応。WAV 24 kHz、speed 0.5〜2.0。")
+        print("Serifu TTS by erlidev, https://huggingface.co/erlidev/serifu-tts, CC BY-SA 4.0")
+        print("上流のファイルは未改変です。models/decoder.onnx のみ MIT（Aratako）。")
     elif settings.engine == "Supertonic":
         print("Supertonic は Supertone Inc. の超軽量オンデバイス TTS です（ONNX、~99M params、CPU 動作可）。")
         print(f"モデル: {settings.supertonic_model}")
@@ -1033,6 +1117,12 @@ def print_engine_voice_hints(settings: Settings):
             print("注意: speech.cpp 版の Irodori-TTS は SilentCipher の透かしを付けません（上流 speech.cpp が未対応）。")
             print("乱用防止: 本人の同意なく声を複製しない・ディープフェイクに使わない（Irodori-TTS のモデルカードの制限）。")
         print("ライセンス: speech.cpp のコードは MIT。Qwen3-TTS の重みは Apache-2.0、Irodori-TTS v4.1 の重みとコーデックは MIT。")
+    elif settings.engine == "Drama-3-Japanese-v2":
+        print(f"Drama-3-Japanese-v2（{settings.drama3_v2_model}、CUDA） Built with Fish Audio")
+        print(f"既定の voice: {settings.drama3_v2_default_voice}。default は参照なし、clone は参照 WAV と書き起こしが必要です。")
+        print("voice_caption は default 専用です。style_caption はどちらでも使えます。")
+        print(f"入力はキャプション込みで 500 文字まで、生成はチャンクごとに最大 {settings.drama3_v2_max_seconds} 秒です。")
+        print("公開 URL を他人と共有しないでください。第三者へのホスティングには Fish Audio との別途書面契約が必要です。")
     elif settings.engine == "drama3-small":
         print("drama3-small は Fish Audio Drama 3 を枝刈り・3bit 量子化した GGUF を audio.cpp で動かすエンジンです（日本語 / 英語）。Built with Fish Audio.")
         print(f"audio.cpp: {settings.drama3_audiocpp_commit[:8]} + モデル同梱パッチ（初回は CUDA ビルドに時間がかかります）")

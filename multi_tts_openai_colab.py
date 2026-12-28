@@ -11,7 +11,7 @@ REPO_URL = "https://github.com/shinshin86/local-tts-on-google-colab.git"  #@para
 REPO_REF = "main"  #@param {type:"string"}
 WORKDIR = "/content/local-tts-on-google-colab"  #@param {type:"string"}
 
-ENGINE = "Kokoro"  #@param ["ACE-Music-V1-Flash", "Audio8-TTS", "Bark", "Breeze-TTS-2", "ChatTTS", "Chatterbox", "CosyVoice2", "CosyVoice3", "CSM-1B", "Dia", "dots.tts", "drama3-small", "DramaBox", "F5-TTS", "FireRedTTS2", "Fish-Speech", "GPT-SoVITS", "Higgs-Audio-v2", "Higgs-Audio-v3", "IndexTTS2", "IndexTTS-2.5", "Irodori-TTS", "Irodori-TTS-Anime", "Irodori-TTS-Large", "Irodori-TTS-Lite", "Irodori-TTS-MF", "Irodori-TTS-v5", "Irodori-TTS-v5-PDD", "KittenTTS", "KittenTTS-2", "Kokoro", "Kokoro-ONNX", "Kyutai-TTS", "LFM2.5-Audio-JP", "Magpie-TTS", "MaskGCT", "MeloTTS", "Ming-omni-TTS", "MioTTS", "MisoTTS", "MOSS-TTS-Nano", "MOSS-TTS-v1.5", "MOSS-TTS-Local-v1.5", "NeuTTS", "OmniVoice", "OpenVoice-V2", "Orpheus-TTS", "OuteTTS", "Phonon", "Piper", "Piper-Plus", "Pocket-TTS", "Qwen3-TTS", "Sarashina-TTS", "Scenema", "Sine-Wave-TTS", "Spark-TTS", "speech.cpp", "Style-Bert-VITS2", "StyleTTS2", "Supertonic", "TinyTTS", "tiny-voca", "VibeVoice-Realtime", "VoxCPM2", "Voxtral-TTS", "Vyvo-Multilingual", "ZeroTTS", "Zonos", "ZONOS2", "ZONOS3-Mini"]
+ENGINE = "Kokoro"  #@param ["ACE-Music-V1-Flash", "Audio8-TTS", "awa-tts", "Bark", "Breeze-TTS-2", "ChatTTS", "Chatterbox", "chibi-tts", "CosyVoice2", "CosyVoice3", "CSM-1B", "Dia", "dots.tts", "Drama-3-Japanese-v2", "drama3-small", "DramaBox", "F5-TTS", "FireRedTTS2", "Fish-Speech", "GPT-SoVITS", "Higgs-Audio-v2", "Higgs-Audio-v3", "IndexTTS2", "IndexTTS-2.5", "Irodori-TTS", "Irodori-TTS-Anime", "Irodori-TTS-Large", "Irodori-TTS-Lite", "Irodori-TTS-MF", "Irodori-TTS-v5", "Irodori-TTS-v5-PDD", "KittenTTS", "KittenTTS-2", "KittenTTS-2-Mini", "Kokoro", "Kokoro-ONNX", "kome-tts", "Kyutai-TTS", "LFM2.5-Audio-JP", "LongTail-TTS", "Magpie-TTS", "mame-tts", "MaskGCT", "MeloTTS", "Ming-3.0-TTS", "Ming-omni-TTS", "MioTTS", "MisoTTS", "MOSS-TTS-Nano", "MOSS-TTS-v1.5", "MOSS-TTS-Local-v1.5", "NeuTTS-Mini-1", "NeuTTS", "OmniVoice", "OpenVoice-V2", "Orpheus-TTS", "OuteTTS", "Phonon", "Piper", "Piper-Plus", "Pocket-TTS", "Pokka", "Qwen3-TTS", "Sarashina-TTS", "Scenema", "Serifu-TTS", "Sine-Wave-TTS", "Spark-TTS", "speech.cpp", "Style-Bert-VITS2", "StyleTTS2", "Supertonic", "TinyTTS", "tiny-voca", "VibeVoice-Realtime", "VoxCPM2", "Voxtral-TTS", "VoXtream3", "Vyvo-Multilingual", "ZeroTTS", "Zonos", "ZONOS2", "ZONOS3-Mini"]
 EXPOSE_PUBLIC_URL = True  #@param {type:"boolean"}
 TEST_TEXT = "こんにちは。これは OpenAI 互換 TTS の動作確認です。"  #@param {type:"string"}
 TEST_SPEED = 1.0  #@param {type:"number"}
@@ -188,6 +188,16 @@ KYUTAI_PROMPT_WAV = ""  #@param {type:"string"}
 KYUTAI_DEFAULT_VOICE = "default"  #@param ["default", "clone"]
 
 #@markdown ---
+#@markdown Pokka (CPU, 25 languages / 40 voices, Mini 15 / 30)
+#@markdown - Apache-2.0 code and weights. Kyutai Mimi: CC-BY-4.0. Check [voice credits](https://huggingface.co/bgub/pokka/blob/b446ce463298e0b45565b8885c6ab5d74b5e141e/docs/voice-attribution.md).
+#@markdown - Both support Japanese (ja, ja-f). For clone, supply a local WAV you have permission to use (3–5 seconds).
+#@markdown - The last 10 language and voice options (tr through bn) require the full pokka variant.
+POKKA_VARIANT = "pokka"  #@param ["pokka", "mini"]
+POKKA_LANGUAGE = "ja"  #@param ["ja", "en", "fr", "de", "es", "it", "pt", "ru", "ar", "zh", "ko", "hi", "cs", "uk", "fa", "tr", "id", "pl", "nl", "vi", "yue", "sv", "ur", "th", "bn"]
+POKKA_DEFAULT_VOICE = "default"  #@param ["default", "clone", "en-us-f", "en-us-f2", "en-us-m", "en-us-m2", "en-gb-m", "en-gb-f", "en-gb-m2", "en-gb-m3", "en-au-m", "en-intl-f", "en-intl-m", "fr", "de", "es", "es-m", "it", "pt", "ru", "ru-f", "ar", "zh", "ja", "ja-f", "ko", "ko-f", "hi", "hi-m", "cs", "uk", "fa", "tr", "id", "pl", "nl", "vi", "yue", "sv", "ur", "th", "bn"]
+POKKA_PROMPT_WAV = ""  #@param {type:"string"}
+#@markdown ---
+
 #@markdown Pocket-TTS (CPU-only, EN/FR/DE/IT/PT/ES, MIT code, CC-BY-4.0 weights)
 POCKET_LANGUAGE = "english"  #@param ["english", "english_2026-01", "english_2026-04", "french_24l", "german_24l", "italian", "portuguese", "spanish_24l"]
 POCKET_DEFAULT_SPEAKER = "alba"  #@param ["alba", "anna", "azelma", "bill_boerst", "caro_davy", "charles", "cosette", "eponine", "eve", "fantine", "george", "jane", "jean", "javert", "marius", "mary", "michael", "paul", "peter_yearsley", "stuart_bell", "vera"]
@@ -199,6 +209,35 @@ POCKET_DEFAULT_VOICE = "default"  #@param ["default", "clone"]
 #@markdown - Gradium's 31M English checkpoint (Q8) uses the bundled `default` voice. Set `TEST_TEXT` to English before running the smoke test.
 #@markdown - Runtime: MIT OR Apache-2.0. Weights, tokenizer and bundled voice: Apache-2.0.
 PHONON_TEMPERATURE = 0.3  #@param {type:"number"}
+
+#@markdown ---
+#@markdown awa-tts (CPU, Japanese, 24 kHz mono WAV)
+#@markdown - Code and bundled models: Apache-2.0. Upstream does not identify the training audio.
+#@markdown - Only voice=default and speed=1.0. No voice cloning. Use punctuation for pauses.
+#@markdown - Up to 500 characters per request, with at most 127 consecutive Latin letters (ASCII or full-width).
+AWA_TTS_VOICE_MODEL = "awa-voice-2kb"  #@param ["awa-voice-2kb", "awa-voice-2kb-s1"]
+AWA_TTS_G2P_MODEL = "5kb"  #@param ["5kb", "6kb"]
+#@markdown ---
+
+#@markdown chibi-tts (CPU, Japanese)
+#@markdown - Voices (default first): base → yamato / mio, torano → torano, shitora → shitora / yamato / mio, ailog → あいろぐ.
+#@markdown - Leave the voice at `default` when switching models. Output is 24 kHz mono WAV. Code and weights are Apache-2.0.
+CHIBI_TTS_MODEL = "simulacra-inc/chibi-tts"  #@param ["simulacra-inc/chibi-tts", "tlano/chibi-tts-torano", "pipolll/chibi-tts-shitora", "AILogDev/chibi-tts-ailog"]
+CHIBI_TTS_DEFAULT_VOICE = "default"  #@param ["default", "yamato", "mio", "torano", "shitora", "あいろぐ"]
+
+#@markdown ---
+#@markdown kome-tts (CPU, Japanese)
+#@markdown - Experimental standalone edition with a built-in dictionary. Requires Node.js 20.12+ and outputs 24 kHz mono WAV.
+#@markdown - One speaker, three acoustic model sizes: mio (58.9 KB), mio-30k (30.4 KB), mio-min (15.8 KB).
+#@markdown - Code and weights: Apache-2.0. Keep the IPADIC notice for the mame-yomi dictionary.
+KOME_TTS_DEFAULT_VOICE = "mio"  #@param ["mio", "mio-30k", "mio-min"]
+
+#@markdown ---
+#@markdown mame-tts (CPU, Japanese and English)
+#@markdown - Node.js 20.12+, 24 kHz mono WAV. English-only sentences use English pronunciation. English words in Japanese sentences use katakana readings.
+#@markdown - For Japanese, try yamato or mio. The training data for heart and michael contains only English speech.
+#@markdown - Code and weights: Apache-2.0. Retain NOTICE and LICENSES (chibi-tts, IPADIC, CMUdict) when redistributing.
+MAME_TTS_DEFAULT_VOICE = "yamato"  #@param ["yamato", "mio", "heart", "michael"]
 
 #@markdown ---
 #@markdown tiny-voca (CPU, English)
@@ -232,12 +271,30 @@ PIPER_SPEAKER_ID = -1  #@param {type:"integer"}
 PIPER_PLUS_MODEL = "tsukuyomi"  #@param {type:"string"}
 
 #@markdown ---
+#@markdown LongTail-TTS (Japanese, BF16 CUDA GPU)
+#@markdown - One built-in voice: `ref_audio` (also `default`). No cloning. 24 kHz mono WAV, speed 1.0. MAX_NEW_TOKENS accepts 1–2048.
+#@markdown - [Non-commercial only](https://huggingface.co/SakanaAI/longtail-tts/blob/3b3882787e4ca1bf8ee3d2768d42c7f34fcd37b2/LICENSE): weights, speaker assets, derivatives and outputs. Do not share the public URL or provide inference to third parties, even for free. Turn off EXPOSE_PUBLIC_URL when unnecessary.
+#@markdown - Credit LongTail-TTS by Sakana AI when sharing outputs, redistributing models or presenting research. Clearly label shared audio as AI-generated speech. See section 5 for exceptions and permissions.
+LONGTAIL_TTS_SEED = 42  #@param {type:"integer"}
+LONGTAIL_TTS_MAX_NEW_TOKENS = 2048  #@param {type:"integer"}
+
+#@markdown ---
 #@markdown Qwen3-TTS (GPU required)
 QWEN3_HF_MODEL = "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice"  #@param ["Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice", "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice"]
 QWEN3_LANGUAGE = "Japanese"  #@param ["Chinese", "English", "Japanese", "Korean", "German", "French", "Russian", "Portuguese", "Spanish", "Italian"]
 QWEN3_DEFAULT_SPEAKER = "ono_anna"  #@param ["aiden", "dylan", "eric", "ono_anna", "ryan", "serena", "sohee", "uncle_fu", "vivian"]
 
 #@markdown ---
+#@markdown VoXtream3 (GPU, 80 languages including Japanese)
+#@markdown - **Noncommercial use only**. Weights: CC-BY-NC-4.0. Code: MIT. Installs eSpeak NG (GPL-3.0-or-later).
+#@markdown - A reference is required. ja-female (default) and ja-male use [herimor/voxtream3-prompts](https://huggingface.co/datasets/herimor/voxtream3-prompts) (Google FLEURS-R, CC BY 4.0).
+#@markdown - For clone, set a local WAV you have permission to use (3 to 15 seconds, no transcript). Anyone with the public URL can use it.
+#@markdown - Select the language of the text. WAV only, speed 1.0. First launch downloads models and warms up CUDA graphs.
+VOXTREAM3_LANGUAGE = "ja"  #@param ["ja", "af", "am", "ar", "as", "az", "ba", "be", "bg", "bn", "bs", "ca", "cmn", "cs", "cy", "da", "de", "el", "en", "es", "et", "eu", "fa", "fi", "fr", "ga", "gn", "gu", "he", "hi", "hr", "hu", "hy", "id", "is", "it", "ka", "kk", "kn", "ko", "ku", "ky", "lt", "lv", "mi", "mk", "ml", "mn", "mr", "ms", "mt", "nb", "ne", "nl", "om", "or", "pa", "pl", "pt", "ro", "ru", "sd", "sk", "sl", "sq", "sr", "sv", "sw", "ta", "te", "th", "ti", "tr", "tt", "ug", "uk", "ur", "uz", "vi", "yue"]
+VOXTREAM3_DEFAULT_VOICE = "ja-female"  #@param ["ja-female", "ja-male", "clone"]
+VOXTREAM3_PROMPT_WAV = ""  #@param {type:"string"}
+#@markdown ---
+
 #@markdown VoxCPM2 (GPU required)
 VOXCPM_HF_MODEL = "openbmb/VoxCPM2"  #@param {type:"string"}
 VOXCPM_CFG_VALUE = 2.0  #@param {type:"number"}
@@ -275,6 +332,16 @@ MOSS_LOCAL_V1_5_ATTN_IMPL = "sdpa"  #@param ["sdpa", "eager", "flash_attention_2
 MOSS_LOCAL_V1_5_MAX_NEW_TOKENS = 4096  #@param {type:"integer"}
 
 #@markdown ---
+#@markdown NeuTTS-Mini-1 (CPU, 9 languages, 22 voices, Perth watermark)
+#@markdown - Accept the [model terms](https://huggingface.co/neuphonic/neutts-mini-1). Set HF_TOKEN in Colab Secrets with notebook access or in the environment.
+#@markdown - NeuTTS Open License 1.1 covers commercial use of outputs. Check terms at USD 1M annual revenue or above.
+#@markdown - Japanese: haruka / kenji. For clone, set the recording language and supply an authorized local WAV and its transcript.
+NEUTTS_MINI_LANGUAGE = "ja"  #@param ["ja", "en", "fr", "de", "es", "pt", "it", "ko", "zh"]
+NEUTTS_MINI_DEFAULT_VOICE = "default"  #@param ["default", "amelia", "oscar", "jonas", "lucia", "camille", "wei", "lena", "felix", "carmen", "diego", "chloe", "louis", "giulia", "marco", "haruka", "kenji", "minji", "junho", "rafael", "beatriz", "mei", "hao", "clone"]
+NEUTTS_MINI_PROMPT_WAV = ""  #@param {type:"string"}
+NEUTTS_MINI_PROMPT_TEXT = ""  #@param {type:"string"}
+#@markdown ---
+
 #@markdown NeuTTS (CPU OK, EN/ES/DE/FR, voice cloning)
 #@markdown - License is **split** across backbones:
 #@markdown   - Code [neuphonic/neutts](https://github.com/neuphonic/neutts): Apache 2.0.
@@ -615,6 +682,16 @@ MAGPIE_TTS_DEFAULT_VOICE = "sofia"  #@param ["aria", "jason", "john", "leo", "so
 MAGPIE_TTS_TEXT_NORMALIZATION = True  #@param {type:"boolean"}
 
 #@markdown ---
+#@markdown Ming-3.0-TTS (0.5B, CUDA GPU with BF16 support)
+#@markdown - Japanese by default. Choose ja, ko, de, fr, es, zh or en. Set TEST_TEXT in the selected language. WAV only, 44.1 kHz, speed 1.0.
+#@markdown - default uses no reference. For clone, set both a WAV path on Colab and its transcript. Text normalization with pynini is disabled.
+#@markdown - MIT license for both the inference code and weights.
+MING3_TTS_LANGUAGE_ID = "ja"  #@param ["ja", "ko", "de", "fr", "es", "zh", "en"]
+MING3_TTS_DEFAULT_VOICE = "default"  #@param ["default", "clone"]
+MING3_TTS_PROMPT_WAV = ""  #@param {type:"string"}
+MING3_TTS_PROMPT_TEXT = ""  #@param {type:"string"}
+
+#@markdown ---
 #@markdown Ming-omni-TTS (A100 required, ~34GB weights, Chinese/English-centric, voice cloning)
 #@markdown - inclusionAI's 16.8B-A3B MoE audio LM (~3B active params) with a 12.5 Hz continuous tokenizer + DiT head. Runs in-process (no separate backend).
 #@markdown - **A100 40GB required**: the 16.8B checkpoint is ~34GB in bf16 and will not fit on an L4 (24GB). Python 3.10 venv installs torch==2.6.0 + grouped_gemm (MoE kernel, built from source) + a FlashAttention wheel.
@@ -684,6 +761,14 @@ KITTEN_TTS_HF_MODEL = "KittenML/kitten-tts-mini-0.8"  #@param ["KittenML/kitten-
 KITTEN_TTS_DEFAULT_VOICE = "Jasper"  #@param ["Bella", "Jasper", "Luna", "Bruno", "Rosie", "Hugo", "Kiki", "Leo"]
 
 #@markdown ---
+#@markdown KittenTTS-2-Mini (CPU, ONNX, 16 languages, 82M)
+#@markdown - Apache-2.0 covers code, weights, voice packs and bundled G2P files.
+#@markdown - Japanese: Yuki, Sakura, Haruka, Aoi, Haruto. Built-in voices only, no cloning.
+#@markdown - Choose int8 (default) or int4. WAV only, 24 kHz, speed 0.5 to 2.0.
+KITTEN_TTS2_MINI_WEIGHTS = "int8"  #@param ["int8", "int4"]
+KITTEN_TTS2_MINI_DEFAULT_VOICE = "Yuki"  #@param ["Yuki", "Sakura", "Haruka", "Aoi", "Haruto", "Eleanor", "Martha", "Serena", "Iris", "Grace", "Edith", "Diana", "Otis", "Vincent", "Max", "Danny", "Lena", "Greta", "Jonas", "Felix", "Lucia", "Carmen", "Javier", "Diego", "Giulia", "Chiara", "Marco", "Luca", "Beatriz", "Camila", "Rafael", "Thiago", "Anastasia", "Natasha", "Dmitri", "Ivan", "Priya", "Ananya", "Arjun", "Vikram", "Freja", "Mads", "Rasmus", "Aino", "Helmi", "Eero", "Juho", "Ville", "Camille", "Chloe", "Manon", "Louis", "Antoine", "Julien", "Mathis", "Etienne", "Seoyeon", "Minjun", "Jihoon", "Sanne", "Fenna", "Daan", "Bram", "Joris", "Astrid", "Elsa", "Oskar", "Zawadi", "Neema", "Baraka", "Juma", "Elif", "Zeynep"]
+#@markdown ---
+
 #@markdown KittenTTS-2 (GPU recommended, 16 languages incl JP, 1.7B speech LM, voice clone)
 #@markdown - 115 built-in voices; any name from `/v1/voices` can be sent as `voice`. `clone` uses the prompt wav below.
 #@markdown - Leave the prompt text empty only if you accept a Whisper large-v3 download to transcribe the reference.
@@ -696,6 +781,14 @@ KITTEN_TTS2_PROMPT_WAV = ""  #@param {type:"string"}
 KITTEN_TTS2_PROMPT_TEXT = ""  #@param {type:"string"}
 KITTEN_TTS2_PRESET = "stable"  #@param ["stable", "expressive"]
 KITTEN_TTS2_SEED = -1  #@param {type:"integer"}
+
+#@markdown ---
+#@markdown Serifu-TTS (Japanese, CPU, ONNX, 6 built-in voices)
+#@markdown - Serifu TTS by erlidev, https://huggingface.co/erlidev/serifu-tts, CC BY-SA 4.0
+#@markdown - Unmodified upstream files. Only models/decoder.onnx is MIT (Aratako). See the [licence](https://huggingface.co/erlidev/serifu-tts/blob/543ccd5c647bf3d3bd1caba38d334b9536131ab6/LICENSE).
+#@markdown - Automatic readings and pitch accents. No cloning or emotion control. Non-negative seed, speed 0.5 to 2.0.
+SERIFU_TTS_DEFAULT_VOICE = "Shiori"  #@param ["Shiori", "Nagi", "Koharu", "Rin", "Toya", "Gen"]
+SERIFU_TTS_SEED = 0  #@param {type:"integer"}
 
 #@markdown ---
 #@markdown Supertonic (CPU OK, 31 languages incl JP/KO/EN, ONNX)
@@ -755,6 +848,23 @@ SPEECH_CPP_DEVICE = "auto"  #@param ["auto", "gpu", "cpu"]
 SPEECH_CPP_USE_VULKAN = True  #@param {type:"boolean"}
 
 #@markdown ---
+#@markdown Drama-3-Japanese-v2 (Japanese, L4 GPU)
+#@markdown - Built with Fish Audio. Fish Audio Community License 1.0. Keep the URL private. Offering a Hosted Service to third parties requires a separate written license.
+#@markdown - First launch builds patched speech.cpp with CUDA. Upstream VRAM: PRQ2_G16 16.05 GiB, PRQ3_G16 20.40 GiB (little headroom on L4).
+#@markdown - For clone, set a local WAV and its transcript and leave the voice caption blank. Style works with either voice. No brackets or line breaks in captions.
+#@markdown - 500 characters including captions. MAX_SECONDS applies per chunk (1–90). Use TEST_SPEED = 1.0.
+DRAMA3_V2_MODEL = "PRQ2_G16"  #@param ["PRQ2_G16", "PRQ3_G16"]
+DRAMA3_V2_DEFAULT_VOICE = "default"  #@param ["default", "clone"]
+DRAMA3_V2_PROMPT_WAV = ""  #@param {type:"string"}
+DRAMA3_V2_PROMPT_TEXT = ""  #@param {type:"string"}
+DRAMA3_V2_VOICE_CAPTION = ""  #@param {type:"string"}
+DRAMA3_V2_STYLE_CAPTION = ""  #@param {type:"string"}
+DRAMA3_V2_TEMPERATURE = 0.7  #@param {type:"number"}
+DRAMA3_V2_TOP_P = 0.7  #@param {type:"number"}
+DRAMA3_V2_TOP_K = 30  #@param {type:"integer"}
+DRAMA3_V2_MAX_SECONDS = 30  #@param {type:"integer"}
+
+#@markdown ---
 #@markdown drama3-small (Fish Audio Drama 3 derivative GGUF on audio.cpp, Japanese / English, L4 GPU required)
 #@markdown - [pentacoxian-dev/drama3-small-GGUF](https://huggingface.co/pentacoxian-dev/drama3-small-GGUF) is a pruned, IQ3_XXS-quantized derivative of [Fish Audio Drama 3](https://huggingface.co/fishaudio/drama-3) (about 10.5 GB). It runs on [audio.cpp](https://github.com/JarodMica/audio.cpp) at a pinned commit plus the patch from the model repo; the first launch builds audio.cpp with CUDA, which takes a while. VRAM about 11 GB for short lines, 13-15 GB for 30-40 s outputs.
 #@markdown - `default` uses no reference voice; steer delivery with English directions in square brackets such as `[softly, whispering]`, inline tags such as `[laughs]`, or `DRAMA3_INSTRUCTIONS` (prepended as a direction). Set `DRAMA3_PROMPT_WAV` (10-30 s) and its transcript `DRAMA3_PROMPT_TEXT` (required) for `voice="clone"`.
@@ -788,10 +898,10 @@ import subprocess
 from pathlib import Path
 
 
-def run(cmd, *, cwd=None):
+def run(cmd, *, cwd=None, env=None):
     print("$", shlex.join(cmd))
     proc = subprocess.Popen(
-        cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True
+        cmd, cwd=cwd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True
     )
     for line in proc.stdout:
         print(line, end="", flush=True)
@@ -997,6 +1107,14 @@ def build_bootstrap_command(workdir: Path) -> list[str]:
         KYUTAI_PROMPT_WAV,
         "--kyutai-default-voice",
         KYUTAI_DEFAULT_VOICE,
+        "--pokka-variant",
+        POKKA_VARIANT,
+        "--pokka-language",
+        POKKA_LANGUAGE,
+        "--pokka-default-voice",
+        POKKA_DEFAULT_VOICE,
+        "--pokka-prompt-wav",
+        POKKA_PROMPT_WAV,
         "--pocket-language",
         POCKET_LANGUAGE,
         "--pocket-default-speaker",
@@ -1007,6 +1125,18 @@ def build_bootstrap_command(workdir: Path) -> list[str]:
         POCKET_DEFAULT_VOICE,
         "--phonon-temperature",
         str(PHONON_TEMPERATURE),
+        "--awa-tts-voice-model",
+        AWA_TTS_VOICE_MODEL,
+        "--awa-tts-g2p-model",
+        AWA_TTS_G2P_MODEL,
+        "--chibi-tts-model",
+        CHIBI_TTS_MODEL,
+        "--chibi-tts-default-voice",
+        CHIBI_TTS_DEFAULT_VOICE,
+        "--kome-tts-default-voice",
+        KOME_TTS_DEFAULT_VOICE,
+        "--mame-tts-default-voice",
+        MAME_TTS_DEFAULT_VOICE,
         "--tiny-voca-default-voice",
         TINY_VOCA_DEFAULT_VOICE,
         "--melo-language",
@@ -1029,12 +1159,22 @@ def build_bootstrap_command(workdir: Path) -> list[str]:
         str(PIPER_SPEAKER_ID),
         "--piper-plus-model",
         PIPER_PLUS_MODEL,
+        "--longtail-tts-seed",
+        str(LONGTAIL_TTS_SEED),
+        "--longtail-tts-max-new-tokens",
+        str(LONGTAIL_TTS_MAX_NEW_TOKENS),
         "--qwen3-hf-model",
         QWEN3_HF_MODEL,
         "--qwen3-language",
         QWEN3_LANGUAGE,
         "--qwen3-default-speaker",
         QWEN3_DEFAULT_SPEAKER,
+        "--voxtream3-language",
+        VOXTREAM3_LANGUAGE,
+        "--voxtream3-default-voice",
+        VOXTREAM3_DEFAULT_VOICE,
+        "--voxtream3-prompt-wav",
+        VOXTREAM3_PROMPT_WAV,
         "--voxcpm-hf-model",
         VOXCPM_HF_MODEL,
         "--voxcpm-cfg-value",
@@ -1069,6 +1209,14 @@ def build_bootstrap_command(workdir: Path) -> list[str]:
         MOSS_LOCAL_V1_5_ATTN_IMPL,
         "--moss-local-v1-5-max-new-tokens",
         str(MOSS_LOCAL_V1_5_MAX_NEW_TOKENS),
+        "--neutts-mini-language",
+        NEUTTS_MINI_LANGUAGE,
+        "--neutts-mini-default-voice",
+        NEUTTS_MINI_DEFAULT_VOICE,
+        "--neutts-mini-prompt-wav",
+        NEUTTS_MINI_PROMPT_WAV,
+        "--neutts-mini-prompt-text",
+        NEUTTS_MINI_PROMPT_TEXT,
         "--neutts-backbone-repo",
         NEUTTS_BACKBONE_REPO,
         "--neutts-codec-repo",
@@ -1401,6 +1549,14 @@ def build_bootstrap_command(workdir: Path) -> list[str]:
         MAGPIE_TTS_LANGUAGE,
         "--magpie-tts-default-voice",
         MAGPIE_TTS_DEFAULT_VOICE,
+        "--ming3-tts-language-id",
+        MING3_TTS_LANGUAGE_ID,
+        "--ming3-tts-default-voice",
+        MING3_TTS_DEFAULT_VOICE,
+        "--ming3-tts-prompt-wav",
+        MING3_TTS_PROMPT_WAV,
+        "--ming3-tts-prompt-text",
+        MING3_TTS_PROMPT_TEXT,
         "--ming-omni-tts-hf-model",
         MING_OMNI_TTS_HF_MODEL,
         "--ming-omni-tts-default-voice",
@@ -1425,6 +1581,10 @@ def build_bootstrap_command(workdir: Path) -> list[str]:
         str(MING_OMNI_TTS_SIGMA),
         "--ming-omni-tts-temperature",
         str(MING_OMNI_TTS_TEMPERATURE),
+        "--serifu-tts-default-voice",
+        SERIFU_TTS_DEFAULT_VOICE,
+        "--serifu-tts-seed",
+        str(SERIFU_TTS_SEED),
         "--supertonic-model",
         SUPERTONIC_MODEL,
         "--supertonic-default-voice",
@@ -1437,6 +1597,10 @@ def build_bootstrap_command(workdir: Path) -> list[str]:
         KITTEN_TTS_HF_MODEL,
         "--kitten-tts-default-voice",
         KITTEN_TTS_DEFAULT_VOICE,
+        "--kitten-tts2-mini-weights",
+        KITTEN_TTS2_MINI_WEIGHTS,
+        "--kitten-tts2-mini-default-voice",
+        KITTEN_TTS2_MINI_DEFAULT_VOICE,
         "--kitten-tts2-hf-model",
         KITTEN_TTS2_HF_MODEL,
         "--kitten-tts2-weights",
@@ -1537,6 +1701,26 @@ def build_bootstrap_command(workdir: Path) -> list[str]:
         str(SPEECH_CPP_STEPS),
         "--speech-cpp-device",
         SPEECH_CPP_DEVICE,
+        "--drama3-v2-model",
+        DRAMA3_V2_MODEL,
+        "--drama3-v2-default-voice",
+        DRAMA3_V2_DEFAULT_VOICE,
+        "--drama3-v2-prompt-wav",
+        DRAMA3_V2_PROMPT_WAV,
+        "--drama3-v2-prompt-text",
+        DRAMA3_V2_PROMPT_TEXT,
+        "--drama3-v2-voice-caption",
+        DRAMA3_V2_VOICE_CAPTION,
+        "--drama3-v2-style-caption",
+        DRAMA3_V2_STYLE_CAPTION,
+        "--drama3-v2-temperature",
+        str(DRAMA3_V2_TEMPERATURE),
+        "--drama3-v2-top-p",
+        str(DRAMA3_V2_TOP_P),
+        "--drama3-v2-top-k",
+        str(DRAMA3_V2_TOP_K),
+        "--drama3-v2-max-seconds",
+        str(DRAMA3_V2_MAX_SECONDS),
         "--drama3-model",
         DRAMA3_MODEL,
         "--drama3-default-voice",
@@ -1598,10 +1782,29 @@ def build_bootstrap_command(workdir: Path) -> list[str]:
     return cmd
 
 
+def neutts_mini_env():
+    import os
+
+    token = os.environ.get("HF_TOKEN", "").strip()
+    if not token:
+        try:
+            from google.colab import userdata
+            token = userdata.get("HF_TOKEN").strip()
+        except Exception:
+            token = ""
+    if not token:
+        raise RuntimeError(
+            "Accept the terms at https://huggingface.co/neuphonic/neutts-mini-1 and set HF_TOKEN "
+            "to a read token in Colab Secrets (allow notebook access) or the environment."
+        )
+    return {**os.environ, "HF_TOKEN": token}
+
+
 def main():
     workdir = Path(WORKDIR)
     ensure_repo(REPO_URL, REPO_REF, workdir)
-    run(build_bootstrap_command(workdir), cwd=str(workdir))
+    env = neutts_mini_env() if ENGINE == "NeuTTS-Mini-1" else None
+    run(build_bootstrap_command(workdir), cwd=str(workdir), env=env)
 
 
 main()

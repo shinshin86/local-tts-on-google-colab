@@ -24,17 +24,26 @@ Google Colab 上で選択したローカル TTS を一時的に OpenAI 互換 `/
 | Irodori-TTS-v5-PDD | T4 で動作確認済み（GPU 必須、DeNA による v5-Small の 4/2 ステップ蒸留版、VRAM 約7.4GiB） | 日本語 | OK |
 | Piper | 動作OK | 英語（デフォルト）/ 多言語 | 既定は不可（既定音声が研究用途のみ） |
 | Piper-Plus | 動作OK | 日本語 / 英語 / 中国語 他 6言語 | OK |
+| LongTail-TTS | Colab L4 で動作確認済み（BF16 対応 GPU が必要、VRAM 約 4.6 GiB） | 日本語 | 不可 |
 | Qwen3-TTS | 動作OK (GPU必須) | 日本語 / 英語 / 中国語 他 10言語 | OK |
+| VoXtream3 | Colab L4 で動作確認済み（GPU 必須、VRAM 約 2.5 GiB） | 日本語を含む80言語 | 不可（重みは非商用限定） |
 | VoxCPM2 | 動作OK (GPU必須) | 日本語 / 英語 / 中国語 他 30言語 | OK |
 | MOSS-TTS-Nano | 動作（出力が約2秒で切れる） | 日本語 / 英語 / 中国語 他 20言語 | OK |
 | MOSS-TTS-v1.5 | A100 で動作確認（L4 22GB は VRAM 不足：モデル+activation+音声トークナイザーで超過） | 日本語 / 英語 / 中国語 / 韓国語 他 31言語 | OK |
 | MOSS-TTS-Local-v1.5 | L4 で動作確認（~4B MossTTSLocal、~12.4GB VRAM。8B 版が OOM する L4 でも動作） | 日本語 / 英語 / 中国語 / 韓国語 他 31言語 | OK |
+| NeuTTS-Mini-1 | Colab 動作確認待ち | 日本語 / 英語 / フランス語 / ドイツ語 / スペイン語 / ポルトガル語 / イタリア語 / 韓国語 / 中国語 | 条件付き（生成音声も対象。年商100万米ドル以上は要確認） |
 | NeuTTS | 動作OK (CPU可・voice cloning) | 英語 / スペイン語 / ドイツ語 / フランス語 | 条件付き（既定Airは可 / Nanoは年商$5M未満） |
 | TinyTTS | 動作OK | 英語 | OK |
+| awa-tts | Colab の CPU ランタイムで動作確認済み（GPU なし） | 日本語 | OK（Apache-2.0） |
+| chibi-tts | Colab L4 環境で動作確認済み（CPU のみ、VRAM 0 GB） | 日本語 | OK |
+| kome-tts | Colab L4 環境で動作確認済み（CPU のみ、VRAM 0 GB） | 日本語 | OK |
+| mame-tts | Colab L4 環境で動作確認済み（CPU のみ、VRAM 0 GB） | 日本語 / 英語 | OK |
 | tiny-voca | Colab L4 環境で動作確認済み（CPU のみ、VRAM 0 GB） | 英語 | OK |
 | KittenTTS | 動作OK（CPU のみ・ONNX・15M〜80M params） | 英語 | OK |
+| KittenTTS-2-Mini | Colab L4 環境で動作確認済み（CPU のみ、VRAM 0 GB） | 日本語を含む16言語 | OK（Apache-2.0） |
 | KittenTTS-2 | L4 で動作確認（1.7B の音声言語モデル、約5.1GB VRAM、組み込み voice 115種、ボイスクローン対応） | 日本語・英語を含む16言語 | 条件付き（商用は登録が必要。年商または累計調達額が100万ドルを超えると失効） |
 | Sine-Wave-TTS | 動作OK（CPU のみ・モデル重みなし・Node.js 20+） | 日本語の電子音声（言葉としては聞き取れない） | OK |
+| Serifu-TTS | Colab L4 環境で動作確認済み（CPU のみ、VRAM 0 GB） | 日本語 | 条件付き（CC BY-SA 4.0、デコーダーは MIT） |
 | Supertonic | 動作OK (CPU可・ONNX・~99M params) | 英語 / 日本語 / 韓国語 他 31言語 | OK |
 | Voxtral-TTS | 動作OK (GPU必須・VRAM 16GB+) | 英語 / フランス語 / スペイン語 他 9言語 | 不可 |
 | Sarashina-TTS | 動作OK (GPU必須・VRAM ~6GB) | 日本語 / 英語 | 不可 |
@@ -47,6 +56,7 @@ Google Colab 上で選択したローカル TTS を一時的に OpenAI 互換 `/
 | OuteTTS | 動作OK (CPU可) | 日本語 / 英語 / 中国語 他 多言語 | 条件付き（既定0.6Bは可 / 1Bは不可） |
 | Dia | 動作OK (GPU推奨) | 英語（マルチスピーカー対話） | OK |
 | Kyutai-TTS | 動作OK (GPU推奨) | 英語 / フランス語 | 条件付き（要クレジット） |
+| Pokka | Colab L4 環境で動作確認済み（CPU のみ、VRAM 0 GB） | 日本語を含む25言語（Mini は15言語） | 条件付き（Mimi と話者の表示義務を確認） |
 | Pocket-TTS | 動作OK (CPU可・~6x realtime) | 英語 / 仏 / 独 / 伊 / 葡 / 西 | 条件付き（要クレジット / 音声ごとに要確認） |
 | Phonon | Colab L4 環境で動作確認済み（CPU のみ、VRAM 0 GB） | 英語 | OK |
 | Orpheus-TTS | 動作不可（HF gated 重み・Llama 3.2 ライセンス同意 + `HF_TOKEN` 必須） | 英語（Llama-3.2-3B ベース、vLLM） | 条件付き（Llama Community License） |
@@ -74,7 +84,9 @@ Google Colab 上で選択したローカル TTS を一時的に OpenAI 互換 `/
 | dots.tts | Colab L4 動作確認済み（GPU 必須、bf16 常駐 ~5.4GB、出力 48 kHz。重みは ungated で `HF_TOKEN` 不要。ゼロショット cloning モデルのため `default` は話者がランダム、安定した声色は `clone` を使用） | 24 言語（日本語含む） | OK |
 | LFM2.5-Audio-JP | Colab L4 動作確認済み（GPU 必須、VRAM 常駐 ~6.3GB。重みは ungated で `HF_TOKEN` 不要。内蔵の日本語ボイス1種のみ、cloning 非対応。出力 24 kHz） | 日本語 | 条件付き（年商上限あり） |
 | Magpie-TTS | Colab L4 で動作確認済み（NVIDIA GPU 必須、VRAM 約 3.9 GB） | 日本語を含む12言語 | ライセンス条件の範囲で可 |
+| Ming-3.0-TTS | Colab L4 で動作確認済み（BF16 対応 GPU が必要、VRAM 約 3.2 GiB） | 日本語 / 韓国語 / ドイツ語 / フランス語 / スペイン語 / 中国語 / 英語 | OK |
 | Ming-omni-TTS | Colab A100 動作確認済み（**A100 40GB 必須** — 16.8B-A3B MoE、ロード時 ~35GB VRAM。40GB に収めるため `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` が必要で L4 24GB では動かない。重みは ungated で `HF_TOKEN` 不要。zero-shot cloning。出力 44.1 kHz） | 中国語 / 英語が中心（広東語などの方言制御あり） | OK |
+| Drama-3-Japanese-v2 | Colab L4 で動作確認済み（PRQ2_G16、VRAM 約 15.7 GiB、初回起動 約12分） | 日本語 | 条件付き |
 | drama3-small | Colab L4 動作確認済み（公開URL経由で確認。既定モデルと `--drama3-model japanese` の両方。GPU 必須、VRAM 常駐 約10GB。固定コミットの audio.cpp にモデル同梱のパッチを当てて**初回起動時に CUDA でビルド（約10分）**し、2回目以降はビルドを再利用。Fish Audio Drama 3 を枝刈り・IQ3_XXS 量子化した GGUF で約10.5GB。`default` は話者がランダムで数秒の無音が入ることがあるため、声をそろえるなら `clone` を使用。**Fish Audio Community License のため、第三者向けの Hosted Service は不可**） | 日本語 / 英語 | 条件付き（非商用、または年商50万ドル未満） |
 | DramaBox | Colab A100 動作確認済み（GPU 必須、VRAM ~24GB ピーク、**LTX-2 Community License — 非競合条項あり**） | 英語 | 条件付き（年商$10M以上は要商用ライセンス） |
 | Scenema | **Colab A100（40GB VRAM）必須**。初回起動時に約 38GB ダウンロード。音声モデルは LTX-2.3 派生のため **LTX-2 Community License**（DramaBox と同じ）。Gemma 3 12B IT 利用（HF gated、`HF_TOKEN` 必須） | 英語中心の多言語 | 条件付き（年商$10M以上は要商用ライセンス / Gemma規約） |
@@ -147,7 +159,7 @@ REPO_URL = "https://github.com/shinshin86/local-tts-on-google-colab.git"  #@para
 REPO_REF = "main"  #@param {type:"string"}
 WORKDIR = "/content/local-tts-on-google-colab"  #@param {type:"string"}
 
-ENGINE = "Kokoro"  #@param ["ACE-Music-V1-Flash", "Audio8-TTS", "Bark", "Breeze-TTS-2", "ChatTTS", "Chatterbox", "CosyVoice2", "CosyVoice3", "CSM-1B", "Dia", "dots.tts", "drama3-small", "DramaBox", "F5-TTS", "FireRedTTS2", "Fish-Speech", "GPT-SoVITS", "Higgs-Audio-v2", "Higgs-Audio-v3", "IndexTTS2", "IndexTTS-2.5", "Irodori-TTS", "Irodori-TTS-Anime", "Irodori-TTS-Large", "Irodori-TTS-Lite", "Irodori-TTS-MF", "Irodori-TTS-v5", "Irodori-TTS-v5-PDD", "KittenTTS", "KittenTTS-2", "Kokoro", "Kokoro-ONNX", "Kyutai-TTS", "LFM2.5-Audio-JP", "Magpie-TTS", "MaskGCT", "MeloTTS", "Ming-omni-TTS", "MioTTS", "MisoTTS", "MOSS-TTS-Nano", "MOSS-TTS-v1.5", "MOSS-TTS-Local-v1.5", "NeuTTS", "OmniVoice", "OpenVoice-V2", "Orpheus-TTS", "OuteTTS", "Phonon", "Piper", "Piper-Plus", "Pocket-TTS", "Qwen3-TTS", "Sarashina-TTS", "Scenema", "Sine-Wave-TTS", "Spark-TTS", "speech.cpp", "Style-Bert-VITS2", "StyleTTS2", "Supertonic", "TinyTTS", "tiny-voca", "VibeVoice-Realtime", "VoxCPM2", "Voxtral-TTS", "Vyvo-Multilingual", "ZeroTTS", "Zonos", "ZONOS2", "ZONOS3-Mini"]
+ENGINE = "Kokoro"  #@param ["ACE-Music-V1-Flash", "Audio8-TTS", "awa-tts", "Bark", "Breeze-TTS-2", "ChatTTS", "Chatterbox", "chibi-tts", "CosyVoice2", "CosyVoice3", "CSM-1B", "Dia", "dots.tts", "Drama-3-Japanese-v2", "drama3-small", "DramaBox", "F5-TTS", "FireRedTTS2", "Fish-Speech", "GPT-SoVITS", "Higgs-Audio-v2", "Higgs-Audio-v3", "IndexTTS2", "IndexTTS-2.5", "Irodori-TTS", "Irodori-TTS-Anime", "Irodori-TTS-Large", "Irodori-TTS-Lite", "Irodori-TTS-MF", "Irodori-TTS-v5", "Irodori-TTS-v5-PDD", "KittenTTS", "KittenTTS-2", "KittenTTS-2-Mini", "Kokoro", "Kokoro-ONNX", "kome-tts", "Kyutai-TTS", "LFM2.5-Audio-JP", "LongTail-TTS", "Magpie-TTS", "mame-tts", "MaskGCT", "MeloTTS", "Ming-3.0-TTS", "Ming-omni-TTS", "MioTTS", "MisoTTS", "MOSS-TTS-Nano", "MOSS-TTS-v1.5", "MOSS-TTS-Local-v1.5", "NeuTTS-Mini-1", "NeuTTS", "OmniVoice", "OpenVoice-V2", "Orpheus-TTS", "OuteTTS", "Phonon", "Piper", "Piper-Plus", "Pocket-TTS", "Pokka", "Qwen3-TTS", "Sarashina-TTS", "Scenema", "Serifu-TTS", "Sine-Wave-TTS", "Spark-TTS", "speech.cpp", "Style-Bert-VITS2", "StyleTTS2", "Supertonic", "TinyTTS", "tiny-voca", "VibeVoice-Realtime", "VoxCPM2", "Voxtral-TTS", "VoXtream3", "Vyvo-Multilingual", "ZeroTTS", "Zonos", "ZONOS2", "ZONOS3-Mini"]
 EXPOSE_PUBLIC_URL = True  #@param {type:"boolean"}
 TEST_TEXT = "こんにちは。これは OpenAI 互換 TTS の動作確認です。"  #@param {type:"string"}
 TEST_SPEED = 1.0  #@param {type:"number"}
@@ -324,6 +336,16 @@ KYUTAI_PROMPT_WAV = ""  #@param {type:"string"}
 KYUTAI_DEFAULT_VOICE = "default"  #@param ["default", "clone"]
 
 #@markdown ---
+#@markdown Pokka (CPU, 25 languages / 40 voices, Mini 15 / 30)
+#@markdown - Apache-2.0 code and weights. Kyutai Mimi: CC-BY-4.0. Check [voice credits](https://huggingface.co/bgub/pokka/blob/b446ce463298e0b45565b8885c6ab5d74b5e141e/docs/voice-attribution.md).
+#@markdown - Both support Japanese (ja, ja-f). For clone, supply a local WAV you have permission to use (3–5 seconds).
+#@markdown - The last 10 language and voice options (tr through bn) require the full pokka variant.
+POKKA_VARIANT = "pokka"  #@param ["pokka", "mini"]
+POKKA_LANGUAGE = "ja"  #@param ["ja", "en", "fr", "de", "es", "it", "pt", "ru", "ar", "zh", "ko", "hi", "cs", "uk", "fa", "tr", "id", "pl", "nl", "vi", "yue", "sv", "ur", "th", "bn"]
+POKKA_DEFAULT_VOICE = "default"  #@param ["default", "clone", "en-us-f", "en-us-f2", "en-us-m", "en-us-m2", "en-gb-m", "en-gb-f", "en-gb-m2", "en-gb-m3", "en-au-m", "en-intl-f", "en-intl-m", "fr", "de", "es", "es-m", "it", "pt", "ru", "ru-f", "ar", "zh", "ja", "ja-f", "ko", "ko-f", "hi", "hi-m", "cs", "uk", "fa", "tr", "id", "pl", "nl", "vi", "yue", "sv", "ur", "th", "bn"]
+POKKA_PROMPT_WAV = ""  #@param {type:"string"}
+#@markdown ---
+
 #@markdown Pocket-TTS (CPU-only, EN/FR/DE/IT/PT/ES, MIT code, CC-BY-4.0 weights)
 POCKET_LANGUAGE = "english"  #@param ["english", "english_2026-01", "english_2026-04", "french_24l", "german_24l", "italian", "portuguese", "spanish_24l"]
 POCKET_DEFAULT_SPEAKER = "alba"  #@param ["alba", "anna", "azelma", "bill_boerst", "caro_davy", "charles", "cosette", "eponine", "eve", "fantine", "george", "jane", "jean", "javert", "marius", "mary", "michael", "paul", "peter_yearsley", "stuart_bell", "vera"]
@@ -335,6 +357,35 @@ POCKET_DEFAULT_VOICE = "default"  #@param ["default", "clone"]
 #@markdown - Gradium's 31M English checkpoint (Q8) uses the bundled `default` voice. Set `TEST_TEXT` to English before running the smoke test.
 #@markdown - Runtime: MIT OR Apache-2.0. Weights, tokenizer and bundled voice: Apache-2.0.
 PHONON_TEMPERATURE = 0.3  #@param {type:"number"}
+
+#@markdown ---
+#@markdown awa-tts (CPU, Japanese, 24 kHz mono WAV)
+#@markdown - Code and bundled models: Apache-2.0. Upstream does not identify the training audio.
+#@markdown - Only voice=default and speed=1.0. No voice cloning. Use punctuation for pauses.
+#@markdown - Up to 500 characters per request, with at most 127 consecutive Latin letters (ASCII or full-width).
+AWA_TTS_VOICE_MODEL = "awa-voice-2kb"  #@param ["awa-voice-2kb", "awa-voice-2kb-s1"]
+AWA_TTS_G2P_MODEL = "5kb"  #@param ["5kb", "6kb"]
+#@markdown ---
+
+#@markdown chibi-tts (CPU, Japanese)
+#@markdown - Voices (default first): base → yamato / mio, torano → torano, shitora → shitora / yamato / mio, ailog → あいろぐ.
+#@markdown - Leave the voice at `default` when switching models. Output is 24 kHz mono WAV. Code and weights are Apache-2.0.
+CHIBI_TTS_MODEL = "simulacra-inc/chibi-tts"  #@param ["simulacra-inc/chibi-tts", "tlano/chibi-tts-torano", "pipolll/chibi-tts-shitora", "AILogDev/chibi-tts-ailog"]
+CHIBI_TTS_DEFAULT_VOICE = "default"  #@param ["default", "yamato", "mio", "torano", "shitora", "あいろぐ"]
+
+#@markdown ---
+#@markdown kome-tts (CPU, Japanese)
+#@markdown - Experimental standalone edition with a built-in dictionary. Requires Node.js 20.12+ and outputs 24 kHz mono WAV.
+#@markdown - One speaker, three acoustic model sizes: mio (58.9 KB), mio-30k (30.4 KB), mio-min (15.8 KB).
+#@markdown - Code and weights: Apache-2.0. Keep the IPADIC notice for the mame-yomi dictionary.
+KOME_TTS_DEFAULT_VOICE = "mio"  #@param ["mio", "mio-30k", "mio-min"]
+
+#@markdown ---
+#@markdown mame-tts (CPU, Japanese and English)
+#@markdown - Node.js 20.12+, 24 kHz mono WAV. English-only sentences use English pronunciation. English words in Japanese sentences use katakana readings.
+#@markdown - For Japanese, try yamato or mio. The training data for heart and michael contains only English speech.
+#@markdown - Code and weights: Apache-2.0. Retain NOTICE and LICENSES (chibi-tts, IPADIC, CMUdict) when redistributing.
+MAME_TTS_DEFAULT_VOICE = "yamato"  #@param ["yamato", "mio", "heart", "michael"]
 
 #@markdown ---
 #@markdown tiny-voca (CPU, English)
@@ -368,12 +419,30 @@ PIPER_SPEAKER_ID = -1  #@param {type:"integer"}
 PIPER_PLUS_MODEL = "tsukuyomi"  #@param {type:"string"}
 
 #@markdown ---
+#@markdown LongTail-TTS (Japanese, BF16 CUDA GPU)
+#@markdown - One built-in voice: `ref_audio` (also `default`). No cloning. 24 kHz mono WAV, speed 1.0. MAX_NEW_TOKENS accepts 1–2048.
+#@markdown - [Non-commercial only](https://huggingface.co/SakanaAI/longtail-tts/blob/3b3882787e4ca1bf8ee3d2768d42c7f34fcd37b2/LICENSE): weights, speaker assets, derivatives and outputs. Do not share the public URL or provide inference to third parties, even for free. Turn off EXPOSE_PUBLIC_URL when unnecessary.
+#@markdown - Credit LongTail-TTS by Sakana AI when sharing outputs, redistributing models or presenting research. Clearly label shared audio as AI-generated speech. See section 5 for exceptions and permissions.
+LONGTAIL_TTS_SEED = 42  #@param {type:"integer"}
+LONGTAIL_TTS_MAX_NEW_TOKENS = 2048  #@param {type:"integer"}
+
+#@markdown ---
 #@markdown Qwen3-TTS (GPU required)
 QWEN3_HF_MODEL = "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice"  #@param ["Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice", "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice"]
 QWEN3_LANGUAGE = "Japanese"  #@param ["Chinese", "English", "Japanese", "Korean", "German", "French", "Russian", "Portuguese", "Spanish", "Italian"]
 QWEN3_DEFAULT_SPEAKER = "ono_anna"  #@param ["aiden", "dylan", "eric", "ono_anna", "ryan", "serena", "sohee", "uncle_fu", "vivian"]
 
 #@markdown ---
+#@markdown VoXtream3 (GPU, 80 languages including Japanese)
+#@markdown - **Noncommercial use only**. Weights: CC-BY-NC-4.0. Code: MIT. Installs eSpeak NG (GPL-3.0-or-later).
+#@markdown - A reference is required. ja-female (default) and ja-male use [herimor/voxtream3-prompts](https://huggingface.co/datasets/herimor/voxtream3-prompts) (Google FLEURS-R, CC BY 4.0).
+#@markdown - For clone, set a local WAV you have permission to use (3 to 15 seconds, no transcript). Anyone with the public URL can use it.
+#@markdown - Select the language of the text. WAV only, speed 1.0. First launch downloads models and warms up CUDA graphs.
+VOXTREAM3_LANGUAGE = "ja"  #@param ["ja", "af", "am", "ar", "as", "az", "ba", "be", "bg", "bn", "bs", "ca", "cmn", "cs", "cy", "da", "de", "el", "en", "es", "et", "eu", "fa", "fi", "fr", "ga", "gn", "gu", "he", "hi", "hr", "hu", "hy", "id", "is", "it", "ka", "kk", "kn", "ko", "ku", "ky", "lt", "lv", "mi", "mk", "ml", "mn", "mr", "ms", "mt", "nb", "ne", "nl", "om", "or", "pa", "pl", "pt", "ro", "ru", "sd", "sk", "sl", "sq", "sr", "sv", "sw", "ta", "te", "th", "ti", "tr", "tt", "ug", "uk", "ur", "uz", "vi", "yue"]
+VOXTREAM3_DEFAULT_VOICE = "ja-female"  #@param ["ja-female", "ja-male", "clone"]
+VOXTREAM3_PROMPT_WAV = ""  #@param {type:"string"}
+#@markdown ---
+
 #@markdown VoxCPM2 (GPU required)
 VOXCPM_HF_MODEL = "openbmb/VoxCPM2"  #@param {type:"string"}
 VOXCPM_CFG_VALUE = 2.0  #@param {type:"number"}
@@ -411,6 +480,16 @@ MOSS_LOCAL_V1_5_ATTN_IMPL = "sdpa"  #@param ["sdpa", "eager", "flash_attention_2
 MOSS_LOCAL_V1_5_MAX_NEW_TOKENS = 4096  #@param {type:"integer"}
 
 #@markdown ---
+#@markdown NeuTTS-Mini-1 (CPU, 9 languages, 22 voices, Perth watermark)
+#@markdown - Accept the [model terms](https://huggingface.co/neuphonic/neutts-mini-1). Set HF_TOKEN in Colab Secrets with notebook access or in the environment.
+#@markdown - NeuTTS Open License 1.1 covers commercial use of outputs. Check terms at USD 1M annual revenue or above.
+#@markdown - Japanese: haruka / kenji. For clone, set the recording language and supply an authorized local WAV and its transcript.
+NEUTTS_MINI_LANGUAGE = "ja"  #@param ["ja", "en", "fr", "de", "es", "pt", "it", "ko", "zh"]
+NEUTTS_MINI_DEFAULT_VOICE = "default"  #@param ["default", "amelia", "oscar", "jonas", "lucia", "camille", "wei", "lena", "felix", "carmen", "diego", "chloe", "louis", "giulia", "marco", "haruka", "kenji", "minji", "junho", "rafael", "beatriz", "mei", "hao", "clone"]
+NEUTTS_MINI_PROMPT_WAV = ""  #@param {type:"string"}
+NEUTTS_MINI_PROMPT_TEXT = ""  #@param {type:"string"}
+#@markdown ---
+
 #@markdown NeuTTS (CPU OK, EN/ES/DE/FR, voice cloning)
 #@markdown - License is **split** across backbones:
 #@markdown   - Code [neuphonic/neutts](https://github.com/neuphonic/neutts): Apache 2.0.
@@ -751,6 +830,16 @@ MAGPIE_TTS_DEFAULT_VOICE = "sofia"  #@param ["aria", "jason", "john", "leo", "so
 MAGPIE_TTS_TEXT_NORMALIZATION = True  #@param {type:"boolean"}
 
 #@markdown ---
+#@markdown Ming-3.0-TTS (0.5B, CUDA GPU with BF16 support)
+#@markdown - Japanese by default. Choose ja, ko, de, fr, es, zh or en. Set TEST_TEXT in the selected language. WAV only, 44.1 kHz, speed 1.0.
+#@markdown - default uses no reference. For clone, set both a WAV path on Colab and its transcript. Text normalization with pynini is disabled.
+#@markdown - MIT license for both the inference code and weights.
+MING3_TTS_LANGUAGE_ID = "ja"  #@param ["ja", "ko", "de", "fr", "es", "zh", "en"]
+MING3_TTS_DEFAULT_VOICE = "default"  #@param ["default", "clone"]
+MING3_TTS_PROMPT_WAV = ""  #@param {type:"string"}
+MING3_TTS_PROMPT_TEXT = ""  #@param {type:"string"}
+
+#@markdown ---
 #@markdown Ming-omni-TTS (A100 required, ~34GB weights, Chinese/English-centric, voice cloning)
 #@markdown - inclusionAI's 16.8B-A3B MoE audio LM (~3B active params) with a 12.5 Hz continuous tokenizer + DiT head. Runs in-process (no separate backend).
 #@markdown - **A100 40GB required**: the 16.8B checkpoint is ~34GB in bf16 and will not fit on an L4 (24GB). Python 3.10 venv installs torch==2.6.0 + grouped_gemm (MoE kernel, built from source) + a FlashAttention wheel.
@@ -820,6 +909,14 @@ KITTEN_TTS_HF_MODEL = "KittenML/kitten-tts-mini-0.8"  #@param ["KittenML/kitten-
 KITTEN_TTS_DEFAULT_VOICE = "Jasper"  #@param ["Bella", "Jasper", "Luna", "Bruno", "Rosie", "Hugo", "Kiki", "Leo"]
 
 #@markdown ---
+#@markdown KittenTTS-2-Mini (CPU, ONNX, 16 languages, 82M)
+#@markdown - Apache-2.0 covers code, weights, voice packs and bundled G2P files.
+#@markdown - Japanese: Yuki, Sakura, Haruka, Aoi, Haruto. Built-in voices only, no cloning.
+#@markdown - Choose int8 (default) or int4. WAV only, 24 kHz, speed 0.5 to 2.0.
+KITTEN_TTS2_MINI_WEIGHTS = "int8"  #@param ["int8", "int4"]
+KITTEN_TTS2_MINI_DEFAULT_VOICE = "Yuki"  #@param ["Yuki", "Sakura", "Haruka", "Aoi", "Haruto", "Eleanor", "Martha", "Serena", "Iris", "Grace", "Edith", "Diana", "Otis", "Vincent", "Max", "Danny", "Lena", "Greta", "Jonas", "Felix", "Lucia", "Carmen", "Javier", "Diego", "Giulia", "Chiara", "Marco", "Luca", "Beatriz", "Camila", "Rafael", "Thiago", "Anastasia", "Natasha", "Dmitri", "Ivan", "Priya", "Ananya", "Arjun", "Vikram", "Freja", "Mads", "Rasmus", "Aino", "Helmi", "Eero", "Juho", "Ville", "Camille", "Chloe", "Manon", "Louis", "Antoine", "Julien", "Mathis", "Etienne", "Seoyeon", "Minjun", "Jihoon", "Sanne", "Fenna", "Daan", "Bram", "Joris", "Astrid", "Elsa", "Oskar", "Zawadi", "Neema", "Baraka", "Juma", "Elif", "Zeynep"]
+#@markdown ---
+
 #@markdown KittenTTS-2 (GPU recommended, 16 languages incl JP, 1.7B speech LM, voice clone)
 #@markdown - 115 built-in voices; any name from `/v1/voices` can be sent as `voice`. `clone` uses the prompt wav below.
 #@markdown - Leave the prompt text empty only if you accept a Whisper large-v3 download to transcribe the reference.
@@ -832,6 +929,14 @@ KITTEN_TTS2_PROMPT_WAV = ""  #@param {type:"string"}
 KITTEN_TTS2_PROMPT_TEXT = ""  #@param {type:"string"}
 KITTEN_TTS2_PRESET = "stable"  #@param ["stable", "expressive"]
 KITTEN_TTS2_SEED = -1  #@param {type:"integer"}
+
+#@markdown ---
+#@markdown Serifu-TTS (Japanese, CPU, ONNX, 6 built-in voices)
+#@markdown - Serifu TTS by erlidev, https://huggingface.co/erlidev/serifu-tts, CC BY-SA 4.0
+#@markdown - Unmodified upstream files. Only models/decoder.onnx is MIT (Aratako). See the [licence](https://huggingface.co/erlidev/serifu-tts/blob/543ccd5c647bf3d3bd1caba38d334b9536131ab6/LICENSE).
+#@markdown - Automatic readings and pitch accents. No cloning or emotion control. Non-negative seed, speed 0.5 to 2.0.
+SERIFU_TTS_DEFAULT_VOICE = "Shiori"  #@param ["Shiori", "Nagi", "Koharu", "Rin", "Toya", "Gen"]
+SERIFU_TTS_SEED = 0  #@param {type:"integer"}
 
 #@markdown ---
 #@markdown Supertonic (CPU OK, 31 languages incl JP/KO/EN, ONNX)
@@ -891,6 +996,23 @@ SPEECH_CPP_DEVICE = "auto"  #@param ["auto", "gpu", "cpu"]
 SPEECH_CPP_USE_VULKAN = True  #@param {type:"boolean"}
 
 #@markdown ---
+#@markdown Drama-3-Japanese-v2 (Japanese, L4 GPU)
+#@markdown - Built with Fish Audio. Fish Audio Community License 1.0. Keep the URL private. Offering a Hosted Service to third parties requires a separate written license.
+#@markdown - First launch builds patched speech.cpp with CUDA. Upstream VRAM: PRQ2_G16 16.05 GiB, PRQ3_G16 20.40 GiB (little headroom on L4).
+#@markdown - For clone, set a local WAV and its transcript and leave the voice caption blank. Style works with either voice. No brackets or line breaks in captions.
+#@markdown - 500 characters including captions. MAX_SECONDS applies per chunk (1–90). Use TEST_SPEED = 1.0.
+DRAMA3_V2_MODEL = "PRQ2_G16"  #@param ["PRQ2_G16", "PRQ3_G16"]
+DRAMA3_V2_DEFAULT_VOICE = "default"  #@param ["default", "clone"]
+DRAMA3_V2_PROMPT_WAV = ""  #@param {type:"string"}
+DRAMA3_V2_PROMPT_TEXT = ""  #@param {type:"string"}
+DRAMA3_V2_VOICE_CAPTION = ""  #@param {type:"string"}
+DRAMA3_V2_STYLE_CAPTION = ""  #@param {type:"string"}
+DRAMA3_V2_TEMPERATURE = 0.7  #@param {type:"number"}
+DRAMA3_V2_TOP_P = 0.7  #@param {type:"number"}
+DRAMA3_V2_TOP_K = 30  #@param {type:"integer"}
+DRAMA3_V2_MAX_SECONDS = 30  #@param {type:"integer"}
+
+#@markdown ---
 #@markdown drama3-small (Fish Audio Drama 3 derivative GGUF on audio.cpp, Japanese / English, L4 GPU required)
 #@markdown - [pentacoxian-dev/drama3-small-GGUF](https://huggingface.co/pentacoxian-dev/drama3-small-GGUF) is a pruned, IQ3_XXS-quantized derivative of [Fish Audio Drama 3](https://huggingface.co/fishaudio/drama-3) (about 10.5 GB). It runs on [audio.cpp](https://github.com/JarodMica/audio.cpp) at a pinned commit plus the patch from the model repo; the first launch builds audio.cpp with CUDA, which takes a while. VRAM about 11 GB for short lines, 13-15 GB for 30-40 s outputs.
 #@markdown - `default` uses no reference voice; steer delivery with English directions in square brackets such as `[softly, whispering]`, inline tags such as `[laughs]`, or `DRAMA3_INSTRUCTIONS` (prepended as a direction). Set `DRAMA3_PROMPT_WAV` (10-30 s) and its transcript `DRAMA3_PROMPT_TEXT` (required) for `voice="clone"`.
@@ -924,10 +1046,10 @@ import subprocess
 from pathlib import Path
 
 
-def run(cmd, *, cwd=None):
+def run(cmd, *, cwd=None, env=None):
     print("$", shlex.join(cmd))
     proc = subprocess.Popen(
-        cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True
+        cmd, cwd=cwd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True
     )
     for line in proc.stdout:
         print(line, end="", flush=True)
@@ -1133,6 +1255,14 @@ def build_bootstrap_command(workdir: Path) -> list[str]:
         KYUTAI_PROMPT_WAV,
         "--kyutai-default-voice",
         KYUTAI_DEFAULT_VOICE,
+        "--pokka-variant",
+        POKKA_VARIANT,
+        "--pokka-language",
+        POKKA_LANGUAGE,
+        "--pokka-default-voice",
+        POKKA_DEFAULT_VOICE,
+        "--pokka-prompt-wav",
+        POKKA_PROMPT_WAV,
         "--pocket-language",
         POCKET_LANGUAGE,
         "--pocket-default-speaker",
@@ -1143,6 +1273,18 @@ def build_bootstrap_command(workdir: Path) -> list[str]:
         POCKET_DEFAULT_VOICE,
         "--phonon-temperature",
         str(PHONON_TEMPERATURE),
+        "--awa-tts-voice-model",
+        AWA_TTS_VOICE_MODEL,
+        "--awa-tts-g2p-model",
+        AWA_TTS_G2P_MODEL,
+        "--chibi-tts-model",
+        CHIBI_TTS_MODEL,
+        "--chibi-tts-default-voice",
+        CHIBI_TTS_DEFAULT_VOICE,
+        "--kome-tts-default-voice",
+        KOME_TTS_DEFAULT_VOICE,
+        "--mame-tts-default-voice",
+        MAME_TTS_DEFAULT_VOICE,
         "--tiny-voca-default-voice",
         TINY_VOCA_DEFAULT_VOICE,
         "--melo-language",
@@ -1165,12 +1307,22 @@ def build_bootstrap_command(workdir: Path) -> list[str]:
         str(PIPER_SPEAKER_ID),
         "--piper-plus-model",
         PIPER_PLUS_MODEL,
+        "--longtail-tts-seed",
+        str(LONGTAIL_TTS_SEED),
+        "--longtail-tts-max-new-tokens",
+        str(LONGTAIL_TTS_MAX_NEW_TOKENS),
         "--qwen3-hf-model",
         QWEN3_HF_MODEL,
         "--qwen3-language",
         QWEN3_LANGUAGE,
         "--qwen3-default-speaker",
         QWEN3_DEFAULT_SPEAKER,
+        "--voxtream3-language",
+        VOXTREAM3_LANGUAGE,
+        "--voxtream3-default-voice",
+        VOXTREAM3_DEFAULT_VOICE,
+        "--voxtream3-prompt-wav",
+        VOXTREAM3_PROMPT_WAV,
         "--voxcpm-hf-model",
         VOXCPM_HF_MODEL,
         "--voxcpm-cfg-value",
@@ -1205,6 +1357,14 @@ def build_bootstrap_command(workdir: Path) -> list[str]:
         MOSS_LOCAL_V1_5_ATTN_IMPL,
         "--moss-local-v1-5-max-new-tokens",
         str(MOSS_LOCAL_V1_5_MAX_NEW_TOKENS),
+        "--neutts-mini-language",
+        NEUTTS_MINI_LANGUAGE,
+        "--neutts-mini-default-voice",
+        NEUTTS_MINI_DEFAULT_VOICE,
+        "--neutts-mini-prompt-wav",
+        NEUTTS_MINI_PROMPT_WAV,
+        "--neutts-mini-prompt-text",
+        NEUTTS_MINI_PROMPT_TEXT,
         "--neutts-backbone-repo",
         NEUTTS_BACKBONE_REPO,
         "--neutts-codec-repo",
@@ -1537,6 +1697,14 @@ def build_bootstrap_command(workdir: Path) -> list[str]:
         MAGPIE_TTS_LANGUAGE,
         "--magpie-tts-default-voice",
         MAGPIE_TTS_DEFAULT_VOICE,
+        "--ming3-tts-language-id",
+        MING3_TTS_LANGUAGE_ID,
+        "--ming3-tts-default-voice",
+        MING3_TTS_DEFAULT_VOICE,
+        "--ming3-tts-prompt-wav",
+        MING3_TTS_PROMPT_WAV,
+        "--ming3-tts-prompt-text",
+        MING3_TTS_PROMPT_TEXT,
         "--ming-omni-tts-hf-model",
         MING_OMNI_TTS_HF_MODEL,
         "--ming-omni-tts-default-voice",
@@ -1561,6 +1729,10 @@ def build_bootstrap_command(workdir: Path) -> list[str]:
         str(MING_OMNI_TTS_SIGMA),
         "--ming-omni-tts-temperature",
         str(MING_OMNI_TTS_TEMPERATURE),
+        "--serifu-tts-default-voice",
+        SERIFU_TTS_DEFAULT_VOICE,
+        "--serifu-tts-seed",
+        str(SERIFU_TTS_SEED),
         "--supertonic-model",
         SUPERTONIC_MODEL,
         "--supertonic-default-voice",
@@ -1573,6 +1745,10 @@ def build_bootstrap_command(workdir: Path) -> list[str]:
         KITTEN_TTS_HF_MODEL,
         "--kitten-tts-default-voice",
         KITTEN_TTS_DEFAULT_VOICE,
+        "--kitten-tts2-mini-weights",
+        KITTEN_TTS2_MINI_WEIGHTS,
+        "--kitten-tts2-mini-default-voice",
+        KITTEN_TTS2_MINI_DEFAULT_VOICE,
         "--kitten-tts2-hf-model",
         KITTEN_TTS2_HF_MODEL,
         "--kitten-tts2-weights",
@@ -1673,6 +1849,26 @@ def build_bootstrap_command(workdir: Path) -> list[str]:
         str(SPEECH_CPP_STEPS),
         "--speech-cpp-device",
         SPEECH_CPP_DEVICE,
+        "--drama3-v2-model",
+        DRAMA3_V2_MODEL,
+        "--drama3-v2-default-voice",
+        DRAMA3_V2_DEFAULT_VOICE,
+        "--drama3-v2-prompt-wav",
+        DRAMA3_V2_PROMPT_WAV,
+        "--drama3-v2-prompt-text",
+        DRAMA3_V2_PROMPT_TEXT,
+        "--drama3-v2-voice-caption",
+        DRAMA3_V2_VOICE_CAPTION,
+        "--drama3-v2-style-caption",
+        DRAMA3_V2_STYLE_CAPTION,
+        "--drama3-v2-temperature",
+        str(DRAMA3_V2_TEMPERATURE),
+        "--drama3-v2-top-p",
+        str(DRAMA3_V2_TOP_P),
+        "--drama3-v2-top-k",
+        str(DRAMA3_V2_TOP_K),
+        "--drama3-v2-max-seconds",
+        str(DRAMA3_V2_MAX_SECONDS),
         "--drama3-model",
         DRAMA3_MODEL,
         "--drama3-default-voice",
@@ -1734,10 +1930,29 @@ def build_bootstrap_command(workdir: Path) -> list[str]:
     return cmd
 
 
+def neutts_mini_env():
+    import os
+
+    token = os.environ.get("HF_TOKEN", "").strip()
+    if not token:
+        try:
+            from google.colab import userdata
+            token = userdata.get("HF_TOKEN").strip()
+        except Exception:
+            token = ""
+    if not token:
+        raise RuntimeError(
+            "Accept the terms at https://huggingface.co/neuphonic/neutts-mini-1 and set HF_TOKEN "
+            "to a read token in Colab Secrets (allow notebook access) or the environment."
+        )
+    return {**os.environ, "HF_TOKEN": token}
+
+
 def main():
     workdir = Path(WORKDIR)
     ensure_repo(REPO_URL, REPO_REF, workdir)
-    run(build_bootstrap_command(workdir), cwd=str(workdir))
+    env = neutts_mini_env() if ENGINE == "NeuTTS-Mini-1" else None
+    run(build_bootstrap_command(workdir), cwd=str(workdir), env=env)
 
 
 main()
@@ -2016,9 +2231,35 @@ GPU 必須: int4 パスは Triton カーネルを使用するため、Linux + CU
 
 [ayutaz/piper-plus](https://github.com/ayutaz/piper-plus) をベースにした日本語対応の軽量 TTS です。元の Piper から日本語品質（OpenJTalk + プロソディ）と GPL フリー（MIT ライセンス）の方向で強化されています。GPU 不要で、CPU でも高速に動作します。デフォルトモデルは `tsukuyomi`（日本語女性）です。
 
+### LongTail-TTS
+
+[LongTail-TTS by Sakana AI](https://huggingface.co/SakanaAI/longtail-tts/blob/3b3882787e4ca1bf8ee3d2768d42c7f34fcd37b2/README.md) は、難読語や文語表現を含む日本語を読み上げる Qwen3-TTS 1.7B ベースのモデルです。内蔵話者は `ref_audio` のみで、`voice` の省略時と `default` でも同じ声を使います。参照音声の指定や音声クローンには対応していません。出力は 24 kHz のモノラル WAV（16 ビット PCM）、`speed` は 1.0 固定です。
+
+**公開 URL は他人と共有しないでください。** [利用条件](https://huggingface.co/SakanaAI/longtail-tts/blob/3b3882787e4ca1bf8ee3d2768d42c7f34fcd37b2/LICENSE)（第 1.5(e) 項、第 4.2 項）では、第三者に API やウェブサービスなどで推論機能を提供することを、無料の場合も含めて禁止しています。外部から接続する必要がなければ `EXPOSE_PUBLIC_URL=False` にしてください。
+
+- 重み、話者データ、派生モデル、生成音声を含む出力は非商用限定です。社内業務、商用化に向けた試作、後から収益化する動画などへの利用には、事前に Sakana AI との別途書面契約が必要です。非商用でも、他のモデルの開発や改良には使えません。
+- 出力の公開・共有、モデルや派生モデルの再配布、研究結果の公表・発表時には「LongTail-TTS by Sakana AI」と明記してください。音声を他の人に提供する際は、AI が合成した音声であることも分かりやすく表示してください。非公開のブラインド評価や匿名査読の例外は第 5.3 項を参照してください。
+- 特定の個人の声を再現した音声を公開する場合は、生成と公開の両方について、本人または正当な権限を持つ人から事前に許可を得てください。モデルの再配布には、同じライセンスの適用、全文と [NOTICE](https://huggingface.co/SakanaAI/longtail-tts/blob/3b3882787e4ca1bf8ee3d2768d42c7f34fcd37b2/NOTICE) などの同梱、変更内容の明示も必要です。
+
+[Sakana AI の推論コード](https://github.com/SakanaAI/longtail-tts/blob/e64d128e071ade6980b260755713e7fcbeebb3e9/longtail_tts/inference.py) は vLLM-Omni を使います。このラッパーでは Python 3.12 と `qwen-tts==0.1.1` の CustomVoice を使い、全角数字をそのまま渡します。言語は `Auto`、非ストリーミングで、初期値は `LONGTAIL_TTS_SEED=42`、`LONGTAIL_TTS_MAX_NEW_TOKENS=2048`（1〜2048）です。BF16 対応の CUDA GPU が必要です。重みと音声トークナイザーのファイルは合計約 4.52 GB です。
+
+Colab の L4 で、検証者だけが使う公開 `trycloudflare` URL 経由で確認しました。VRAM 使用量は約 4.6 GiB、起動は約94秒でした。24 kHz WAV が返り、生成には音声1秒あたり約2.5秒かかりました。難読語（躊躇い、懐）や全角数字を含む文でも、Whisper large-v3-turbo の書き起こしが読みどおりになりました。`clone`、参照音声の指定、1.0 以外の `speed` は HTTP 400 を返しました。
+
 ### Qwen3-TTS
 
 [QwenLM/Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) を使った多言語高品質 TTS です。9 種類の話者を内蔵し、日本語を含む 10 言語に対応しています。GPU ランタイム（T4 以上）が必要です。デフォルトは 0.6B モデル（軽量）で、フォームから 1.7B モデルも選べます。Apache 2.0 ライセンスです。
+
+### VoXtream3
+
+[VoXtream3](https://huggingface.co/herimor/voxtream3/blob/85b52c66842b2b6547455be1c258a25d306b09b4/README.md) は日本語を含む80言語に対応しています。**非商用限定です。** Nikita Torgashov、Gustav Eje Henter、Gabriel Skantze による[重み](https://huggingface.co/herimor/voxtream3/blob/85b52c66842b2b6547455be1c258a25d306b09b4/README.md)には [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.ja)、[推論コード](https://github.com/herimor/voxtream/blob/5035127fae089522327a28834be59c49495d85fc/LICENSE-MIT)には MIT が適用されます。SesameAI の部品に関する Apache-2.0 の記載は[バージョン2.5未満](https://github.com/herimor/voxtream/blob/5035127fae089522327a28834be59c49495d85fc/README.md#license)が対象です。
+
+- 合成には参照音声が必要です。`VOXTREAM3_DEFAULT_VOICE` で `ja-female`（既定）、`ja-male`、`clone` から選びます。`voice` を省略するか `default` にすると、この設定を使います。インストーラーは [herimor/voxtream3-prompts](https://huggingface.co/datasets/herimor/voxtream3-prompts/blob/4a5ec4e45db13c1f0c27c9b406fbe7f96dcc82e4/README.md) から日本語の録音2件を取得します。配布元が M. Ma ほかによる Google FLEURS-R の音声を24 kHz に変換し、音量を正規化したものです。このインストーラーでは配布版をそのまま使います（[出典と音声 ID](https://huggingface.co/datasets/herimor/voxtream3-prompts/blob/4a5ec4e45db13c1f0c27c9b406fbe7f96dcc82e4/metadata.jsonl)、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）。
+- `clone` を使う場合は、使用許可のある WAV のローカルパスを起動時に `VOXTREAM3_PROMPT_WAV` に指定します。録音の言語は自由で、書き起こしは不要です。明瞭な音声を3〜15秒用意してください。モデルカードには上限20秒とありますが、[0.3.1 の設定](https://github.com/herimor/voxtream/blob/5035127fae089522327a28834be59c49495d85fc/configs/generator.json)では1秒以上の音声を受け付け、30秒を超えた部分を切り捨てます。未設定で `clone` を指定すると HTTP 400 を返し、既定の声が `clone` なら起動時に停止します。公開 URL を知っている人は登録した声を使えるため、公開が不要なら `EXPOSE_PUBLIC_URL=False` にしてください。
+- [読み上げる言語](https://huggingface.co/herimor/voxtream3/blob/85b52c66842b2b6547455be1c258a25d306b09b4/config.json)は `VOXTREAM3_LANGUAGE` またはリクエストの `language` で指定します（既定は `ja`）。この API は音声をまとめて24 kHz モノラル WAV で返します。上流では毎秒の音節数で速さを指定するため、この API の `speed` は1.0固定です。
+- Colab では GPU ランタイムを選んでください。Python 3.12、voxtream 0.3.1、PyTorch 2.8.0（CUDA 12.8）を使います。[公式の目安](https://github.com/herimor/voxtream/blob/5035127fae089522327a28834be59c49495d85fc/README.md)は VRAM 3 GB で、参照音声の補正を有効にするとさらに2 GB 必要です。ここでは補正と `torch.compile` を無効にしています。初回はモデルの取得や CUDA グラフの準備に時間がかかり、llama-cpp-python のビルドが発生する場合もあります。公式には具体的な待ち時間の記載がありません。上流の CPU 用 GGUF にはこの API では対応していません。
+- 英語の発音処理用に `apt-get install espeak-ng libespeak-ng1` を実行します。一部の言語では `espeakng-loader` 同梱のライブラリを使い、日本語には `pyopenjtalk-plus` を使います。[eSpeak NG](https://github.com/espeak-ng/espeak-ng/blob/1.52.0/README.md#license-information) は GPL-3.0-or-later です。ライブラリは起動時に導入し、ctypes で読み込みます。実行環境をまとめて再配布する場合は GPL の条件を確認してください。
+
+Colab の L4 で、公開 `trycloudflare` URL 経由で確認しました。VRAM 使用量は約 2.5 GiB、初回起動は約4分でした。`ja-female`、`ja-male`、`clone` から 24 kHz WAV が返り、3〜6秒の音声の生成は2〜4秒でした。日本語だけの文では、Whisper large-v3-turbo の書き起こしが同音異字を除いて入力文と一致しました。「Google Colab」を含む日本語文では、この名前と日本語の1語が別の語になりました。英語では文末の「Colab」だけが別の語になりました。日本語と英語以外は未検証です。
 
 ### VoxCPM2
 
@@ -2035,6 +2276,20 @@ GPU 必須: int4 パスは Triton カーネルを使用するため、Linux + CU
 ### MOSS-TTS-Local-v1.5
 
 [OpenMOSS/MOSS-TTS](https://github.com/OpenMOSS/MOSS-TTS) の ~4B パラメータ `MossTTSLocal` 系チェックポイントで、Hugging Face の `OpenMOSS-Team/MOSS-TTS-Local-Transformer-v1.5` を使用します。OpenAI 互換ラッパーと **31 言語**（中国語、広東語、英語、アラビア語、チェコ語、デンマーク語、オランダ語、フィンランド語、フランス語、ドイツ語、ギリシャ語、ヘブライ語、ヒンディー語、ハンガリー語、イタリア語、**日本語**、韓国語、マケドニア語、マレー語、ペルシャ語、ポーランド語、ポルトガル語、ルーマニア語、ロシア語、スペイン語、スワヒリ語、スウェーデン語、タガログ語、タイ語、トルコ語、ベトナム語）、ゼロショット voice cloning は 8B の `MOSS-TTS-v1.5` と共通で、`MOSS_LOCAL_V1_5_LANGUAGE` フォームフィールドおよび `MOSS_LOCAL_V1_5_PROMPT_WAV` + `voice="clone"` で制御します。大きな違いはアーキテクチャとサイズで、8B の `MossTTSDelay` ではなく時間同期型の `MossTTSLocal`（RVQ depth transformer）を ~4B パラメータで採用し、MOSS-Audio-Tokenizer-v2 を介してネイティブ 48 kHz ステレオで出力します。8B 版のおよそ半分のサイズなので、Colab L4 の 22 GB VRAM に余裕を持って収まります — Colab L4 で end-to-end 確認済み（resident ~12.4 GB。8B 版が OOM する L4 でも動作。出力はネイティブ 48 kHz ステレオ WAV、1 文で約 6 秒）。インストーラは v1.5 と同じ構成で、専用の Python 3.12 venv に上流の `[torch-runtime]` extra（`torch==2.9.1+cu128` / `transformers==5.0.0`）と `accelerate`（`device_map=` に必要）を導入します。`attn_implementation` のデフォルトは `sdpa` で、`flash_attention_2` に切り替える場合は別途 `flash-attn` のインストールが必要です。ライセンス: コード・重みとも **Apache 2.0**（商用利用 OK）。
+
+### NeuTTS-Mini-1
+
+[NeuTTS Mini 1](https://huggingface.co/neuphonic/neutts-mini-1) は CPU で9言語を読み上げます。内蔵の22話者から選べます。日本語の既定は `haruka` で、`kenji` も使えます。
+
+1. モデルページで利用条件に同意してアクセス権を取得します。同じアカウントの読み取り用トークンを Colab のシークレット `HF_TOKEN` に登録し、ノートブックからのアクセスを許可してください。環境変数 `HF_TOKEN` も使えます。セルに値を貼り付ける必要はありません。
+2. `NEUTTS_MINI_LANGUAGE` で言語を選びます（`ja`、`en`、`fr`、`de`、`es`、`pt`、`it`、`ko`、`zh`）。リクエストの `language` でも変更できます。`voice` を省略するか `default` にすると `NEUTTS_MINI_DEFAULT_VOICE` を使います。この設定も `default` なら、その言語の先頭の話者を選びます。話者一覧は `GET /v1/voices` で確認できます。
+3. `clone` を使う場合は録音の言語を選び、使用許可のある明瞭な音声のローカルパスを `NEUTTS_MINI_PROMPT_WAV` に、書き起こしを `NEUTTS_MINI_PROMPT_TEXT` に指定して起動します。上流の推奨は5〜8秒、上限は20秒です。公開 URL を知っている人は登録した声を使えるため、公開が不要なら `EXPOSE_PUBLIC_URL=False` にしてください。
+
+Linux x86-64（AVX2）で Python 3.12、`neutts[watermark]` 2.0.1、CPU 版 PyTorch / torchaudio 2.10.0 を使います。日本語辞書（約107 MB）は起動時に用意し、音声エンコーダーはクローンを設定した場合だけ取得します。上流のオプションである Perth 透かしを有効にしています。出力は24 kHz モノラル WAV、`speed=1.0` 固定です。生成音声が30秒を超えると末尾が切れることがあるので、長文は分けてください。
+
+公式の[NeuTTS Open License 1.1](https://github.com/neuphonic/neutts/blob/508ae30ef672c0c523365d1671fbbd29851ada4d/LICENSE) はコードと重みに適用されます。非商用・研究目的で利用できます。商用利用には生成音声の利用も含まれ、支配関係にある企業を含む事業体の年商が100万米ドル未満なら利用でき、超える場合は別契約が必要です。ちょうど100万米ドルの場合は第1条と第5条の表現が異なるため、Neuphonic に確認してください。公開条文にはホスティング固有の禁止や生成音声への一律の出典表示義務は見当たりません。商用サービスにも売上条件が適用されます。再配布時は第4条に従い、ライセンスを同梱し、変更したファイルにその旨を記し、該当する権利表示と NOTICE を残してください。アクセス制限のあるモデル同梱の LICENSE との一致は未確認です。利用前にモデルページでも条件を確認してください。
+
+[第三者のライセンス](https://github.com/neuphonic/neutts/blob/508ae30ef672c0c523365d1671fbbd29851ada4d/THIRD_PARTY_NOTICES.md) も確認してください。音声エンコーダーは Apache-2.0、日本語辞書は BSD-3-Clause、内蔵音声のうち Google FLEURS の20件は CC BY 4.0（元の FLoRes テキストは CC BY-SA 4.0）、Common Voice の `amelia` と `oscar` は CC0 1.0 です。
 
 ### NeuTTS
 
@@ -2054,6 +2309,70 @@ GPU 必須: int4 パスは Triton カーネルを使用するため、Linux + CU
 
 [ecyht2/tiny-tts](https://github.com/ecyht2/tiny-tts) を使った超軽量の英語 TTS です。モデルはわずか 1.6M パラメータ（約 3.4MB）で、GPU 不要・CPU のみで 53 倍速のリアルタイム合成が可能です。音声は 44.1kHz で出力されます。voice の切り替え機能はありません。ライセンス: Apache 2.0。
 
+### awa-tts
+
+[awa-tts](https://github.com/sizumita/awa-tts/blob/af1a0b2173c25994cdaa5096a0d455ed5d60714e/README.md) は CPU で日本語を読み上げます。インストーラーは固定したコミットから `awa-g2p`（単体動作版）と `awa-tts` だけをビルドし、同じコミットでは実行ファイルを再利用します。最初に Clang、次に C++20 と `-Oz` に対応した g++ を試します。必要に応じて Colab に Clang とビルド用のツールを導入します。
+
+- `AWA_TTS_VOICE_MODEL` で `awa-voice-2kb`（既定）と `awa-voice-2kb-s1` を選べます。`voice` は省略するか `default` を指定してください。ボイスクローンには対応していません。出力は24 kHz モノラル WAV、`speed=1.0` 固定です。
+- `AWA_TTS_G2P_MODEL` で漢字の読みとアクセントを推定するモデルを選びます。`5kb`（既定）は1,050字、`6kb` は1,200字の漢字に対応します。公式 README によると、未知の文での精度はそれぞれ90.65%と92.00%です。評価基準の記載はありません。
+- [読みの変換処理](https://github.com/sizumita/awa-tts/blob/af1a0b2173c25994cdaa5096a0d455ed5d60714e/src/awa_g2p.cpp)は半角・全角の英数字に対応します。英字はカタカナに変換し、先頭が0の複数桁の数字や13桁以上の数字は一桁ずつ読みます。空白や改行だけでは間が入らないことがあるため、区切りには句読点を使ってください。読み飛ばされる漢字は、かなで入力してください。
+- [音声合成処理](https://github.com/sizumita/awa-tts/blob/af1a0b2173c25994cdaa5096a0d455ed5d60714e/src/awa_tts.cpp)は文全体の音声をメモリに保持します。この API ではメモリ使用量を抑えるため、1回の入力を500文字までとしています。英字の変換には128バイトの作業領域を使い、長い単語の末尾が切れることがあるため、半角・全角の英字は連続127文字までです。上限を超えた場合や、NUL 文字を含む場合、読みを取得できない場合は HTTP 400 を返します。
+
+コードと同梱モデルのライセンスは [Apache-2.0](https://github.com/sizumita/awa-tts/blob/af1a0b2173c25994cdaa5096a0d455ed5d60714e/LICENSE) です。公式 README では kome-tts と chibi-tts に着想を得たと説明しています。学習に使った音声は明記されていません。
+
+Colab の CPU ランタイム（GPU なし、g++ 13.3 でビルド）で、公開 `trycloudflare` URL 経由で確認しました。音声モデルと読みのモデルの全4通りで 24 kHz WAV が返りました。初回起動はビルドを含めて約17秒でした。ランタイム内での合成時間は音声1秒あたり約0.02秒ですが、応答時間の大半はトンネル経由の転送にかかります。約10秒の音声で約4.5秒、500文字の入力で34〜47秒でした。`clone`、1.0 以外の速度、WAV 以外の形式、文字数の超過は HTTP 400 を返しました。
+
+音声の聞き取りやすさには限界があります。Whisper large-v3-turbo の書き起こしは、短いあいさつでは入力と一致し、日時を含む文でもほぼ一致しました。それ以外のテスト文では、かなだけの文も含めてすべてに聞き違いがありました。「Google Colab」も正しく書き起こされませんでした。
+
+### chibi-tts
+
+[chibi-tts](https://github.com/simulacra-inc/chibi-tts) は CPU で動く日本語の音声合成モデルです。chibi-yomi が読みとアクセントを決め、24 kHz のモノラル WAV（16 ビット PCM）で音声を返します。
+
+起動時に `CHIBI_TTS_MODEL`（`--chibi-tts-model`）でモデルを選びます。最初は表の一番上のモデルを使います。リクエストで `voice` を省略するか `default` を指定すると、`CHIBI_TTS_DEFAULT_VOICE`（`--chibi-tts-default-voice`）の設定を使います。この設定も `default` なら、表の右端の話者が読み上げます。
+
+| モデル | 指定できる voice | 初期設定の話者 |
+|---|---|---|
+| `simulacra-inc/chibi-tts` | `yamato`, `mio` | `yamato` |
+| `tlano/chibi-tts-torano` | `torano` | `torano` |
+| `pipolll/chibi-tts-shitora` | `yamato`, `mio`, `shitora` | `shitora` |
+| `AILogDev/chibi-tts-ailog` | `あいろぐ` | `あいろぐ` |
+
+`speed` は 0.25〜4.0 の範囲で指定できます。音声クローンには対応していません。`clone` や選択中のモデルにない話者をリクエストすると HTTP 400 を返します。
+
+基本モデルの学習には Irodori-TTS v4.1-Small の合成音声を使っています。Irodori-TTS の公式実装は出力に SilentCipher の透かしを入れます。今回使う chibi-tts の推論コードには、透かしを追加する処理は見当たりませんでした。
+
+Colab の L4 環境（CPU で実行）で、公開 `trycloudflare` URL 経由で確認しました。4つのモデルすべてで 24 kHz WAV が返りました。`chibi-tts-shitora` の `mio` 以外は、全話者を試しています。初回起動は約34秒、5〜6秒の音声の生成は2〜4秒でした。Whisper large-v3-turbo の書き起こしは、同音異字を除いて入力文と一致しました。`clone`、空の `voice`、範囲外の `speed`、`mp3` は HTTP 400 を返しました。
+
+### kome-tts
+
+[kome-tts](https://github.com/satoru-net/kome-tts/blob/244108d8cb5993b39b908f722d8a200032b3c92a/README.md) は、日本語の音声合成エンジンの試作版です。Colab では OS の辞書に依存しない[辞書内蔵版](https://github.com/satoru-net/kome-tts/blob/244108d8cb5993b39b908f722d8a200032b3c92a/standalone/README.md)を使い、mame-yomi が漢字の読みとアクセントを決めます。Node.js 20.12 以降と WebAssembly SIMD が必要です。CPU で合成し、24 kHz のモノラル WAV（16 ビット PCM）を返します。
+
+話者は mio ひとりです。`voice` で音響モデルのサイズを選びます。辞書内蔵版に付属する最小モデルに加え、同じリポジトリの残り2サイズも使えます。
+
+- `mio`（58.9 KB、初期設定）
+- `mio-30k`（30.4 KB）
+- `mio-min`（15.8 KB）
+
+`voice` を省略するか `default` を指定すると、`KOME_TTS_DEFAULT_VOICE`（`--kome-tts-default-voice`）の設定を使います。`speed` は 0.25〜4.0 の範囲で指定できます。音声クローンには対応していません。
+
+開発元によると、辞書内蔵版の評価結果は JSUT 1,000 文で読みの文正解率が 79.6%、アクセント一致率が 80.8% です。開発元が動作を確認したのは macOS の Node.js 26 と Chrome です。
+
+Colab の L4 環境（CPU で実行、Linux、Node.js 22）で、公開 `trycloudflare` URL 経由で確認しました。3サイズすべてと `speed=1.5` で 24 kHz WAV が返りました。起動は約14秒、約6秒の音声の生成は3秒前後でした。Whisper large-v3-turbo の書き起こしは、同音異字を除いて入力文と一致しました。Node.js のワーカーを強制終了しても、次のリクエストで復旧しました。`clone` は HTTP 400 を返しました。
+
+### mame-tts
+
+[mame-tts](https://github.com/shunmoridev/mame-tts/blob/f44c29d238e4d8ee122990a276c34e3d9fbbbfb8/README.md) は日本語と英語に対応した音声合成エンジンです。chibi-tts から派生した非公式の音響モデルを使います。Node.js 20.12 以降の CPU 環境で動き、24 kHz のモノラル WAV（16 ビット PCM）を返します。
+
+言語は文ごとに判定します。英語だけの文は英語で発音し、日本語の文に含まれる英単語はカタカナで読みます。
+
+`voice` には `yamato`、`mio`、`heart`、`michael` を指定できます。`heart` と `michael` は、Kokoro-82M の `af_heart` と `am_michael` で合成した英語音声に由来します。この2話者も日本語を読めますが、[学習データ](https://github.com/shunmoridev/mame-tts/blob/f44c29d238e4d8ee122990a276c34e3d9fbbbfb8/docs/DATA.md)に日本語音声は含まれていません。
+
+`voice` を省略するか `default` を指定すると、`MAME_TTS_DEFAULT_VOICE`（`--mame-tts-default-voice`、初期値は `yamato`）の設定を使います。`speed` は 0.25〜4.0 の範囲で指定できます。音声クローンには対応していません。
+
+開発元は JSUT コーパスの 1,000 文で日本語の読みを評価しました。長音の表記をそろえてから比較した結果、mame-yomi の読みが文全体で正解と一致した割合は 79.6% でした。
+
+Colab の L4 環境（CPU で実行、Node.js 22）で、公開 `trycloudflare` URL 経由で確認しました。4話者とも日本語と英語で 24 kHz WAV が返りました。起動は約13秒、4〜6秒の音声の生成は2〜3秒でした。Whisper large-v3-turbo の書き起こしは、日本語では同音異字を除いて入力文と一致しました。英語では、3話者で文末の「Colab」だけが別の語になりました。`clone` は HTTP 400 を返しました。
+
 ### tiny-voca
 
 [tiny-voca](https://huggingface.co/n4ze3m/tiny-voca) は、450万パラメータの米国英語向けモデルです。公式の PyTorch CPU 推論と、テキストを音素に変換する dizione を使います。長い入力は文ごとに分けて合成し、24 kHz のモノラル PCM WAV を返します。
@@ -2067,6 +2386,18 @@ Colab では初回起動に約22秒かかりました。実行には CPU を使�
 [KittenML/KittenTTS](https://github.com/KittenML/KittenTTS) v0.8 は、ONNX Runtime により完全に CPU で動く軽量な英語 TTS です。選択できる公式チェックポイントは 15M〜80M パラメータ（約 25〜80MB）で、`HF_TOKEN` は不要、24kHz WAV を出力します。KittenTTS は API が変更される可能性のある Developer preview のため、本ラッパーは上流 v0.8.1 wheel に固定しています。
 
 OpenAI 互換の `voice` パラメータでは、内蔵 8 プリセット（`Bella`, `Jasper`, `Luna`, `Bruno`, `Rosie`, `Hugo`, `Kiki`, `Leo`）を選択できます。`default` は `--kitten-tts-default-voice`（既定 `Jasper`）へ割り当てられ、`speed` は上流の合成速度へ渡されます。既定チェックポイントは `KittenML/kitten-tts-mini-0.8` で、Micro、Nano FP32、Nano INT8 も選べます。上流は INT8 チェックポイントについて一部利用者から問題が報告されている旨を注記しています。対応言語は英語のみ。コードと選択可能な公式 v0.8 重みはすべて Apache 2.0 です。
+
+### KittenTTS-2-Mini
+
+[KittenTTS-2-Mini](https://huggingface.co/KittenML/kitten-tts-2-mini/blob/8e89ae2a718ee4bb893c67d67657e520e6112faf/README.md) は CPU で動く8,200万パラメータのモデルで、16言語に対応しています。日本語の話者は `Yuki`（既定）、`Sakura`、`Haruka`、`Aoi`、`Haruto` の5人です。Mini で使えるのは内蔵話者のみです。17億パラメータの KittenTTS-2 とは実行環境と設定を分けています。
+
+- `KITTEN_TTS2_MINI_WEIGHTS` で `int8`（既定）と `int4` を選べます。公式の記載では ONNX ファイルのサイズはそれぞれ82.7 MB と47.5 MB です。話者データや依存パッケージは別途必要です。どちらも CPU 版 ONNX Runtime で合成します。英語の発音処理用に CPU 版 PyTorch を導入し、日本語の読みには `kittenml[ja]` 0.9.9 の依存パッケージである Misaki と UniDic Lite を使います。
+- `voice` を省略するか `default` にすると、`KITTEN_TTS2_MINI_DEFAULT_VOICE` を使います。[話者と言語の組み合わせ](https://huggingface.co/KittenML/kitten-tts-2-mini/blob/8e89ae2a718ee4bb893c67d67657e520e6112faf/config.json)は118通りです。`GET /v1/voices` は同名の話者をまとめ、73種類の名前とそれぞれの対応言語を返します。通常は話者名で言語が決まります。例えば複数の言語を話せる `Eleanor` は、`language` に `de` を指定するとドイツ語、省略すると英語で読み上げます。
+- 出力は24 kHz モノラル WAV です。この API では `speed` を0.5〜2.0の範囲で指定できます。`clone`、参照音声、話者が対応していない言語を指定すると HTTP 400 を返します。
+
+[コード](https://github.com/KittenML/KittenTTS/blob/7dbd28f8d5183a2c1657675977813c91fb6d2c0c/LICENSE)と[重み・話者データ・同梱の発音変換用ファイル](https://huggingface.co/KittenML/kitten-tts-2-mini/blob/8e89ae2a718ee4bb893c67d67657e520e6112faf/README.md#license)のライセンスは Apache-2.0 です。
+
+Colab の L4 環境（CPU で実行）で、公開 `trycloudflare` URL 経由で確認しました。`int8` は日本語の5話者すべて、`int4` は `Yuki` と `Haruto`、英語は両方とも `Eleanor` で試しました。初回起動は約99秒でした。約4秒の日本語音声の生成は3〜5秒、最初の英語リクエストは約17秒かかりました。`speed=1.0` で日本語だけの文を読ませると、Whisper large-v3-turbo の書き起こしは同音異字を除いて入力文と一致しました。日本語文中の「Google Colab」は正しく聞き取れず、`speed=1.5` では一部の単語が別の語になりました。ほかの言語は未検証です。
 
 ### KittenTTS-2
 
@@ -2089,6 +2420,20 @@ Colab の L4 で、trycloudflare の URL 経由で動作を確認しました。
 このエンジンは **人間の音声ではなく、言葉としては聞き取れない電子音声** です。OpenAI API の `voice` には、5話者（`default`, `chirpy`, `deep`, `robotic`, `songful`）と7感情（`neutral`, `joy`, `sad`, `angry`, `surprise`, `calm`, `fear`）を `speaker:emotion` 形式で指定します（例: `chirpy:joy`）。同じテキストと設定からは毎回同じ音が生成されます。
 
 上流の Node.js サーバーが `/v1/audio/speech` を実装済みで、本プロジェクトでは共通ランチャー用のルートと `/v1/voices` を薄い互換ラッパーで追加します。WAVと44.1kHz・モノラル・16bitのraw PCMに対応します。ライセンスはMITで、モデル重みはありません。
+
+### Serifu-TTS
+
+[Serifu-TTS](https://huggingface.co/erlidev/serifu-tts/blob/543ccd5c647bf3d3bd1caba38d334b9536131ab6/README.md) は日本語専用の音声合成モデルです。CPU 版 ONNX Runtime で動作し、GPU は不要です。`SERIFU_TTS_DEFAULT_VOICE` で `Shiori`（栞、既定）、`Nagi`（凪）、`Koharu`（小春）、`Rin`（凛）、`Toya`（冬弥）、`Gen`（玄）から選べます。`voice` を省略するか `default` にすると、この設定を使います。
+
+- `SERIFU_TTS_SEED` には0以上の整数を指定します（既定は0）。この API では `speed` を0.5〜2.0の範囲で指定できます。出力は24 kHz モノラル WAV です。ボイスクローンと感情指定には対応していません。
+- [公式の参照コード](https://huggingface.co/erlidev/serifu-tts/blob/543ccd5c647bf3d3bd1caba38d334b9536131ab6/reference/serifu_voice.py) には単語の読みとアクセントを指定できる Python メソッド `word()` があります。この API は `sentence()` と `say()` を使い、文の読みとアクセントを自動で推定します。公式の説明では、未知の漢字や英字の読みを誤ったり、低い声で音がかすれたりすることがあります。「Colab」のように辞書にない英単語を含む文は、該当する語を示して HTTP 400 を返します。その語をカナで書いてください。空白と改行は上流のコードではエラーになるため、この API では読点に置き換えて読みます。
+- 読みとアクセントの推定には **`haqumei==0.12.4`** が必要です。インストーラーでは Python 3.12、NumPy 2.3.5、ONNX Runtime 1.24.4、huggingface-hub 1.7.2 を使います。
+
+Serifu TTS by erlidev, https://huggingface.co/erlidev/serifu-tts, CC BY-SA 4.0
+
+インストーラーは上流のファイルを改変せずに取得します。[公式ライセンス](https://huggingface.co/erlidev/serifu-tts/blob/543ccd5c647bf3d3bd1caba38d334b9536131ab6/LICENSE)によると、参照コードや重みを含む上流リポジトリの全ファイルに、`models/decoder.onnx` を除き [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ja) が適用されます。商用利用も可能です。出典と変更点を明示し、改変版を共有する場合は同じライセンスを適用してください。Aratako のデコーダーは MIT です。複製物や実質的な部分には著作権表示と許諾文を含めてください。生成音声すべてに出典表示や同一ライセンスでの共有が必要かどうかは、公式ライセンスとモデルカードに明記されていません。
+
+Colab の L4 環境（CPU で実行）で、公開 `trycloudflare` URL 経由で確認しました。6話者すべてと `speed=1.5` で 24 kHz WAV が返りました。初回起動は約35秒、5〜6秒の音声の生成は2〜4秒でした。日付、時刻、小数、「GoogleのAPI」を含む文でも、Whisper large-v3-turbo の書き起こしは同音異字を除いて入力文と一致しました。`clone`、`emotion` の指定、未知の話者は HTTP 400 を返しました。
 
 ### Supertonic
 
@@ -2230,6 +2575,19 @@ Colab L4 では初回起動に約71秒かかり、稼働中の VRAM 使用量は
 ### Kyutai-TTS
 
 [kyutai-labs/delayed-streams-modeling](https://github.com/kyutai-labs/delayed-streams-modeling) を使った Kyutai Labs の英語 / フランス語 TTS です。Delayed Streams Modeling (DSM) フレームワーク上に実装されており、ストリーミング推論に対応しています。デフォルトモデルは `kyutai/tts-1.6b-en_fr`（1.6B パラメータ、英語 + フランス語）。voice は別の Hugging Face リポ（デフォルト `kyutai/tts-voices`）から読み込まれ、`default` voice では `KYUTAI_VOICE`（デフォルト `expresso/ex03-ex01_happy_001_channel1_334s.wav`）が参照されます。`--kyutai-prompt-wav`（ローカルの `.wav` または事前計算済みの `.safetensors` voice cache）を指定すると `clone` voice が有効になります。任意の voice repo 内パスを `voice` パラメータに直接指定することも可能です。GPU 推奨（CUDA、VRAM ~6GB）。日本語は **非対応**。ライセンス: コードは MIT (Python) / Apache 2.0 (Rust)、モデル重みは CC-BY-4.0。
+
+### Pokka
+
+[Pokka](https://huggingface.co/bgub/pokka/blob/b446ce463298e0b45565b8885c6ab5d74b5e141e/README.md) は CPU で動作し、25言語・40話者に対応しています。`POKKA_VARIANT` で `pokka`（既定）と `mini`（15言語・30話者）を選べます。日本語はどちらも `ja`（男性・既定）と `ja-f`（女性）を使えます。
+
+- 言語は `POKKA_LANGUAGE` で選びます。リクエストごとに `language` で変更できます。[言語一覧](https://huggingface.co/bgub/pokka/blob/b446ce463298e0b45565b8885c6ab5d74b5e141e/docs/languages.md) で各モデルの対応を確認してください。言語と話者の選択肢の末尾10件（`tr` から `bn` まで）は通常版専用です。
+- `voice` を省略するか `default` にすると、`POKKA_DEFAULT_VOICE` を使います。この設定も `default` なら、指定した言語の既定話者を選びます。`GET /v1/voices` で使用中のモデルの話者、音声の出典、ライセンスを確認できます。
+- `clone` を使う場合は、使用許可のある明瞭な録音（3〜5秒）のローカルパスを起動時に `POKKA_PROMPT_WAV` に指定します。書き起こしは不要です。公開 URL を知っている人は登録した声を使えるため、公開が不要なら `EXPOSE_PUBLIC_URL=False` にしてください。
+- 出力は24 kHz モノラル WAV、`speed=1.0` 固定です。Python 3.12 と `pokka-tts[cjk]` 1.0.8 を使い、Rust の CPU バックエンドで合成します。[日本語の読み](https://github.com/bgub/pokka/blob/6a4f6f812abaf599062b551a53387ab70b23e760/pokka/frontend/cjk.py) には Open JTalk のフルコンテキストラベルを使い、音素を取得できない場合はカナ読みに切り替えます。[mecab-naist-jdic を基にした独自辞書](https://github.com/tsukumijima/pyopenjtalk-plus/tree/a55a62281b9e091cc3f7754747c5be36ef882040/pyopenjtalk/dictionary) は `pyopenjtalk-plus` 0.4.1.post11 の wheel に含まれています。
+
+[コード](https://github.com/bgub/pokka/blob/6a4f6f812abaf599062b551a53387ab70b23e760/LICENSE)と[重み](https://huggingface.co/bgub/pokka/blob/b446ce463298e0b45565b8885c6ab5d74b5e141e/LICENSE)は Apache-2.0、[Kyutai Mimi](https://huggingface.co/kyutai/mimi) は CC-BY-4.0 です。内蔵話者には CC0-1.0、CC-BY-4.0、Apache-2.0 のいずれかが適用されます。商用利用や再配布の際は[話者別の条件とクレジット](https://huggingface.co/bgub/pokka/blob/b446ce463298e0b45565b8885c6ab5d74b5e141e/docs/voice-attribution.md)を確認し、必要な著作権表示や出典を残してください。日本語の `ja` は Google FLEURS-R（話者1615）、`ja-f` は Lami の Lux Japanese Speech Corpus が出典で、どちらも CC-BY-4.0 です。
+
+Colab の L4 環境（CPU で実行）で、公開 `trycloudflare` URL 経由で確認しました。通常版と Mini の両方で、`ja`、`ja-f`、英語の既定話者、`clone` から 24 kHz WAV が返りました。通常版の起動は約28秒、5〜6秒の音声の生成は3〜5秒でした。Whisper large-v3-turbo の書き起こしは、同音異字を除いて入力文と一致しました。`voice` へのファイルパスの指定、1.0 以外の `speed`、Mini が対応していない言語は HTTP 400 を返しました。日本語と英語以外は未検証です。
 
 ### Pocket-TTS
 
@@ -2589,6 +2947,18 @@ Colab L4 では NeMo と `pyopenjtalk` のインストールを含め、初回�
 
 NeMo Speech のコードは Apache 2.0 です。Magpie-TTS と NanoCodec の重みは、各ライセンスの条件に従って商用利用できます。重みを再配布する場合は、該当するライセンスと NVIDIA の帰属表示が必要です。 [Magpie-TTS のライセンス](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/) [NanoCodec のライセンス](https://developer.download.nvidia.com/licenses/nvidia-open-model-license-agreement-june-2024.pdf)
 
+### Ming-3.0-TTS
+
+[Ming-3.0-TTS](https://github.com/inclusionAI/Ming-3.0-tts/blob/c88c023ea6ccc08fd1e7a1d289cb6246c21deff1/README.md) は inclusionAI の [0.5B モデル](https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B/blob/ffd36ab5764c39c7e5565dfed66a3aeeced58ab9/README.md)を使い、7言語の音声を 44.1 kHz のモノラル WAV（16 ビット PCM）で返します。BF16 に対応した CUDA GPU が必要です。`speed` は 1.0 固定です。
+
+日本語の初期設定は `MING3_TTS_LANGUAGE_ID="ja"` です。リクエストごとに `language_id` で変更できます。日本語（`ja`）、韓国語（`ko`）、ドイツ語（`de`）、フランス語（`fr`）、スペイン語（`es`）には `MULTILINGUAL`、中国語（`zh`）と英語（`en`）には `TTS` を使います。`TEST_TEXT` も選んだ言語に合わせてください。
+
+`voice="default"` は参照音声を使いません。`voice="clone"` を使うには、起動前に Colab 上の WAV のパスを `MING3_TTS_PROMPT_WAV` に、書き起こしを `MING3_TTS_PROMPT_TEXT` に指定します。両方とも未設定で `clone` をリクエストすると HTTP 400 を返します。`voice` を省略すると `MING3_TTS_DEFAULT_VOICE`（初期値は `default`）の設定を使います。
+
+専用の Python 3.11 環境に PyTorch と torchaudio 2.6.0（CUDA 12.4）、Transformers 4.46.3 をインストールします。FlashAttention の追加パッケージは使わず、PyTorch の SDPA を使います。pynini によるテキスト正規化は無効です。数字や単位の読みを指定したい場合は、読み方を文字で入力してください。
+
+Colab の L4 で、公開 `trycloudflare` URL 経由で確認しました。VRAM 使用量は約 3.2 GiB、起動は約80秒でした。日本語と英語は、`default` と `clone` のどちらでも 44.1 kHz WAV が返りました。生成には音声1秒あたり約3秒かかりました。短い文では、Whisper large-v3-turbo の書き起こしが同音異字を除いて入力文と一致しました。参照音声なしで文語調の長文を読ませると、数か所の読み間違いがありました。韓国語、ドイツ語、フランス語、スペイン語、中国語は未検証です。
+
 ### Ming-omni-TTS
 
 inclusionAI の [Ming-omni-tts](https://github.com/inclusionAI/Ming-omni-tts) の **16.8B-A3B** チェックポイントです。Mixture-of-Experts の音声言語モデル（active ~3B パラメータ）で、独自の 12.5 Hz 連続トークナイザ + DiT（diffusion-transformer）音響ヘッド（44.1 kHz codec）で構成されます。zero-shot voice cloning、自然言語による voice design、感情・方言・話速の制御、さらに BGM 付き音声生成や TTA まで対応し、中国語（広東語含む）と英語に強みがあります。デフォルトモデル: `inclusionAI/Ming-omni-tts-16.8B-A3B`。
@@ -2750,6 +3120,24 @@ Colab T4 で確認済み: エンジン・`/v1` エンドポイント・trycloudf
 
 ライセンス: speech.cpp のコードは MIT。Qwen3-TTS の重み（と `sakasegawa/*-GGUF` の変換版）は Apache-2.0。Irodori-TTS v4.1-Small / Small-MF の重みと、GGUF に含まれる Semantic-DACVAE-Japanese-32dim コーデックは MIT です（コーデックは Meta の Apache-2.0 の `facebook/dacvae-watermarked` から派生）。
 
+### Drama-3-Japanese-v2
+
+[Drama-3-Japanese-v2](https://huggingface.co/Aratako/Drama-3-Japanese-v2/blob/32612a380cceede02ef940b89c48e32336ac5d40/README.md) は Fish Audio Drama 3 を日本語向けに追加学習したモデルです。[GGUF 版](https://huggingface.co/StudioYebisu-ship-it/Drama-3-Japanese-v2-speech-cpp-gguf/blob/98e5763128de015487fe2fffe2df8c531bae6a31/README.md)を使い、初回に speech.cpp v0.20.2 と ggml v0.27.0 に配布元のパッチを当てて CUDA でビルドします。モデルとパッチは SHA256SUMS.txt で照合します。ビルド条件が同じなら次回も実行ファイルを使えます。
+
+**Built with Fish Audio**。公開 URL は自分だけで使い、他人に共有しないでください。第三者が自分の文章や音声を送って合成できるサービスの提供には、有償・無償を問わず Fish Audio との別途書面契約が必要です。
+
+`DRAMA3_V2_MODEL` の初期値は `PRQ2_G16`（14.31 GB）です。配布元の測定では VRAM 使用量は 16.05 GiB でした。`PRQ3_G16`（18.33 GB）は 20.40 GiB で、L4 では空きメモリに余裕がありません。
+
+- `voice="default"` は参照音声を使いません。`voice_caption` で声質を、`style_caption` で話し方を指定します。たとえば `[voice: 低く柔らかい声][style: ゆっくり丁寧に]おはようございます。` のように本文の先頭にも書けます。キャプションの中に角括弧や改行は使えません。v1 の日本語タグは使えません。
+- `voice="clone"` には、起動時に Colab 上の WAV のパスを `DRAMA3_V2_PROMPT_WAV` に、書き起こしを `DRAMA3_V2_PROMPT_TEXT` に指定します。話し方は指定できますが、声質のキャプションとは併用できません。リクエストに音声データやパスは指定できません。
+- `voice` を省略すると `DRAMA3_V2_DEFAULT_VOICE`（初期値は `default`）を使います。キャプションの初期値は `DRAMA3_V2_VOICE_CAPTION` と `DRAMA3_V2_STYLE_CAPTION` です。リクエストで空文字を指定すると、その項目の初期値を解除できます。
+
+出力は WAV のみで、`speed` は 1.0 固定です。初期設定は `temperature=0.7`、`top_p=0.7`、`top_k=30` です。生成が止まらない場合に備え、`DRAMA3_V2_MAX_SECONDS` でチャンクごとの上限を設定します（初期値 30 秒、1〜90 秒）。長文の音声全体はこの秒数を超えることがあります。入力はキャプション込みで 500 文字までです。超えると HTTP 400 を返すので、文を分けて送ってください。
+
+[利用条件](https://huggingface.co/StudioYebisu-ship-it/Drama-3-Japanese-v2-speech-cpp-gguf/blob/98e5763128de015487fe2fffe2df8c531bae6a31/LICENSE)では、研究・非商用利用に加え、関連会社を含む年間総売上が 50 万米ドル未満の場合に条件付きで商用利用を認めています。本人の同意などの権限を得ずに声を模倣したり、人を欺くためになりすましたり、出力を他の音声生成モデルの学習に使ったりしないでください。
+
+Colab の L4 と `PRQ2_G16` で、公開 `trycloudflare` URL 経由で確認しました。初回起動はダウンロードと CUDA ビルドを含めて約12分、VRAM 使用量は約 15.7 GiB でした。参照なし、声質と話し方のキャプション、`clone`、複数文の長文で 44.1 kHz WAV が返りました。生成には音声1秒あたり約1.5秒かかりました。Whisper large-v3-turbo の書き起こしは、同音異字を除いて入力文と一致しました。`clone` と声質キャプションの併用、リクエストでの参照音声の指定、500文字を超える入力は HTTP 400 を返しました。`PRQ3_G16` は未検証です。
+
 ### drama3-small
 
 [pentacoxian-dev/drama3-small-GGUF](https://huggingface.co/pentacoxian-dev/drama3-small-GGUF) は、[Fish Audio Drama 3](https://huggingface.co/fishaudio/drama-3) を小さくした派生モデルで、日本語と英語を話せます(英語の技術用語が混ざる日本語にも対応)。35B-A3B の MoE バックボーンは、大半の層で 256 個のエキスパートのうち 100 個だけを残し、エキスパートを IQ3_XXS に量子化しています。出力ヘッドも音声トークンだけに絞っていて、GGUF 1ファイルで約 10.5GB です。Fish Audio の公式リリースではなく、Fish Audio が支援・推奨しているものでもありません。Built with Fish Audio.
@@ -2819,17 +3207,26 @@ Colab T4 で確認済み: エンジン・`/v1` エンドポイント・trycloudf
 | Irodori-TTS-v5-PDD | MIT (Aratako/Irodori-TTS) | MIT (`dena-ai/Irodori-TTS-v5-Small-PDD-4step`、`dena-ai/Irodori-TTS-v5-Small-PDD-2step`。蒸留 decoder `dena-ai/Semantic-DACVAE-Japanese-32dim-Distilled-Decoder` も MIT で、元になった `facebook/dacvae-watermarked` の Apache-2.0 全文を同梱。コーデック `Aratako/Semantic-DACVAE-Japanese-32dim` は MIT) | OK | DeNA が MIT の v5-Small から蒸留。モデルカードで同意のない声の模倣・ディープフェイク・誤情報を禁止。SilentCipher ウォーターマークを維持 |
 | Piper | GPL-3.0 | MIT | 要注意 | デフォルト音声 `en_US-lessac-medium` の学習データ（Blizzard 2013）は研究目的限定・商用利用不可 |
 | Piper-Plus | MIT | MIT | OK | |
+| LongTail-TTS | [MIT](https://github.com/SakanaAI/longtail-tts/blob/e64d128e071ade6980b260755713e7fcbeebb3e9/LICENSE) (Sakana AI), [Apache 2.0](https://github.com/QwenLM/Qwen3-TTS/blob/022e286b98fbec7e1e916cb940cdf532cd9f488e/LICENSE) (qwen-tts) | [Sakana AI LongTail-TTS Non-Commercial License v1.0](https://huggingface.co/SakanaAI/longtail-tts/blob/3b3882787e4ca1bf8ee3d2768d42c7f34fcd37b2/LICENSE) | 不可 | 話者データ・派生モデル・出力も非商用限定。無料でも第三者への推論提供は禁止。公開 URL は共有しないでください。出力の共有時には LongTail-TTS by Sakana AI のクレジットと AI 合成音声の表示が必要です。 |
 | Qwen3-TTS | Apache 2.0 | Apache 2.0 | OK | |
+| VoXtream3 | MIT | CC-BY-NC-4.0 | 不可 | 日本語の参照音声は CC BY 4.0。eSpeak NG は GPL-3.0-or-later |
 | VoxCPM2 | Apache 2.0 | Apache 2.0 | OK | |
 | MOSS-TTS-Nano | Apache 2.0 | Apache 2.0 | OK | 100M パラメータ、CPU 動作可 |
 | MOSS-TTS-v1.5 | Apache 2.0 | Apache 2.0 | OK | 8B パラメータ、**A100 必須**（ロード時 ~22GB + 音声トークナイザー。L4 22GB は不足）。31言語（日本語含む）。ゼロショット voice cloning |
 | MOSS-TTS-Local-v1.5 | Apache 2.0 | Apache 2.0 | OK | ~4B MossTTSLocal パラメータ、L4 で動作確認（~12.4GB。8B 版は L4 で OOM）。48kHz ステレオ。31言語（日本語含む）。ゼロショット voice cloning |
+| NeuTTS-Mini-1 | NeuTTS Open License 1.1 | NeuTTS Open License 1.1 | 条件付き | 年商100万米ドル以上は要確認。生成音声も対象。Perth 透かし付き |
 | NeuTTS | Apache 2.0 | Apache 2.0 (Air) / NeuTTS Open License 1.0 (Nano) | OK (Air) / 規約要確認 (Nano) | ボイスクローン。英 / 西 / 独 / 仏 |
 | TinyTTS | Apache 2.0 | Apache 2.0 | OK | |
+| awa-tts | Apache-2.0 | Apache-2.0 | OK | 日本語専用。学習に使った音声は記載なし |
+| chibi-tts | Apache 2.0 ([chibi-tts](https://github.com/simulacra-inc/chibi-tts/blob/3434ee5d6ce0ce844a524ae7e73387c321b34867/LICENSE), [chibi-yomi](https://github.com/simulacra-inc/chibi-yomi/blob/14a55e047fb4457ca527c20e04637280786b8268/LICENSE)) | Apache 2.0 ([chibi-yomi](https://huggingface.co/simulacra-inc/chibi-yomi/blob/d76d99c3c193db5bdd3086cb1723e80fb70749fd/README.md), [chibi-tts](https://huggingface.co/simulacra-inc/chibi-tts/blob/f1d97065f3bd87586e2af41aef24e9acc8569c95/README.md), [torano](https://huggingface.co/tlano/chibi-tts-torano/blob/1e79e7cfd78126bb22f2d6375e65f4ef5cbd86d0/README.md), [shitora](https://huggingface.co/pipolll/chibi-tts-shitora/blob/9a7f2e890ed236de2a832d7aa3c6ae389b14da1e/README.md), [ailog](https://huggingface.co/AILogDev/chibi-tts-ailog/blob/c40de7f23ed963e0195401d69d13c51a4cd90839/README.md)) | OK | 再配布時はライセンスを添付し、該当する NOTICE と帰属表示を残してください。 |
+| kome-tts | [Apache 2.0](https://github.com/satoru-net/kome-tts/blob/244108d8cb5993b39b908f722d8a200032b3c92a/LICENSE) | [Apache 2.0](https://github.com/satoru-net/kome-tts/blob/244108d8cb5993b39b908f722d8a200032b3c92a/NOTICE) | OK | 再配布時は [NOTICE](https://github.com/satoru-net/kome-tts/blob/244108d8cb5993b39b908f722d8a200032b3c92a/NOTICE) と mame-yomi の辞書に関する [IPADIC の表示](https://github.com/satoru-net/kome-tts/blob/244108d8cb5993b39b908f722d8a200032b3c92a/standalone/LICENSE-ipadic.txt) を残してください。 |
+| mame-tts | [Apache 2.0](https://github.com/shunmoridev/mame-tts/blob/f44c29d238e4d8ee122990a276c34e3d9fbbbfb8/LICENSE) | [Apache 2.0](https://huggingface.co/shunmoridev/mame-tts/blob/76044685f94f81dc08041c047a6a36e8b289ae2c/README.md) | OK | 再配布時は [NOTICE](https://github.com/shunmoridev/mame-tts/blob/f44c29d238e4d8ee122990a276c34e3d9fbbbfb8/NOTICE) と [LICENSES](https://github.com/shunmoridev/mame-tts/tree/f44c29d238e4d8ee122990a276c34e3d9fbbbfb8/LICENSES) 内の chibi-tts、IPADIC、CMUdict の表示を残してください。 |
 | tiny-voca | [Apache 2.0](https://github.com/n4ze3m/tiny-voca/blob/0eea2be213b53ec0b1949c169b80e611544718e1/LICENSE) | [Apache 2.0](https://huggingface.co/n4ze3m/tiny-voca/blob/1e73262226dbf4ef02e9df277e81aaa1db5ce16c/LICENSE) | OK | 音素化データを再配布する場合は、[CMUdict](https://huggingface.co/n4ze3m/tiny-voca/blob/1e73262226dbf4ef02e9df277e81aaa1db5ce16c/phonemizer/LICENSE.cmudict) と [homograph data](https://huggingface.co/n4ze3m/tiny-voca/blob/1e73262226dbf4ef02e9df277e81aaa1db5ce16c/phonemizer/LICENSE.homograph-data) のライセンス表記を保持。 |
 | KittenTTS | Apache 2.0 | Apache 2.0 | OK | 英語専用の CPU ONNX TTS。内蔵 8 voice。Developer preview のため v0.8.1 に固定 |
+| KittenTTS-2-Mini | Apache-2.0 | Apache-2.0 | OK | 内蔵話者・同梱 G2P も Apache-2.0。クローン非対応 |
 | KittenTTS-2 | Apache 2.0（`kittenml`） | Stellon Labs Community License（`KittenML/kitten-tts-2`）。`speaker/` は MIT、s3gen デコーダは MIT（`ResembleAI/chatterbox-turbo`） | 条件付き | 研究・非商用は無料。商用は Stellon Labs への登録が必要で、年商または累計調達額が100万ドルを超えると失効。ライセンス本文と通知文を添え、「Powered by KittenML」を表示する。出力を他モデルの学習に使うのは禁止 |
 | Sine-Wave-TTS | MIT | 対象外（モデル重みなし） | OK | 日本語の電子音声。言葉としては聞き取れない。CPUのみ。Kuromoji解析 |
+| Serifu-TTS | CC BY-SA 4.0 | CC BY-SA 4.0 (`models/decoder.onnx` MIT) | 条件付き | 出典・変更点を明示。改変版の共有は同条件。生成音声への一律の適用は明記なし |
 | Supertonic | MIT | OpenRAIL-M | OK | 31言語（日 / 韓 / 英含む）。CPU 動作（ONNX）。なりすまし・ディープフェイク等の use-based ethical restrictions あり |
 | Voxtral-TTS | — | CC BY-NC 4.0 | 不可 | vLLM + vllm-omni 経由。音声データセットのライセンス制約により非商用 |
 | Sarashina-TTS | — | Sarashina Model NonCommercial License | 不可 | 日本語 / 英語。ゼロショット音声クローン対応。出力には SilentCipher のウォーターマークが付与される（除去禁止） |
@@ -2843,6 +3240,7 @@ Colab T4 で確認済み: エンジン・`/v1` エンドポイント・trycloudf
 | OuteTTS (1B)   | Apache 2.0 | CC-BY-NC-SA-4.0 + Llama 3.2 Community License | 不可 | Llama-3.2 ベース。重みは非商用 |
 | Dia | Apache 2.0 | Apache 2.0 | OK | 英語のみ。`[S1]`/`[S2]` でマルチスピーカー対話 TTS |
 | Kyutai-TTS | MIT (Python) / Apache 2.0 (Rust) | CC-BY-4.0 | OK（要 attribution） | 英語 / 仏。DSM ベースのストリーミング TTS。GPU 推奨 |
+| Pokka | Apache-2.0 | Apache-2.0 | 条件付き | Kyutai Mimi は CC-BY-4.0。内蔵話者は個別の条件あり |
 | Pocket-TTS (model) | MIT | CC-BY-4.0 | OK（要 attribution） | 100M パラメータ、CPU のみ。英 / 仏 / 独 / 伊 / 葡 / 西 |
 | Pocket-TTS (voices) | — | voice ごとに異なる | 各 voice で要確認 | voice ライセンスは [kyutai/tts-voices](https://huggingface.co/kyutai/tts-voices) を参照。上流規約により非合意のなりすまし禁止 |
 | Phonon | [MIT](https://github.com/gradium-ai/xn-ptts/blob/v0.7.1/LICENSE-MIT) OR [Apache 2.0](https://github.com/gradium-ai/xn-ptts/blob/v0.7.1/LICENSE-APACHE) | [Apache 2.0](https://huggingface.co/gradium/phonon-31m-en/blob/8f7a37c94a4c58b04c8287300c53f11d2e208eae/LICENSE) | OK | Gradium 31M 英語版の Q8 重み、トークナイザー、同梱話者。 |
@@ -2876,7 +3274,9 @@ Colab T4 で確認済み: エンジン・`/v1` エンドポイント・trycloudf
 | LFM2.5-Audio-JP (audio encoder) | Apache 2.0 | — | OK | FastConformer encoder は NVIDIA NeMo 由来 |
 | LFM2.5-Audio-JP (audio codec / Mimi) | — | CC-BY 4.0 | OK | Kyutai Mimi codec（24 kHz、8 codebooks）。帰属表示が必要 |
 | Magpie-TTS | [Apache 2.0](https://github.com/NVIDIA-NeMo/Speech/blob/24c4f58a764350a62248094c70e487892e9d1a00/LICENSE)（NeMo Speech） | [NVIDIA Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/)（v2607）、[NVIDIA Open Model License (June 2024)](https://developer.download.nvidia.com/licenses/nvidia-open-model-license-agreement-june-2024.pdf)（NanoCodec） | ライセンス条件の範囲で可 | 商用利用可。重みの再配布時は該当ライセンスと NVIDIA の帰属表示が必要。 |
+| Ming-3.0-TTS | [MIT](https://github.com/inclusionAI/Ming-3.0-tts/blob/c88c023ea6ccc08fd1e7a1d289cb6246c21deff1/LICENSE) | [MIT](https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B/blob/ffd36ab5764c39c7e5565dfed66a3aeeced58ab9/LICENSE) | OK | 再配布時は著作権表示と MIT ライセンスの許諾文を残してください。 |
 | Ming-omni-TTS | MIT | Apache 2.0 | OK | 16.8B-A3B MoE 音声 LM（active ~3B）。**A100 40GB 必須**（bf16 で ~34GB の重み）。中国語/英語が中心、方言制御あり。zero-shot cloning。コード MIT（GitHub）、重み Apache-2.0（HF カード）。ungated（HF_TOKEN 不要） |
+| Drama-3-Japanese-v2 | MIT ([speech.cpp](https://github.com/nyosegawa/speech.cpp/blob/a32deb7a439d3329af5d1d302ef72884bf0999bf/LICENSE), [ggml](https://github.com/nyosegawa/ggml/blob/2e0321200c448d94b3528ff69e432125967a8430/LICENSE), [PRQ](https://huggingface.co/StudioYebisu-ship-it/Drama-3-Japanese-v2-speech-cpp-gguf/blob/98e5763128de015487fe2fffe2df8c531bae6a31/NOTICE)) | [Fish Audio Community License v1.0](https://huggingface.co/StudioYebisu-ship-it/Drama-3-Japanese-v2-speech-cpp-gguf/blob/98e5763128de015487fe2fffe2df8c531bae6a31/LICENSE) | 条件付き | Built with Fish Audio. 商用利用は原則として年間売上 50 万米ドル未満。第三者向け Hosted Service には収益を問わず別途書面契約が必要です。 |
 | drama3-small | Apache-2.0（audio.cpp、`JarodMica/audio.cpp`） | Fish Audio Community License v1.0（`pentacoxian-dev/drama3-small-GGUF`、`fishaudio/drama-3` の派生モデル） | 条件付き | 研究・非商用は無料。商用は年商50万ドル未満のときだけ可。**第三者向けの Hosted Service は Fish Audio との別契約が必要**。「Built with Fish Audio」の表示が必要。同意のない声の模倣・なりすまし・出力を使った他の音声モデルの学習は禁止 |
 | drama3-small（`--drama3-model japanese`） | Apache-2.0（audio.cpp、`JarodMica/audio.cpp`） | Fish Audio Community License v1.0（`StudioYebisu-ship-it/Drama-3-Japanese-speech-cpp-gguf`、`fishaudio/drama-3` をファインチューニングした `Aratako/Drama-3-Japanese` の量子化版） | 条件付き | drama3-small と同じ条件。商用は年商50万ドル未満のときだけ可。**第三者向けの Hosted Service は不可**。「Built with Fish Audio」の表示が必要 |
 | DramaBox | LTX-2 Community License (Lightricks) | LTX-2 Community License | **年商 $10M+ の組織は商用ライセンス必須** | 英語。非競合条項あり、再配布時は同ライセンス継承必須、Perth ウォーターマーク常時付与 |
@@ -2969,22 +3369,48 @@ Colab T4 で確認済み: エンジン・`/v1` エンドポイント・trycloudf
   https://github.com/OHF-Voice/piper1-gpl
 - Piper-Plus
   https://github.com/ayutaz/piper-plus
+- LongTail-TTS (Sakana AI)
+  https://github.com/SakanaAI/longtail-tts
+- LongTail-TTS (Hugging Face)
+  https://huggingface.co/SakanaAI/longtail-tts
 - Qwen3-TTS
   https://github.com/QwenLM/Qwen3-TTS
+- VoXtream3
+  https://github.com/herimor/voxtream/tree/5035127fae089522327a28834be59c49495d85fc
+  https://huggingface.co/herimor/voxtream3/tree/85b52c66842b2b6547455be1c258a25d306b09b4
+  https://huggingface.co/datasets/herimor/voxtream3-prompts/tree/4a5ec4e45db13c1f0c27c9b406fbe7f96dcc82e4
 - VoxCPM2
   https://github.com/OpenBMB/VoxCPM
 - TinyTTS
   https://github.com/ecyht2/tiny-tts
+- awa-tts
+  https://github.com/sizumita/awa-tts/tree/af1a0b2173c25994cdaa5096a0d455ed5d60714e
+- chibi-tts
+  https://github.com/simulacra-inc/chibi-tts
+- chibi-yomi
+  https://github.com/simulacra-inc/chibi-yomi
+- kome-tts
+  https://github.com/satoru-net/kome-tts
+- kome-tts (standalone)
+  https://github.com/satoru-net/kome-tts/tree/244108d8cb5993b39b908f722d8a200032b3c92a/standalone
+- mame-tts
+  https://github.com/shunmoridev/mame-tts
+- mame-tts [NOTICE](https://github.com/shunmoridev/mame-tts/blob/f44c29d238e4d8ee122990a276c34e3d9fbbbfb8/NOTICE) / [LICENSES](https://github.com/shunmoridev/mame-tts/tree/f44c29d238e4d8ee122990a276c34e3d9fbbbfb8/LICENSES)
 - tiny-voca
   https://github.com/n4ze3m/tiny-voca
 - tiny-voca weights
   https://huggingface.co/n4ze3m/tiny-voca
 - KittenTTS
   https://github.com/KittenML/KittenTTS
+- KittenTTS-2-Mini
+  https://huggingface.co/KittenML/kitten-tts-2-mini/tree/8e89ae2a718ee4bb893c67d67657e520e6112faf
+  https://github.com/KittenML/KittenTTS/tree/7dbd28f8d5183a2c1657675977813c91fb6d2c0c
 - KittenTTS 2
   https://huggingface.co/KittenML/kitten-tts-2
 - Sine-Wave-TTS
   https://github.com/shinshin86/sine-wave-tts
+- Serifu-TTS
+  https://huggingface.co/erlidev/serifu-tts/tree/543ccd5c647bf3d3bd1caba38d334b9536131ab6
 - Supertonic
   https://github.com/supertone-inc/supertonic
 - MOSS-TTS-Nano
@@ -2993,6 +3419,9 @@ Colab T4 で確認済み: エンジン・`/v1` エンドポイント・trycloudf
   https://github.com/OpenMOSS/MOSS-TTS
 - MOSS-TTS-Local-v1.5
   https://huggingface.co/OpenMOSS-Team/MOSS-TTS-Local-Transformer-v1.5
+- NeuTTS-Mini-1
+  https://huggingface.co/neuphonic/neutts-mini-1
+  https://github.com/neuphonic/neutts/tree/508ae30ef672c0c523365d1671fbbd29851ada4d
 - NeuTTS
   https://github.com/neuphonic/neutts
 - Voxtral-TTS
@@ -3015,6 +3444,9 @@ Colab T4 で確認済み: エンジン・`/v1` エンドポイント・trycloudf
   https://github.com/nari-labs/dia
 - Kyutai-TTS (delayed-streams-modeling)
   https://github.com/kyutai-labs/delayed-streams-modeling
+- Pokka
+  https://huggingface.co/bgub/pokka/tree/b446ce463298e0b45565b8885c6ab5d74b5e141e
+  https://github.com/bgub/pokka/tree/6a4f6f812abaf599062b551a53387ab70b23e760
 - Pocket-TTS
   https://github.com/kyutai-labs/pocket-tts
 - Phonon runtime
@@ -3085,10 +3517,20 @@ Colab T4 で確認済み: エンジン・`/v1` エンドポイント・trycloudf
   https://huggingface.co/nvidia/nemo-nano-codec-22khz-1.89kbps-21.5fps
 - liquid-audio (LFM2-Audio library)
   https://github.com/Liquid4All/liquid-audio
+- Ming-3.0-TTS
+  https://github.com/inclusionAI/Ming-3.0-tts
+- Ming-3.0-TTS 0.5B (Hugging Face)
+  https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B
 - Ming-omni-tts
   https://github.com/inclusionAI/Ming-omni-tts
 - Ming-omni-tts-16.8B-A3B (Hugging Face)
   https://huggingface.co/inclusionAI/Ming-omni-tts-16.8B-A3B
+- Drama-3-Japanese-v2
+  https://huggingface.co/Aratako/Drama-3-Japanese-v2
+- Drama-3-Japanese-v2 GGUF
+  https://huggingface.co/StudioYebisu-ship-it/Drama-3-Japanese-v2-speech-cpp-gguf
+- speech.cpp v0.20.2
+  https://github.com/nyosegawa/speech.cpp/blob/a32deb7a439d3329af5d1d302ef72884bf0999bf/docs/server.md
 - drama3-small (Hugging Face)
   https://huggingface.co/pentacoxian-dev/drama3-small-GGUF
 - Drama-3-Japanese GGUF (Hugging Face)

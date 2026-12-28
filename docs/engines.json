@@ -23,15 +23,18 @@
     "options": [
       "ACE-Music-V1-Flash",
       "Audio8-TTS",
+      "awa-tts",
       "Bark",
       "Breeze-TTS-2",
       "ChatTTS",
       "Chatterbox",
+      "chibi-tts",
       "CosyVoice2",
       "CosyVoice3",
       "CSM-1B",
       "Dia",
       "dots.tts",
+      "Drama-3-Japanese-v2",
       "drama3-small",
       "DramaBox",
       "F5-TTS",
@@ -51,19 +54,25 @@
       "Irodori-TTS-v5-PDD",
       "KittenTTS",
       "KittenTTS-2",
+      "KittenTTS-2-Mini",
       "Kokoro",
       "Kokoro-ONNX",
+      "kome-tts",
       "Kyutai-TTS",
       "LFM2.5-Audio-JP",
+      "LongTail-TTS",
       "Magpie-TTS",
+      "mame-tts",
       "MaskGCT",
       "MeloTTS",
+      "Ming-3.0-TTS",
       "Ming-omni-TTS",
       "MioTTS",
       "MisoTTS",
       "MOSS-TTS-Nano",
       "MOSS-TTS-v1.5",
       "MOSS-TTS-Local-v1.5",
+      "NeuTTS-Mini-1",
       "NeuTTS",
       "OmniVoice",
       "OpenVoice-V2",
@@ -73,9 +82,11 @@
       "Piper",
       "Piper-Plus",
       "Pocket-TTS",
+      "Pokka",
       "Qwen3-TTS",
       "Sarashina-TTS",
       "Scenema",
+      "Serifu-TTS",
       "Sine-Wave-TTS",
       "Spark-TTS",
       "speech.cpp",
@@ -87,6 +98,7 @@
       "VibeVoice-Realtime",
       "VoxCPM2",
       "Voxtral-TTS",
+      "VoXtream3",
       "Vyvo-Multilingual",
       "ZeroTTS",
       "Zonos",
@@ -283,6 +295,47 @@
           "default": 50,
           "type": "integer",
           "flag": "--audio8-top-k"
+        }
+      ]
+    },
+    {
+      "id": "awa-tts",
+      "title": "awa-tts (CPU, Japanese, 24 kHz mono WAV)",
+      "status": "Verified on a Colab CPU runtime (no GPU)",
+      "status_ja": "Colab の CPU ランタイムで動作確認済み（GPU なし）",
+      "languages": "Japanese",
+      "languages_ja": "日本語",
+      "description": "[awa-tts](https://github.com/sizumita/awa-tts/blob/af1a0b2173c25994cdaa5096a0d455ed5d60714e/README.md) synthesizes Japanese on CPU. The installer builds only `awa-g2p` (standalone) and `awa-tts` from a pinned revision and reuses the binaries for that revision. It tries Clang first, then g++ with C++20 and `-Oz` support. If needed, it installs Clang and build tools on Colab.",
+      "description_ja": "[awa-tts](https://github.com/sizumita/awa-tts/blob/af1a0b2173c25994cdaa5096a0d455ed5d60714e/README.md) は CPU で日本語を読み上げます。インストーラーは固定したコミットから `awa-g2p`（単体動作版）と `awa-tts` だけをビルドし、同じコミットでは実行ファイルを再利用します。最初に Clang、次に C++20 と `-Oz` に対応した g++ を試します。必要に応じて Colab に Clang とビルド用のツールを導入します。",
+      "notes": [
+        "- Code and bundled models: Apache-2.0. Upstream does not identify the training audio.",
+        "- Only voice=default and speed=1.0. No voice cloning. Use punctuation for pauses.",
+        "- Up to 500 characters per request, with at most 127 consecutive Latin letters (ASCII or full-width)."
+      ],
+      "notes_ja": [
+        "- ライセンス: コードは Apache-2.0、モデル重みは Apache-2.0。商用利用: OK。 備考: 日本語専用。学習に使った音声は記載なし"
+      ],
+      "prefix": "AWA_TTS",
+      "params": [
+        {
+          "name": "AWA_TTS_VOICE_MODEL",
+          "default": "awa-voice-2kb",
+          "type": "select",
+          "options": [
+            "awa-voice-2kb",
+            "awa-voice-2kb-s1"
+          ],
+          "flag": "--awa-tts-voice-model"
+        },
+        {
+          "name": "AWA_TTS_G2P_MODEL",
+          "default": "5kb",
+          "type": "select",
+          "options": [
+            "5kb",
+            "6kb"
+          ],
+          "flag": "--awa-tts-g2p-model"
         }
       ]
     },
@@ -524,6 +577,52 @@
             "clone"
           ],
           "flag": "--chatterbox-default-voice"
+        }
+      ]
+    },
+    {
+      "id": "chibi-tts",
+      "title": "chibi-tts (CPU, Japanese)",
+      "status": "Verified in a Colab L4 runtime (CPU only, 0 GB VRAM)",
+      "status_ja": "Colab L4 環境で動作確認済み（CPU のみ、VRAM 0 GB）",
+      "languages": "Japanese",
+      "languages_ja": "日本語",
+      "description": "[chibi-tts](https://github.com/simulacra-inc/chibi-tts) synthesizes Japanese speech on CPU. It uses chibi-yomi for readings and pitch accents and returns 24 kHz mono WAV (16-bit PCM).",
+      "description_ja": "[chibi-tts](https://github.com/simulacra-inc/chibi-tts) は CPU で動く日本語の音声合成モデルです。chibi-yomi が読みとアクセントを決め、24 kHz のモノラル WAV（16 ビット PCM）で音声を返します。",
+      "notes": [
+        "- Voices (default first): base → yamato / mio, torano → torano, shitora → shitora / yamato / mio, ailog → あいろぐ.",
+        "- Leave the voice at `default` when switching models. Output is 24 kHz mono WAV. Code and weights are Apache-2.0."
+      ],
+      "notes_ja": [
+        "- ライセンス: コードは Apache 2.0 ([chibi-tts](https://github.com/simulacra-inc/chibi-tts/blob/3434ee5d6ce0ce844a524ae7e73387c321b34867/LICENSE), [chibi-yomi](https://github.com/simulacra-inc/chibi-yomi/blob/14a55e047fb4457ca527c20e04637280786b8268/LICENSE))、モデル重みは Apache 2.0 ([chibi-yomi](https://huggingface.co/simulacra-inc/chibi-yomi/blob/d76d99c3c193db5bdd3086cb1723e80fb70749fd/README.md), [chibi-tts](https://huggingface.co/simulacra-inc/chibi-tts/blob/f1d97065f3bd87586e2af41aef24e9acc8569c95/README.md), [torano](https://huggingface.co/tlano/chibi-tts-torano/blob/1e79e7cfd78126bb22f2d6375e65f4ef5cbd86d0/README.md), [shitora](https://huggingface.co/pipolll/chibi-tts-shitora/blob/9a7f2e890ed236de2a832d7aa3c6ae389b14da1e/README.md), [ailog](https://huggingface.co/AILogDev/chibi-tts-ailog/blob/c40de7f23ed963e0195401d69d13c51a4cd90839/README.md))。商用利用: OK。 備考: 再配布時はライセンスを添付し、該当する NOTICE と帰属表示を残してください。"
+      ],
+      "prefix": "CHIBI_TTS",
+      "params": [
+        {
+          "name": "CHIBI_TTS_MODEL",
+          "default": "simulacra-inc/chibi-tts",
+          "type": "select",
+          "options": [
+            "simulacra-inc/chibi-tts",
+            "tlano/chibi-tts-torano",
+            "pipolll/chibi-tts-shitora",
+            "AILogDev/chibi-tts-ailog"
+          ],
+          "flag": "--chibi-tts-model"
+        },
+        {
+          "name": "CHIBI_TTS_DEFAULT_VOICE",
+          "default": "default",
+          "type": "select",
+          "options": [
+            "default",
+            "yamato",
+            "mio",
+            "torano",
+            "shitora",
+            "あいろぐ"
+          ],
+          "flag": "--chibi-tts-default-voice"
         }
       ]
     },
@@ -818,6 +917,96 @@
           "default": 1.5,
           "type": "number",
           "flag": "--dots-tts-speaker-scale"
+        }
+      ]
+    },
+    {
+      "id": "Drama-3-Japanese-v2",
+      "title": "Drama-3-Japanese-v2 (Japanese, L4 GPU)",
+      "status": "Verified on Colab L4 with PRQ2_G16 (~15.7 GiB VRAM, ~12 min first launch)",
+      "status_ja": "Colab L4 で動作確認済み（PRQ2_G16、VRAM 約 15.7 GiB、初回起動 約12分）",
+      "languages": "Japanese",
+      "languages_ja": "日本語",
+      "description": "[Drama-3-Japanese-v2](https://huggingface.co/Aratako/Drama-3-Japanese-v2/blob/32612a380cceede02ef940b89c48e32336ac5d40/README.md) is a Japanese fine-tune of Fish Audio Drama 3. The first launch applies the [GGUF distributor’s patches](https://huggingface.co/StudioYebisu-ship-it/Drama-3-Japanese-v2-speech-cpp-gguf/blob/98e5763128de015487fe2fffe2df8c531bae6a31/README.md) to speech.cpp v0.20.2 and ggml v0.27.0 and builds with CUDA. The installer checks the weights and patches against SHA256SUMS.txt and reuses the executable when the build settings and sources match.",
+      "description_ja": "[Drama-3-Japanese-v2](https://huggingface.co/Aratako/Drama-3-Japanese-v2/blob/32612a380cceede02ef940b89c48e32336ac5d40/README.md) は Fish Audio Drama 3 を日本語向けに追加学習したモデルです。[GGUF 版](https://huggingface.co/StudioYebisu-ship-it/Drama-3-Japanese-v2-speech-cpp-gguf/blob/98e5763128de015487fe2fffe2df8c531bae6a31/README.md)を使い、初回に speech.cpp v0.20.2 と ggml v0.27.0 に配布元のパッチを当てて CUDA でビルドします。モデルとパッチは SHA256SUMS.txt で照合します。ビルド条件が同じなら次回も実行ファイルを使えます。",
+      "notes": [
+        "- Built with Fish Audio. Fish Audio Community License 1.0. Keep the URL private. Offering a Hosted Service to third parties requires a separate written license.",
+        "- First launch builds patched speech.cpp with CUDA. Upstream VRAM: PRQ2_G16 16.05 GiB, PRQ3_G16 20.40 GiB (little headroom on L4).",
+        "- For clone, set a local WAV and its transcript and leave the voice caption blank. Style works with either voice. No brackets or line breaks in captions.",
+        "- 500 characters including captions. MAX_SECONDS applies per chunk (1–90). Use TEST_SPEED = 1.0."
+      ],
+      "notes_ja": [
+        "- ライセンス: コードは MIT ([speech.cpp](https://github.com/nyosegawa/speech.cpp/blob/a32deb7a439d3329af5d1d302ef72884bf0999bf/LICENSE), [ggml](https://github.com/nyosegawa/ggml/blob/2e0321200c448d94b3528ff69e432125967a8430/LICENSE), [PRQ](https://huggingface.co/StudioYebisu-ship-it/Drama-3-Japanese-v2-speech-cpp-gguf/blob/98e5763128de015487fe2fffe2df8c531bae6a31/NOTICE))、モデル重みは [Fish Audio Community License v1.0](https://huggingface.co/StudioYebisu-ship-it/Drama-3-Japanese-v2-speech-cpp-gguf/blob/98e5763128de015487fe2fffe2df8c531bae6a31/LICENSE)。商用利用: 条件付き。 備考: Built with Fish Audio. 商用利用は原則として年間売上 50 万米ドル未満。第三者向け Hosted Service には収益を問わず別途書面契約が必要です。"
+      ],
+      "prefix": "DRAMA3_V2",
+      "params": [
+        {
+          "name": "DRAMA3_V2_MODEL",
+          "default": "PRQ2_G16",
+          "type": "select",
+          "options": [
+            "PRQ2_G16",
+            "PRQ3_G16"
+          ],
+          "flag": "--drama3-v2-model"
+        },
+        {
+          "name": "DRAMA3_V2_DEFAULT_VOICE",
+          "default": "default",
+          "type": "select",
+          "options": [
+            "default",
+            "clone"
+          ],
+          "flag": "--drama3-v2-default-voice"
+        },
+        {
+          "name": "DRAMA3_V2_PROMPT_WAV",
+          "default": "",
+          "type": "string",
+          "flag": "--drama3-v2-prompt-wav"
+        },
+        {
+          "name": "DRAMA3_V2_PROMPT_TEXT",
+          "default": "",
+          "type": "string",
+          "flag": "--drama3-v2-prompt-text"
+        },
+        {
+          "name": "DRAMA3_V2_VOICE_CAPTION",
+          "default": "",
+          "type": "string",
+          "flag": "--drama3-v2-voice-caption"
+        },
+        {
+          "name": "DRAMA3_V2_STYLE_CAPTION",
+          "default": "",
+          "type": "string",
+          "flag": "--drama3-v2-style-caption"
+        },
+        {
+          "name": "DRAMA3_V2_TEMPERATURE",
+          "default": 0.7,
+          "type": "number",
+          "flag": "--drama3-v2-temperature"
+        },
+        {
+          "name": "DRAMA3_V2_TOP_P",
+          "default": 0.7,
+          "type": "number",
+          "flag": "--drama3-v2-top-p"
+        },
+        {
+          "name": "DRAMA3_V2_TOP_K",
+          "default": 30,
+          "type": "integer",
+          "flag": "--drama3-v2-top-k"
+        },
+        {
+          "name": "DRAMA3_V2_MAX_SECONDS",
+          "default": 30,
+          "type": "integer",
+          "flag": "--drama3-v2-max-seconds"
         }
       ]
     },
@@ -2167,6 +2356,118 @@
       ]
     },
     {
+      "id": "KittenTTS-2-Mini",
+      "title": "KittenTTS-2-Mini (CPU, ONNX, 16 languages, 82M)",
+      "status": "Verified in a Colab L4 runtime (CPU only, 0 GB VRAM)",
+      "status_ja": "Colab L4 環境で動作確認済み（CPU のみ、VRAM 0 GB）",
+      "languages": "16 languages including Japanese",
+      "languages_ja": "日本語を含む16言語",
+      "description": "[KittenTTS-2-Mini](https://huggingface.co/KittenML/kitten-tts-2-mini/blob/8e89ae2a718ee4bb893c67d67657e520e6112faf/README.md) is an 82M-parameter CPU model for 16 languages. Its five Japanese voices are `Yuki` (default), `Sakura`, `Haruka`, `Aoi` and `Haruto`. Mini uses built-in voices only. It has its own environment and settings, separate from the 1.7B KittenTTS-2.",
+      "description_ja": "[KittenTTS-2-Mini](https://huggingface.co/KittenML/kitten-tts-2-mini/blob/8e89ae2a718ee4bb893c67d67657e520e6112faf/README.md) は CPU で動く8,200万パラメータのモデルで、16言語に対応しています。日本語の話者は `Yuki`（既定）、`Sakura`、`Haruka`、`Aoi`、`Haruto` の5人です。Mini で使えるのは内蔵話者のみです。17億パラメータの KittenTTS-2 とは実行環境と設定を分けています。",
+      "notes": [
+        "- Apache-2.0 covers code, weights, voice packs and bundled G2P files.",
+        "- Japanese: Yuki, Sakura, Haruka, Aoi, Haruto. Built-in voices only, no cloning.",
+        "- Choose int8 (default) or int4. WAV only, 24 kHz, speed 0.5 to 2.0."
+      ],
+      "notes_ja": [
+        "- ライセンス: コードは Apache-2.0、モデル重みは Apache-2.0。商用利用: OK。 備考: 内蔵話者・同梱 G2P も Apache-2.0。クローン非対応"
+      ],
+      "prefix": "KITTEN_TTS2_MINI",
+      "params": [
+        {
+          "name": "KITTEN_TTS2_MINI_WEIGHTS",
+          "default": "int8",
+          "type": "select",
+          "options": [
+            "int8",
+            "int4"
+          ],
+          "flag": "--kitten-tts2-mini-weights"
+        },
+        {
+          "name": "KITTEN_TTS2_MINI_DEFAULT_VOICE",
+          "default": "Yuki",
+          "type": "select",
+          "options": [
+            "Yuki",
+            "Sakura",
+            "Haruka",
+            "Aoi",
+            "Haruto",
+            "Eleanor",
+            "Martha",
+            "Serena",
+            "Iris",
+            "Grace",
+            "Edith",
+            "Diana",
+            "Otis",
+            "Vincent",
+            "Max",
+            "Danny",
+            "Lena",
+            "Greta",
+            "Jonas",
+            "Felix",
+            "Lucia",
+            "Carmen",
+            "Javier",
+            "Diego",
+            "Giulia",
+            "Chiara",
+            "Marco",
+            "Luca",
+            "Beatriz",
+            "Camila",
+            "Rafael",
+            "Thiago",
+            "Anastasia",
+            "Natasha",
+            "Dmitri",
+            "Ivan",
+            "Priya",
+            "Ananya",
+            "Arjun",
+            "Vikram",
+            "Freja",
+            "Mads",
+            "Rasmus",
+            "Aino",
+            "Helmi",
+            "Eero",
+            "Juho",
+            "Ville",
+            "Camille",
+            "Chloe",
+            "Manon",
+            "Louis",
+            "Antoine",
+            "Julien",
+            "Mathis",
+            "Etienne",
+            "Seoyeon",
+            "Minjun",
+            "Jihoon",
+            "Sanne",
+            "Fenna",
+            "Daan",
+            "Bram",
+            "Joris",
+            "Astrid",
+            "Elsa",
+            "Oskar",
+            "Zawadi",
+            "Neema",
+            "Baraka",
+            "Juma",
+            "Elif",
+            "Zeynep"
+          ],
+          "flag": "--kitten-tts2-mini-default-voice"
+        }
+      ]
+    },
+    {
       "id": "Kokoro",
       "title": "Kokoro",
       "status": "Works",
@@ -2299,6 +2600,38 @@
       ]
     },
     {
+      "id": "kome-tts",
+      "title": "kome-tts (CPU, Japanese)",
+      "status": "Verified in a Colab L4 runtime (CPU only, 0 GB VRAM)",
+      "status_ja": "Colab L4 環境で動作確認済み（CPU のみ、VRAM 0 GB）",
+      "languages": "Japanese",
+      "languages_ja": "日本語",
+      "description": "[kome-tts](https://github.com/satoru-net/kome-tts/blob/244108d8cb5993b39b908f722d8a200032b3c92a/README.md) is an experimental Japanese TTS engine. The [standalone edition](https://github.com/satoru-net/kome-tts/blob/244108d8cb5993b39b908f722d8a200032b3c92a/standalone/README.md) uses mame-yomi for kanji readings and pitch accents without relying on an OS dictionary. It runs on CPU with Node.js 20.12+ and WebAssembly SIMD and returns 24 kHz mono WAV (16-bit PCM).",
+      "description_ja": "[kome-tts](https://github.com/satoru-net/kome-tts/blob/244108d8cb5993b39b908f722d8a200032b3c92a/README.md) は、日本語の音声合成エンジンの試作版です。Colab では OS の辞書に依存しない[辞書内蔵版](https://github.com/satoru-net/kome-tts/blob/244108d8cb5993b39b908f722d8a200032b3c92a/standalone/README.md)を使い、mame-yomi が漢字の読みとアクセントを決めます。Node.js 20.12 以降と WebAssembly SIMD が必要です。CPU で合成し、24 kHz のモノラル WAV（16 ビット PCM）を返します。",
+      "notes": [
+        "- Experimental standalone edition with a built-in dictionary. Requires Node.js 20.12+ and outputs 24 kHz mono WAV.",
+        "- One speaker, three acoustic model sizes: mio (58.9 KB), mio-30k (30.4 KB), mio-min (15.8 KB).",
+        "- Code and weights: Apache-2.0. Keep the IPADIC notice for the mame-yomi dictionary."
+      ],
+      "notes_ja": [
+        "- ライセンス: コードは [Apache 2.0](https://github.com/satoru-net/kome-tts/blob/244108d8cb5993b39b908f722d8a200032b3c92a/LICENSE)、モデル重みは [Apache 2.0](https://github.com/satoru-net/kome-tts/blob/244108d8cb5993b39b908f722d8a200032b3c92a/NOTICE)。商用利用: OK。 備考: 再配布時は [NOTICE](https://github.com/satoru-net/kome-tts/blob/244108d8cb5993b39b908f722d8a200032b3c92a/NOTICE) と mame-yomi の辞書に関する [IPADIC の表示](https://github.com/satoru-net/kome-tts/blob/244108d8cb5993b39b908f722d8a200032b3c92a/standalone/LICENSE-ipadic.txt) を残してください。"
+      ],
+      "prefix": "KOME_TTS_DEFAULT",
+      "params": [
+        {
+          "name": "KOME_TTS_DEFAULT_VOICE",
+          "default": "mio",
+          "type": "select",
+          "options": [
+            "mio",
+            "mio-30k",
+            "mio-min"
+          ],
+          "flag": "--kome-tts-default-voice"
+        }
+      ]
+    },
+    {
       "id": "Kyutai-TTS",
       "title": "Kyutai-TTS (GPU recommended, English/French only, CC-BY-4.0 weights)",
       "status": "Works (GPU recommended)",
@@ -2402,6 +2735,39 @@
       ]
     },
     {
+      "id": "LongTail-TTS",
+      "title": "LongTail-TTS (Japanese, BF16 CUDA GPU)",
+      "status": "Verified on Colab L4 (BF16 GPU required, ~4.6 GiB VRAM)",
+      "status_ja": "Colab L4 で動作確認済み（BF16 対応 GPU が必要、VRAM 約 4.6 GiB）",
+      "languages": "Japanese",
+      "languages_ja": "日本語",
+      "description": "[LongTail-TTS by Sakana AI](https://huggingface.co/SakanaAI/longtail-tts/blob/3b3882787e4ca1bf8ee3d2768d42c7f34fcd37b2/README.md) is a Japanese model based on Qwen3-TTS 1.7B for reading rare and literary kanji. Its only speaker is `ref_audio`. Omitting `voice` or choosing `default` selects the same speaker. Reference recordings and voice cloning are unavailable. Output is 24 kHz mono WAV (16-bit PCM) at `speed=1.0`.",
+      "description_ja": "[LongTail-TTS by Sakana AI](https://huggingface.co/SakanaAI/longtail-tts/blob/3b3882787e4ca1bf8ee3d2768d42c7f34fcd37b2/README.md) は、難読語や文語表現を含む日本語を読み上げる Qwen3-TTS 1.7B ベースのモデルです。内蔵話者は `ref_audio` のみで、`voice` の省略時と `default` でも同じ声を使います。参照音声の指定や音声クローンには対応していません。出力は 24 kHz のモノラル WAV（16 ビット PCM）、`speed` は 1.0 固定です。",
+      "notes": [
+        "- One built-in voice: `ref_audio` (also `default`). No cloning. 24 kHz mono WAV, speed 1.0. MAX_NEW_TOKENS accepts 1–2048.",
+        "- [Non-commercial only](https://huggingface.co/SakanaAI/longtail-tts/blob/3b3882787e4ca1bf8ee3d2768d42c7f34fcd37b2/LICENSE): weights, speaker assets, derivatives and outputs. Do not share the public URL or provide inference to third parties, even for free. Turn off EXPOSE_PUBLIC_URL when unnecessary.",
+        "- Credit LongTail-TTS by Sakana AI when sharing outputs, redistributing models or presenting research. Clearly label shared audio as AI-generated speech. See section 5 for exceptions and permissions."
+      ],
+      "notes_ja": [
+        "- ライセンス: コードは [MIT](https://github.com/SakanaAI/longtail-tts/blob/e64d128e071ade6980b260755713e7fcbeebb3e9/LICENSE) (Sakana AI), [Apache 2.0](https://github.com/QwenLM/Qwen3-TTS/blob/022e286b98fbec7e1e916cb940cdf532cd9f488e/LICENSE) (qwen-tts)、モデル重みは [Sakana AI LongTail-TTS Non-Commercial License v1.0](https://huggingface.co/SakanaAI/longtail-tts/blob/3b3882787e4ca1bf8ee3d2768d42c7f34fcd37b2/LICENSE)。商用利用: 不可。 備考: 話者データ・派生モデル・出力も非商用限定。無料でも第三者への推論提供は禁止。公開 URL は共有しないでください。出力の共有時には LongTail-TTS by Sakana AI のクレジットと AI 合成音声の表示が必要です。"
+      ],
+      "prefix": "LONGTAIL_TTS",
+      "params": [
+        {
+          "name": "LONGTAIL_TTS_SEED",
+          "default": 42,
+          "type": "integer",
+          "flag": "--longtail-tts-seed"
+        },
+        {
+          "name": "LONGTAIL_TTS_MAX_NEW_TOKENS",
+          "default": 2048,
+          "type": "integer",
+          "flag": "--longtail-tts-max-new-tokens"
+        }
+      ]
+    },
+    {
       "id": "Magpie-TTS",
       "title": "Magpie-TTS (NVIDIA GPU required, 12 languages including Japanese)",
       "status": "Verified on Colab L4 (NVIDIA GPU required, ~3.9 GB VRAM)",
@@ -2458,6 +2824,39 @@
           "type": "boolean",
           "true_flag": "--magpie-tts-text-normalization",
           "false_flag": "--no-magpie-tts-text-normalization"
+        }
+      ]
+    },
+    {
+      "id": "mame-tts",
+      "title": "mame-tts (CPU, Japanese and English)",
+      "status": "Verified in a Colab L4 runtime (CPU only, 0 GB VRAM)",
+      "status_ja": "Colab L4 環境で動作確認済み（CPU のみ、VRAM 0 GB）",
+      "languages": "Japanese / English",
+      "languages_ja": "日本語 / 英語",
+      "description": "[mame-tts](https://github.com/shunmoridev/mame-tts/blob/f44c29d238e4d8ee122990a276c34e3d9fbbbfb8/README.md) synthesizes Japanese and English speech on CPU using an unofficial derivative of the chibi-tts acoustic model. It requires Node.js 20.12+ and returns 24 kHz mono WAV (16-bit PCM).",
+      "description_ja": "[mame-tts](https://github.com/shunmoridev/mame-tts/blob/f44c29d238e4d8ee122990a276c34e3d9fbbbfb8/README.md) は日本語と英語に対応した音声合成エンジンです。chibi-tts から派生した非公式の音響モデルを使います。Node.js 20.12 以降の CPU 環境で動き、24 kHz のモノラル WAV（16 ビット PCM）を返します。",
+      "notes": [
+        "- Node.js 20.12+, 24 kHz mono WAV. English-only sentences use English pronunciation. English words in Japanese sentences use katakana readings.",
+        "- For Japanese, try yamato or mio. The training data for heart and michael contains only English speech.",
+        "- Code and weights: Apache-2.0. Retain NOTICE and LICENSES (chibi-tts, IPADIC, CMUdict) when redistributing."
+      ],
+      "notes_ja": [
+        "- ライセンス: コードは [Apache 2.0](https://github.com/shunmoridev/mame-tts/blob/f44c29d238e4d8ee122990a276c34e3d9fbbbfb8/LICENSE)、モデル重みは [Apache 2.0](https://huggingface.co/shunmoridev/mame-tts/blob/76044685f94f81dc08041c047a6a36e8b289ae2c/README.md)。商用利用: OK。 備考: 再配布時は [NOTICE](https://github.com/shunmoridev/mame-tts/blob/f44c29d238e4d8ee122990a276c34e3d9fbbbfb8/NOTICE) と [LICENSES](https://github.com/shunmoridev/mame-tts/tree/f44c29d238e4d8ee122990a276c34e3d9fbbbfb8/LICENSES) 内の chibi-tts、IPADIC、CMUdict の表示を残してください。"
+      ],
+      "prefix": "MAME_TTS_DEFAULT",
+      "params": [
+        {
+          "name": "MAME_TTS_DEFAULT_VOICE",
+          "default": "yamato",
+          "type": "select",
+          "options": [
+            "yamato",
+            "mio",
+            "heart",
+            "michael"
+          ],
+          "flag": "--mame-tts-default-voice"
         }
       ]
     },
@@ -2578,6 +2977,64 @@
             "KR"
           ],
           "flag": "--melo-default-voice"
+        }
+      ]
+    },
+    {
+      "id": "Ming-3.0-TTS",
+      "title": "Ming-3.0-TTS (0.5B, CUDA GPU with BF16 support)",
+      "status": "Verified on Colab L4 (BF16 GPU required, ~3.2 GiB VRAM)",
+      "status_ja": "Colab L4 で動作確認済み（BF16 対応 GPU が必要、VRAM 約 3.2 GiB）",
+      "languages": "Japanese / Korean / German / French / Spanish / Chinese / English",
+      "languages_ja": "日本語 / 韓国語 / ドイツ語 / フランス語 / スペイン語 / 中国語 / 英語",
+      "description": "[Ming-3.0-TTS](https://github.com/inclusionAI/Ming-3.0-tts/blob/c88c023ea6ccc08fd1e7a1d289cb6246c21deff1/README.md) uses inclusionAI’s [0.5B checkpoint](https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B/blob/ffd36ab5764c39c7e5565dfed66a3aeeced58ab9/README.md) to synthesize seven languages. It requires a CUDA GPU with BF16 support and returns 44.1 kHz mono WAV (16-bit PCM) at `speed=1.0`.",
+      "description_ja": "[Ming-3.0-TTS](https://github.com/inclusionAI/Ming-3.0-tts/blob/c88c023ea6ccc08fd1e7a1d289cb6246c21deff1/README.md) は inclusionAI の [0.5B モデル](https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B/blob/ffd36ab5764c39c7e5565dfed66a3aeeced58ab9/README.md)を使い、7言語の音声を 44.1 kHz のモノラル WAV（16 ビット PCM）で返します。BF16 に対応した CUDA GPU が必要です。`speed` は 1.0 固定です。",
+      "notes": [
+        "- Japanese by default. Choose ja, ko, de, fr, es, zh or en. Set TEST_TEXT in the selected language. WAV only, 44.1 kHz, speed 1.0.",
+        "- default uses no reference. For clone, set both a WAV path on Colab and its transcript. Text normalization with pynini is disabled.",
+        "- MIT license for both the inference code and weights."
+      ],
+      "notes_ja": [
+        "- ライセンス: コードは [MIT](https://github.com/inclusionAI/Ming-3.0-tts/blob/c88c023ea6ccc08fd1e7a1d289cb6246c21deff1/LICENSE)、モデル重みは [MIT](https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B/blob/ffd36ab5764c39c7e5565dfed66a3aeeced58ab9/LICENSE)。商用利用: OK。 備考: 再配布時は著作権表示と MIT ライセンスの許諾文を残してください。"
+      ],
+      "prefix": "MING3_TTS",
+      "params": [
+        {
+          "name": "MING3_TTS_LANGUAGE_ID",
+          "default": "ja",
+          "type": "select",
+          "options": [
+            "ja",
+            "ko",
+            "de",
+            "fr",
+            "es",
+            "zh",
+            "en"
+          ],
+          "flag": "--ming3-tts-language-id"
+        },
+        {
+          "name": "MING3_TTS_DEFAULT_VOICE",
+          "default": "default",
+          "type": "select",
+          "options": [
+            "default",
+            "clone"
+          ],
+          "flag": "--ming3-tts-default-voice"
+        },
+        {
+          "name": "MING3_TTS_PROMPT_WAV",
+          "default": "",
+          "type": "string",
+          "flag": "--ming3-tts-prompt-wav"
+        },
+        {
+          "name": "MING3_TTS_PROMPT_TEXT",
+          "default": "",
+          "type": "string",
+          "flag": "--ming3-tts-prompt-text"
         }
       ]
     },
@@ -3119,6 +3576,88 @@
       ]
     },
     {
+      "id": "NeuTTS-Mini-1",
+      "title": "NeuTTS-Mini-1 (CPU, 9 languages, 22 voices, Perth watermark)",
+      "status": "Colab verification pending",
+      "status_ja": "Colab 動作確認待ち",
+      "languages": "Japanese / English / French / German / Spanish / Portuguese / Italian / Korean / Chinese",
+      "languages_ja": "日本語 / 英語 / フランス語 / ドイツ語 / スペイン語 / ポルトガル語 / イタリア語 / 韓国語 / 中国語",
+      "description": "[NeuTTS Mini 1](https://huggingface.co/neuphonic/neutts-mini-1) runs on CPU with 22 built-in voices across nine languages. Japanese defaults to `haruka` and also supports `kenji`.",
+      "description_ja": "[NeuTTS Mini 1](https://huggingface.co/neuphonic/neutts-mini-1) は CPU で9言語を読み上げます。内蔵の22話者から選べます。日本語の既定は `haruka` で、`kenji` も使えます。",
+      "notes": [
+        "- Accept the [model terms](https://huggingface.co/neuphonic/neutts-mini-1). Set HF_TOKEN in Colab Secrets with notebook access or in the environment.",
+        "- NeuTTS Open License 1.1 covers commercial use of outputs. Check terms at USD 1M annual revenue or above.",
+        "- Japanese: haruka / kenji. For clone, set the recording language and supply an authorized local WAV and its transcript."
+      ],
+      "notes_ja": [
+        "- ライセンス: コードは NeuTTS Open License 1.1、モデル重みは NeuTTS Open License 1.1。商用利用: 条件付き。 備考: 年商100万米ドル以上は要確認。生成音声も対象。Perth 透かし付き"
+      ],
+      "prefix": "NEUTTS_MINI",
+      "params": [
+        {
+          "name": "NEUTTS_MINI_LANGUAGE",
+          "default": "ja",
+          "type": "select",
+          "options": [
+            "ja",
+            "en",
+            "fr",
+            "de",
+            "es",
+            "pt",
+            "it",
+            "ko",
+            "zh"
+          ],
+          "flag": "--neutts-mini-language"
+        },
+        {
+          "name": "NEUTTS_MINI_DEFAULT_VOICE",
+          "default": "default",
+          "type": "select",
+          "options": [
+            "default",
+            "amelia",
+            "oscar",
+            "jonas",
+            "lucia",
+            "camille",
+            "wei",
+            "lena",
+            "felix",
+            "carmen",
+            "diego",
+            "chloe",
+            "louis",
+            "giulia",
+            "marco",
+            "haruka",
+            "kenji",
+            "minji",
+            "junho",
+            "rafael",
+            "beatriz",
+            "mei",
+            "hao",
+            "clone"
+          ],
+          "flag": "--neutts-mini-default-voice"
+        },
+        {
+          "name": "NEUTTS_MINI_PROMPT_WAV",
+          "default": "",
+          "type": "string",
+          "flag": "--neutts-mini-prompt-wav"
+        },
+        {
+          "name": "NEUTTS_MINI_PROMPT_TEXT",
+          "default": "",
+          "type": "string",
+          "flag": "--neutts-mini-prompt-text"
+        }
+      ]
+    },
+    {
       "id": "NeuTTS",
       "title": "NeuTTS (CPU OK, EN/ES/DE/FR, voice cloning)",
       "status": "Works (CPU OK, voice cloning)",
@@ -3571,6 +4110,126 @@
       ]
     },
     {
+      "id": "Pokka",
+      "title": "Pokka (CPU, 25 languages / 40 voices, Mini 15 / 30)",
+      "status": "Verified in a Colab L4 runtime (CPU only, 0 GB VRAM)",
+      "status_ja": "Colab L4 環境で動作確認済み（CPU のみ、VRAM 0 GB）",
+      "languages": "25 languages including Japanese (15 for Mini)",
+      "languages_ja": "日本語を含む25言語（Mini は15言語）",
+      "description": "[Pokka](https://huggingface.co/bgub/pokka/blob/b446ce463298e0b45565b8885c6ab5d74b5e141e/README.md) runs on CPU with 25 languages and 40 built-in voices. Set `POKKA_VARIANT` to `pokka` (default) or `mini` (15 languages, 30 voices). Both support Japanese with `ja` (male, default) and `ja-f` (female).",
+      "description_ja": "[Pokka](https://huggingface.co/bgub/pokka/blob/b446ce463298e0b45565b8885c6ab5d74b5e141e/README.md) は CPU で動作し、25言語・40話者に対応しています。`POKKA_VARIANT` で `pokka`（既定）と `mini`（15言語・30話者）を選べます。日本語はどちらも `ja`（男性・既定）と `ja-f`（女性）を使えます。",
+      "notes": [
+        "- Apache-2.0 code and weights. Kyutai Mimi: CC-BY-4.0. Check [voice credits](https://huggingface.co/bgub/pokka/blob/b446ce463298e0b45565b8885c6ab5d74b5e141e/docs/voice-attribution.md).",
+        "- Both support Japanese (ja, ja-f). For clone, supply a local WAV you have permission to use (3–5 seconds).",
+        "- The last 10 language and voice options (tr through bn) require the full pokka variant."
+      ],
+      "notes_ja": [
+        "- ライセンス: コードは Apache-2.0、モデル重みは Apache-2.0。商用利用: 条件付き。 備考: Kyutai Mimi は CC-BY-4.0。内蔵話者は個別の条件あり"
+      ],
+      "prefix": "POKKA",
+      "params": [
+        {
+          "name": "POKKA_VARIANT",
+          "default": "pokka",
+          "type": "select",
+          "options": [
+            "pokka",
+            "mini"
+          ],
+          "flag": "--pokka-variant"
+        },
+        {
+          "name": "POKKA_LANGUAGE",
+          "default": "ja",
+          "type": "select",
+          "options": [
+            "ja",
+            "en",
+            "fr",
+            "de",
+            "es",
+            "it",
+            "pt",
+            "ru",
+            "ar",
+            "zh",
+            "ko",
+            "hi",
+            "cs",
+            "uk",
+            "fa",
+            "tr",
+            "id",
+            "pl",
+            "nl",
+            "vi",
+            "yue",
+            "sv",
+            "ur",
+            "th",
+            "bn"
+          ],
+          "flag": "--pokka-language"
+        },
+        {
+          "name": "POKKA_DEFAULT_VOICE",
+          "default": "default",
+          "type": "select",
+          "options": [
+            "default",
+            "clone",
+            "en-us-f",
+            "en-us-f2",
+            "en-us-m",
+            "en-us-m2",
+            "en-gb-m",
+            "en-gb-f",
+            "en-gb-m2",
+            "en-gb-m3",
+            "en-au-m",
+            "en-intl-f",
+            "en-intl-m",
+            "fr",
+            "de",
+            "es",
+            "es-m",
+            "it",
+            "pt",
+            "ru",
+            "ru-f",
+            "ar",
+            "zh",
+            "ja",
+            "ja-f",
+            "ko",
+            "ko-f",
+            "hi",
+            "hi-m",
+            "cs",
+            "uk",
+            "fa",
+            "tr",
+            "id",
+            "pl",
+            "nl",
+            "vi",
+            "yue",
+            "sv",
+            "ur",
+            "th",
+            "bn"
+          ],
+          "flag": "--pokka-default-voice"
+        },
+        {
+          "name": "POKKA_PROMPT_WAV",
+          "default": "",
+          "type": "string",
+          "flag": "--pokka-prompt-wav"
+        }
+      ]
+    },
+    {
       "id": "Qwen3-TTS",
       "title": "Qwen3-TTS (GPU required)",
       "status": "Works (GPU required)",
@@ -3795,6 +4454,47 @@
           "type": "boolean",
           "true_flag": "--scenema-background-sfx",
           "false_flag": null
+        }
+      ]
+    },
+    {
+      "id": "Serifu-TTS",
+      "title": "Serifu-TTS (Japanese, CPU, ONNX, 6 built-in voices)",
+      "status": "Verified in a Colab L4 runtime (CPU only, 0 GB VRAM)",
+      "status_ja": "Colab L4 環境で動作確認済み（CPU のみ、VRAM 0 GB）",
+      "languages": "Japanese",
+      "languages_ja": "日本語",
+      "description": "[Serifu-TTS](https://huggingface.co/erlidev/serifu-tts/blob/543ccd5c647bf3d3bd1caba38d334b9536131ab6/README.md) reads Japanese on CPU with ONNX Runtime. No GPU is required. Choose `Shiori` (default), `Nagi`, `Koharu`, `Rin`, `Toya` or `Gen` with `SERIFU_TTS_DEFAULT_VOICE`. Omitting `voice` or sending `default` uses that setting.",
+      "description_ja": "[Serifu-TTS](https://huggingface.co/erlidev/serifu-tts/blob/543ccd5c647bf3d3bd1caba38d334b9536131ab6/README.md) は日本語専用の音声合成モデルです。CPU 版 ONNX Runtime で動作し、GPU は不要です。`SERIFU_TTS_DEFAULT_VOICE` で `Shiori`（栞、既定）、`Nagi`（凪）、`Koharu`（小春）、`Rin`（凛）、`Toya`（冬弥）、`Gen`（玄）から選べます。`voice` を省略するか `default` にすると、この設定を使います。",
+      "notes": [
+        "- Serifu TTS by erlidev, https://huggingface.co/erlidev/serifu-tts, CC BY-SA 4.0",
+        "- Unmodified upstream files. Only models/decoder.onnx is MIT (Aratako). See the [licence](https://huggingface.co/erlidev/serifu-tts/blob/543ccd5c647bf3d3bd1caba38d334b9536131ab6/LICENSE).",
+        "- Automatic readings and pitch accents. No cloning or emotion control. Non-negative seed, speed 0.5 to 2.0."
+      ],
+      "notes_ja": [
+        "- ライセンス: コードは CC BY-SA 4.0、モデル重みは CC BY-SA 4.0 (`models/decoder.onnx` MIT)。商用利用: 条件付き。 備考: 出典・変更点を明示。改変版の共有は同条件。生成音声への一律の適用は明記なし"
+      ],
+      "prefix": "SERIFU_TTS",
+      "params": [
+        {
+          "name": "SERIFU_TTS_DEFAULT_VOICE",
+          "default": "Shiori",
+          "type": "select",
+          "options": [
+            "Shiori",
+            "Nagi",
+            "Koharu",
+            "Rin",
+            "Toya",
+            "Gen"
+          ],
+          "flag": "--serifu-tts-default-voice"
+        },
+        {
+          "name": "SERIFU_TTS_SEED",
+          "default": 0,
+          "type": "integer",
+          "flag": "--serifu-tts-seed"
         }
       ]
     },
@@ -4400,6 +5100,133 @@
       ],
       "prefix": "",
       "params": []
+    },
+    {
+      "id": "VoXtream3",
+      "title": "VoXtream3 (GPU, 80 languages including Japanese)",
+      "status": "Verified on Colab L4 (GPU required, ~2.5 GiB VRAM)",
+      "status_ja": "Colab L4 で動作確認済み（GPU 必須、VRAM 約 2.5 GiB）",
+      "languages": "80 languages including Japanese",
+      "languages_ja": "日本語を含む80言語",
+      "description": "[VoXtream3](https://huggingface.co/herimor/voxtream3/blob/85b52c66842b2b6547455be1c258a25d306b09b4/README.md) speaks 80 languages including Japanese. **Noncommercial use only.** The [weights](https://huggingface.co/herimor/voxtream3/blob/85b52c66842b2b6547455be1c258a25d306b09b4/README.md) by Nikita Torgashov, Gustav Eje Henter and Gabriel Skantze are [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The [inference code](https://github.com/herimor/voxtream/blob/5035127fae089522327a28834be59c49495d85fc/LICENSE-MIT) is MIT. The Apache-2.0 notice for the SesameAI component concerns [versions before 2.5](https://github.com/herimor/voxtream/blob/5035127fae089522327a28834be59c49495d85fc/README.md#license).",
+      "description_ja": "[VoXtream3](https://huggingface.co/herimor/voxtream3/blob/85b52c66842b2b6547455be1c258a25d306b09b4/README.md) は日本語を含む80言語に対応しています。**非商用限定です。** Nikita Torgashov、Gustav Eje Henter、Gabriel Skantze による[重み](https://huggingface.co/herimor/voxtream3/blob/85b52c66842b2b6547455be1c258a25d306b09b4/README.md)には [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.ja)、[推論コード](https://github.com/herimor/voxtream/blob/5035127fae089522327a28834be59c49495d85fc/LICENSE-MIT)には MIT が適用されます。SesameAI の部品に関する Apache-2.0 の記載は[バージョン2.5未満](https://github.com/herimor/voxtream/blob/5035127fae089522327a28834be59c49495d85fc/README.md#license)が対象です。",
+      "notes": [
+        "- **Noncommercial use only**. Weights: CC-BY-NC-4.0. Code: MIT. Installs eSpeak NG (GPL-3.0-or-later).",
+        "- A reference is required. ja-female (default) and ja-male use [herimor/voxtream3-prompts](https://huggingface.co/datasets/herimor/voxtream3-prompts) (Google FLEURS-R, CC BY 4.0).",
+        "- For clone, set a local WAV you have permission to use (3 to 15 seconds, no transcript). Anyone with the public URL can use it.",
+        "- Select the language of the text. WAV only, speed 1.0. First launch downloads models and warms up CUDA graphs."
+      ],
+      "notes_ja": [
+        "- ライセンス: コードは MIT、モデル重みは CC-BY-NC-4.0。商用利用: 不可。 備考: 日本語の参照音声は CC BY 4.0。eSpeak NG は GPL-3.0-or-later"
+      ],
+      "prefix": "VOXTREAM3",
+      "params": [
+        {
+          "name": "VOXTREAM3_LANGUAGE",
+          "default": "ja",
+          "type": "select",
+          "options": [
+            "ja",
+            "af",
+            "am",
+            "ar",
+            "as",
+            "az",
+            "ba",
+            "be",
+            "bg",
+            "bn",
+            "bs",
+            "ca",
+            "cmn",
+            "cs",
+            "cy",
+            "da",
+            "de",
+            "el",
+            "en",
+            "es",
+            "et",
+            "eu",
+            "fa",
+            "fi",
+            "fr",
+            "ga",
+            "gn",
+            "gu",
+            "he",
+            "hi",
+            "hr",
+            "hu",
+            "hy",
+            "id",
+            "is",
+            "it",
+            "ka",
+            "kk",
+            "kn",
+            "ko",
+            "ku",
+            "ky",
+            "lt",
+            "lv",
+            "mi",
+            "mk",
+            "ml",
+            "mn",
+            "mr",
+            "ms",
+            "mt",
+            "nb",
+            "ne",
+            "nl",
+            "om",
+            "or",
+            "pa",
+            "pl",
+            "pt",
+            "ro",
+            "ru",
+            "sd",
+            "sk",
+            "sl",
+            "sq",
+            "sr",
+            "sv",
+            "sw",
+            "ta",
+            "te",
+            "th",
+            "ti",
+            "tr",
+            "tt",
+            "ug",
+            "uk",
+            "ur",
+            "uz",
+            "vi",
+            "yue"
+          ],
+          "flag": "--voxtream3-language"
+        },
+        {
+          "name": "VOXTREAM3_DEFAULT_VOICE",
+          "default": "ja-female",
+          "type": "select",
+          "options": [
+            "ja-female",
+            "ja-male",
+            "clone"
+          ],
+          "flag": "--voxtream3-default-voice"
+        },
+        {
+          "name": "VOXTREAM3_PROMPT_WAV",
+          "default": "",
+          "type": "string",
+          "flag": "--voxtream3-prompt-wav"
+        }
+      ]
     },
     {
       "id": "Vyvo-Multilingual",

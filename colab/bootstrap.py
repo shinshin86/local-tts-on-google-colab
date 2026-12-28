@@ -10,6 +10,7 @@ if str(REPO_DIR) not in sys.path:
 
 from src.config import Settings
 from src.installers import INSTALLERS
+from src.installers.chibi_tts import MODELS as CHIBI_TTS_MODELS
 from src.launcher import launch
 
 
@@ -128,11 +129,21 @@ def parse_args():
     )
     parser.add_argument("--kyutai-prompt-wav", default="")
     parser.add_argument("--kyutai-default-voice", default="default")
+    parser.add_argument("--pokka-variant", default="pokka", choices=["pokka", "mini"])
+    parser.add_argument("--pokka-language", default="ja", choices=["ja", "en", "fr", "de", "es", "it", "pt", "ru", "ar", "zh", "ko", "hi", "cs", "uk", "fa", "tr", "id", "pl", "nl", "vi", "yue", "sv", "ur", "th", "bn"])
+    parser.add_argument("--pokka-default-voice", default="default", choices=["default", "clone", "en-us-f", "en-us-f2", "en-us-m", "en-us-m2", "en-gb-m", "en-gb-f", "en-gb-m2", "en-gb-m3", "en-au-m", "en-intl-f", "en-intl-m", "fr", "de", "es", "es-m", "it", "pt", "ru", "ru-f", "ar", "zh", "ja", "ja-f", "ko", "ko-f", "hi", "hi-m", "cs", "uk", "fa", "tr", "id", "pl", "nl", "vi", "yue", "sv", "ur", "th", "bn"])
+    parser.add_argument("--pokka-prompt-wav", default="")
     parser.add_argument("--pocket-language", default="english")
     parser.add_argument("--pocket-default-speaker", default="alba")
     parser.add_argument("--pocket-prompt-wav", default="")
     parser.add_argument("--pocket-default-voice", default="default")
     parser.add_argument("--phonon-temperature", type=float, default=0.3)
+    parser.add_argument("--awa-tts-voice-model", default="awa-voice-2kb", choices=["awa-voice-2kb", "awa-voice-2kb-s1"])
+    parser.add_argument("--awa-tts-g2p-model", default="5kb", choices=["5kb", "6kb"])
+    parser.add_argument("--chibi-tts-model", choices=sorted(CHIBI_TTS_MODELS), default="simulacra-inc/chibi-tts")
+    parser.add_argument("--chibi-tts-default-voice", default="default")
+    parser.add_argument("--kome-tts-default-voice", choices=["mio", "mio-30k", "mio-min"], default="mio")
+    parser.add_argument("--mame-tts-default-voice", choices=["yamato", "mio", "heart", "michael"], default="yamato")
     parser.add_argument("--tiny-voca-default-voice", choices=["F2", "M2"], default="F2")
     parser.add_argument("--melo-language", default="JP")
     parser.add_argument("--melo-default-voice", default="JP")
@@ -144,6 +155,8 @@ def parse_args():
     parser.add_argument("--piper-voice", default="en_US-lessac-medium")
     parser.add_argument("--piper-speaker-id", type=int, default=-1)
     parser.add_argument("--piper-plus-model", default="tsukuyomi")
+    parser.add_argument("--longtail-tts-seed", type=int, default=42)
+    parser.add_argument("--longtail-tts-max-new-tokens", type=int, default=2048)
     parser.add_argument("--qwen3-hf-model", default="Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice")
     parser.add_argument("--qwen3-language", default="Japanese")
     parser.add_argument("--qwen3-default-speaker", default="ono_anna")
@@ -195,9 +208,16 @@ def parse_args():
     parser.add_argument("--moss-local-v1-5-default-voice", default="default")
     parser.add_argument("--moss-local-v1-5-attn-impl", default="sdpa")
     parser.add_argument("--moss-local-v1-5-max-new-tokens", type=int, default=4096)
+    parser.add_argument("--neutts-mini-language", default="ja", choices=["ja", "en", "fr", "de", "es", "pt", "it", "ko", "zh"])
+    parser.add_argument("--neutts-mini-default-voice", default="default", choices=["default", "amelia", "oscar", "jonas", "lucia", "camille", "wei", "lena", "felix", "carmen", "diego", "chloe", "louis", "giulia", "marco", "haruka", "kenji", "minji", "junho", "rafael", "beatriz", "mei", "hao", "clone"])
+    parser.add_argument("--neutts-mini-prompt-wav", default="")
+    parser.add_argument("--neutts-mini-prompt-text", default="")
     parser.add_argument("--neutts-backbone-repo", default="neuphonic/neutts-air")
     parser.add_argument("--neutts-codec-repo", default="neuphonic/neucodec")
     parser.add_argument("--neutts-default-voice", default="jo")
+    parser.add_argument("--voxtream3-language", default="ja", choices=["ja", "af", "am", "ar", "as", "az", "ba", "be", "bg", "bn", "bs", "ca", "cmn", "cs", "cy", "da", "de", "el", "en", "es", "et", "eu", "fa", "fi", "fr", "ga", "gn", "gu", "he", "hi", "hr", "hu", "hy", "id", "is", "it", "ka", "kk", "kn", "ko", "ku", "ky", "lt", "lv", "mi", "mk", "ml", "mn", "mr", "ms", "mt", "nb", "ne", "nl", "om", "or", "pa", "pl", "pt", "ro", "ru", "sd", "sk", "sl", "sq", "sr", "sv", "sw", "ta", "te", "th", "ti", "tr", "tt", "ug", "uk", "ur", "uz", "vi", "yue"])
+    parser.add_argument("--voxtream3-default-voice", default="ja-female", choices=["ja-female", "ja-male", "clone"])
+    parser.add_argument("--voxtream3-prompt-wav", default="")
     parser.add_argument("--voxcpm-hf-model", default="openbmb/VoxCPM2")
     parser.add_argument("--voxcpm-cfg-value", type=float, default=2.0)
     parser.add_argument("--voxcpm-inference-timesteps", type=int, default=10)
@@ -385,6 +405,10 @@ def parse_args():
     )
     parser.add_argument("--magpie-tts-default-voice", choices=["aria", "jason", "john", "leo", "sofia"], default="sofia")
     parser.add_argument("--magpie-tts-text-normalization", action=argparse.BooleanOptionalAction, default=True)
+    parser.add_argument("--ming3-tts-language-id", choices=["ja", "ko", "de", "fr", "es", "zh", "en"], default="ja")
+    parser.add_argument("--ming3-tts-default-voice", choices=["default", "clone"], default="default")
+    parser.add_argument("--ming3-tts-prompt-wav", default="")
+    parser.add_argument("--ming3-tts-prompt-text", default="")
     parser.add_argument("--ming-omni-tts-hf-model", default="inclusionAI/Ming-omni-tts-16.8B-A3B")
     parser.add_argument("--ming-omni-tts-default-voice", default="default")
     parser.add_argument("--ming-omni-tts-prompt-wav", default="")
@@ -401,12 +425,16 @@ def parse_args():
     parser.add_argument("--ming-omni-tts-style", default="")
     parser.add_argument("--ming-omni-tts-emotion", default="")
     parser.add_argument("--ming-omni-tts-dialect", default="")
+    parser.add_argument("--serifu-tts-default-voice", default="Shiori", choices=["Shiori", "Nagi", "Koharu", "Rin", "Toya", "Gen"])
+    parser.add_argument("--serifu-tts-seed", type=int, default=0)
     parser.add_argument("--supertonic-model", default="supertonic-3")
     parser.add_argument("--supertonic-default-voice", default="M1")
     parser.add_argument("--supertonic-default-lang", default="en")
     parser.add_argument("--supertonic-total-steps", type=int, default=5)
     parser.add_argument("--kitten-tts-hf-model", default="KittenML/kitten-tts-mini-0.8")
     parser.add_argument("--kitten-tts-default-voice", default="Jasper")
+    parser.add_argument("--kitten-tts2-mini-weights", default="int8", choices=["int8", "int4"])
+    parser.add_argument("--kitten-tts2-mini-default-voice", default="Yuki", choices=["Yuki", "Sakura", "Haruka", "Aoi", "Haruto", "Eleanor", "Martha", "Serena", "Iris", "Grace", "Edith", "Diana", "Otis", "Vincent", "Max", "Danny", "Lena", "Greta", "Jonas", "Felix", "Lucia", "Carmen", "Javier", "Diego", "Giulia", "Chiara", "Marco", "Luca", "Beatriz", "Camila", "Rafael", "Thiago", "Anastasia", "Natasha", "Dmitri", "Ivan", "Priya", "Ananya", "Arjun", "Vikram", "Freja", "Mads", "Rasmus", "Aino", "Helmi", "Eero", "Juho", "Ville", "Camille", "Chloe", "Manon", "Louis", "Antoine", "Julien", "Mathis", "Etienne", "Seoyeon", "Minjun", "Jihoon", "Sanne", "Fenna", "Daan", "Bram", "Joris", "Astrid", "Elsa", "Oskar", "Zawadi", "Neema", "Baraka", "Juma", "Elif", "Zeynep"])
     parser.add_argument("--kitten-tts2-hf-model", default="KittenML/kitten-tts-2")
     parser.add_argument(
         "--kitten-tts2-weights", default="packed", choices=["packed", "emb4", "full"]
@@ -470,6 +498,17 @@ def parse_args():
     parser.add_argument("--speech-cpp-device", default="auto")
     parser.add_argument("--speech-cpp-no-vulkan", action="store_true")
     parser.add_argument("--speech-cpp-backend-port", type=int, default=5007)
+    parser.add_argument("--drama3-v2-model", choices=["PRQ2_G16", "PRQ3_G16"], default="PRQ2_G16")
+    parser.add_argument("--drama3-v2-default-voice", choices=["default", "clone"], default="default")
+    parser.add_argument("--drama3-v2-prompt-wav", default="")
+    parser.add_argument("--drama3-v2-prompt-text", default="")
+    parser.add_argument("--drama3-v2-voice-caption", default="")
+    parser.add_argument("--drama3-v2-style-caption", default="")
+    parser.add_argument("--drama3-v2-temperature", type=float, default=0.7)
+    parser.add_argument("--drama3-v2-top-p", type=float, default=0.7)
+    parser.add_argument("--drama3-v2-top-k", type=int, default=30)
+    parser.add_argument("--drama3-v2-max-seconds", type=int, default=30)
+    parser.add_argument("--drama3-v2-backend-port", type=int, default=5011)
     parser.add_argument("--drama3-model", choices=["small", "japanese"], default="small")
     parser.add_argument("--drama3-hf-revision", default="4a3078e885344bb9b24d511cec389d2726854d15")
     parser.add_argument("--drama3-japanese-hf-revision", default="cca4c0d8cfab67a2bccbb634d52e544199ac5108")
@@ -567,11 +606,21 @@ def main():
         kyutai_voice=args.kyutai_voice,
         kyutai_prompt_wav=args.kyutai_prompt_wav,
         kyutai_default_voice=args.kyutai_default_voice,
+        pokka_variant=args.pokka_variant,
+        pokka_language=args.pokka_language,
+        pokka_default_voice=args.pokka_default_voice,
+        pokka_prompt_wav=args.pokka_prompt_wav,
         pocket_language=args.pocket_language,
         pocket_default_speaker=args.pocket_default_speaker,
         pocket_prompt_wav=args.pocket_prompt_wav,
         pocket_default_voice=args.pocket_default_voice,
         phonon_temperature=args.phonon_temperature,
+        awa_tts_voice_model=args.awa_tts_voice_model,
+        awa_tts_g2p_model=args.awa_tts_g2p_model,
+        chibi_tts_model=args.chibi_tts_model,
+        chibi_tts_default_voice=args.chibi_tts_default_voice,
+        kome_tts_default_voice=args.kome_tts_default_voice,
+        mame_tts_default_voice=args.mame_tts_default_voice,
         tiny_voca_default_voice=args.tiny_voca_default_voice,
         melo_language=args.melo_language,
         melo_default_voice=args.melo_default_voice,
@@ -583,6 +632,8 @@ def main():
         piper_voice=args.piper_voice,
         piper_speaker_id=args.piper_speaker_id,
         piper_plus_model=args.piper_plus_model,
+        longtail_tts_seed=args.longtail_tts_seed,
+        longtail_tts_max_new_tokens=args.longtail_tts_max_new_tokens,
         qwen3_hf_model=args.qwen3_hf_model,
         qwen3_language=args.qwen3_language,
         qwen3_default_speaker=args.qwen3_default_speaker,
@@ -625,9 +676,16 @@ def main():
         moss_local_v1_5_default_voice=args.moss_local_v1_5_default_voice,
         moss_local_v1_5_attn_impl=args.moss_local_v1_5_attn_impl,
         moss_local_v1_5_max_new_tokens=args.moss_local_v1_5_max_new_tokens,
+        neutts_mini_language=args.neutts_mini_language,
+        neutts_mini_default_voice=args.neutts_mini_default_voice,
+        neutts_mini_prompt_wav=args.neutts_mini_prompt_wav,
+        neutts_mini_prompt_text=args.neutts_mini_prompt_text,
         neutts_backbone_repo=args.neutts_backbone_repo,
         neutts_codec_repo=args.neutts_codec_repo,
         neutts_default_voice=args.neutts_default_voice,
+        voxtream3_language=args.voxtream3_language,
+        voxtream3_default_voice=args.voxtream3_default_voice,
+        voxtream3_prompt_wav=args.voxtream3_prompt_wav,
         voxcpm_hf_model=args.voxcpm_hf_model,
         voxcpm_cfg_value=args.voxcpm_cfg_value,
         voxcpm_inference_timesteps=args.voxcpm_inference_timesteps,
@@ -808,6 +866,10 @@ def main():
         magpie_tts_language=args.magpie_tts_language,
         magpie_tts_default_voice=args.magpie_tts_default_voice,
         magpie_tts_text_normalization=args.magpie_tts_text_normalization,
+        ming3_tts_language_id=args.ming3_tts_language_id,
+        ming3_tts_default_voice=args.ming3_tts_default_voice,
+        ming3_tts_prompt_wav=args.ming3_tts_prompt_wav,
+        ming3_tts_prompt_text=args.ming3_tts_prompt_text,
         ming_omni_tts_hf_model=args.ming_omni_tts_hf_model,
         ming_omni_tts_default_voice=args.ming_omni_tts_default_voice,
         ming_omni_tts_prompt_wav=args.ming_omni_tts_prompt_wav,
@@ -821,12 +883,16 @@ def main():
         ming_omni_tts_style=args.ming_omni_tts_style,
         ming_omni_tts_emotion=args.ming_omni_tts_emotion,
         ming_omni_tts_dialect=args.ming_omni_tts_dialect,
+        serifu_tts_default_voice=args.serifu_tts_default_voice,
+        serifu_tts_seed=args.serifu_tts_seed,
         supertonic_model=args.supertonic_model,
         supertonic_default_voice=args.supertonic_default_voice,
         supertonic_default_lang=args.supertonic_default_lang,
         supertonic_total_steps=args.supertonic_total_steps,
         kitten_tts_hf_model=args.kitten_tts_hf_model,
         kitten_tts_default_voice=args.kitten_tts_default_voice,
+        kitten_tts2_mini_weights=args.kitten_tts2_mini_weights,
+        kitten_tts2_mini_default_voice=args.kitten_tts2_mini_default_voice,
         kitten_tts2_hf_model=args.kitten_tts2_hf_model,
         kitten_tts2_weights=args.kitten_tts2_weights,
         kitten_tts2_decoder=args.kitten_tts2_decoder,
@@ -884,6 +950,17 @@ def main():
         speech_cpp_device=args.speech_cpp_device,
         speech_cpp_use_vulkan=not args.speech_cpp_no_vulkan,
         speech_cpp_backend_port=args.speech_cpp_backend_port,
+        drama3_v2_model=args.drama3_v2_model,
+        drama3_v2_default_voice=args.drama3_v2_default_voice,
+        drama3_v2_prompt_wav=args.drama3_v2_prompt_wav,
+        drama3_v2_prompt_text=args.drama3_v2_prompt_text,
+        drama3_v2_voice_caption=args.drama3_v2_voice_caption,
+        drama3_v2_style_caption=args.drama3_v2_style_caption,
+        drama3_v2_temperature=args.drama3_v2_temperature,
+        drama3_v2_top_p=args.drama3_v2_top_p,
+        drama3_v2_top_k=args.drama3_v2_top_k,
+        drama3_v2_max_seconds=args.drama3_v2_max_seconds,
+        drama3_v2_backend_port=args.drama3_v2_backend_port,
         drama3_model=args.drama3_model,
         drama3_hf_revision=args.drama3_hf_revision,
         drama3_japanese_hf_revision=args.drama3_japanese_hf_revision,
