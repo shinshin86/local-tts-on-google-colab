@@ -613,8 +613,8 @@ SPARK_PROMPT_TEXT = ""  #@param {type:"string"}
 #@markdown - Pinned to vllm==0.7.3 due to a known regression in newer vLLM 0.7.x.
 #@markdown - **Before running**: request access to canopylabs/orpheus-3b-0.1-ft AND
 #@markdown   meta-llama/Llama-3.2-3B-Instruct on HF, accept the Llama 3.2 license,
-#@markdown   then set `HF_TOKEN` (Colab Secrets → New secret with notebook access).
-#@markdown   See the README "Orpheus-TTS" section for the full setup.
+#@markdown   then set the `HF_TOKEN` environment variable before this cell (a Colab Secret alone is not enough).
+#@markdown   See "Engines that need a Hugging Face token" in the README.
 ORPHEUS_HF_MODEL = "canopylabs/orpheus-tts-0.1-finetune-prod"  #@param {type:"string"}
 ORPHEUS_DEFAULT_VOICE = "tara"  #@param ["tara", "leah", "jess", "leo", "dan", "mia", "zac", "zoe"]
 ORPHEUS_MAX_MODEL_LEN = 2048  #@param {type:"integer"}
@@ -694,7 +694,7 @@ CHATTTS_TEMPERATURE = 0.3  #@param {type:"number"}
 
 #@markdown ---
 #@markdown Sesame CSM-1B (GPU required, English-only, Apache 2.0)
-#@markdown - **HF gated**: accept terms for `sesame/csm-1b` AND `meta-llama/Llama-3.2-1B`, then set `HF_TOKEN`.
+#@markdown - **HF gated**: accept terms for `sesame/csm-1b` AND `meta-llama/Llama-3.2-1B`, then set the `HF_TOKEN` environment variable (see "Engines that need a Hugging Face token" in the README).
 #@markdown - License: CSM weights ([sesame/csm-1b](https://huggingface.co/sesame/csm-1b)) and code ([SesameAILabs/csm](https://github.com/SesameAILabs/csm)) are Apache 2.0, but the **effective stack is governed by the Llama 3.2 Community License** because of the meta-llama/Llama-3.2-1B backbone. Commercial use is OK below ~700M MAU and requires "Built with Llama" attribution + Meta's Acceptable Use Policy compliance.
 CSM_HF_MODEL = "sesame/csm-1b"  #@param {type:"string"}
 CSM_LLAMA_MODEL = "meta-llama/Llama-3.2-1B"  #@param {type:"string"}
@@ -883,7 +883,7 @@ DRAMABOX_NO_BNB_4BIT = False  #@param {type:"boolean"}
 #@markdown Scenema (A100 required, 40GB VRAM, English-centric multilingual, voice cloning)
 #@markdown - Zero-shot expressive voice cloning + speech generation (Scenema AI).
 #@markdown - Audio model is derived from LTX-2.3 → **LTX-2 Community License** (Lightricks, same as DramaBox).
-#@markdown - Uses Gemma 3 12B IT (gated): accept https://huggingface.co/google/gemma-3-12b-it and set `HF_TOKEN`.
+#@markdown - Uses Gemma 3 12B IT (gated): accept https://huggingface.co/google/gemma-3-12b-it and set the `HF_TOKEN` environment variable (see "Engines that need a Hugging Face token" in the README).
 #@markdown - First-run downloads ~38GB (audio transformer + pipeline + Gemma 3 12B + SeedVC + BigVGAN + Whisper).
 #@markdown - Pass plain text → wrapped in `<speak voice="..." gender="...">` automatically.
 #@markdown   Or write the full `<speak>...<action>...</action>...</speak>` XML yourself for emotion control.
@@ -1958,6 +1958,24 @@ def main():
 main()
 ```
 
+### Hugging Face のトークンが必要なエンジン
+
+Orpheus-TTS、CSM-1B、Scenema は、利用条件への同意が必要なモデルをダウンロードします。MisoTTS も、公式のトークナイザーに切り替えた場合は同様です。これらのエンジンは環境変数 `HF_TOKEN` からトークンを読みます。Colab のシークレットに登録しただけでは、この環境変数は設定されません。
+
+1. 各エンジンの説明にあるモデルページで、利用条件に同意します。
+2. <https://huggingface.co/settings/tokens> で読み取り用のトークンを発行します。
+3. Colab のシークレットに `HF_TOKEN` という名前で登録し、ノートブックからのアクセスを許可します。
+4. 起動セルの前に、別のセルで次のコードを実行します。ランタイムを再起動したときは、もう一度実行してください。
+
+```python
+import os
+from google.colab import userdata
+
+os.environ["HF_TOKEN"] = userdata.get("HF_TOKEN").strip()
+```
+
+トークンの値はセルに直接書かないでください。この手順はコードを読んで確認したもので、これらのエンジンを使った Colab での動作は未検証です。NeuTTS-Mini-1 はシークレットを直接読むため、手順4は不要です。
+
 ### 実行後の確認
 
 成功すると、以下が順に表示されます。
@@ -2633,7 +2651,7 @@ Access to model canopylabs/orpheus-3b-0.1-ft is restricted. You must have access
    - <https://huggingface.co/canopylabs/orpheus-3b-0.1-ft>
    - <https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct>
 2. Meta のリポジトリで **Llama 3.2 Community License に同意**する。Orpheus の重みリポは Apache 2.0 表記ですが、ベースが Llama-3.2 のため、Meta の Acceptable Use Policy など Llama 側のライセンスも実質的に適用されます。
-3. <https://huggingface.co/settings/tokens> でアクセストークンを発行し、Colab ランタイムの環境変数 `HF_TOKEN` として渡す。最も簡単なのは *Tools → Secrets → New secret* で key=`HF_TOKEN` の値にトークンを貼り付け、「Notebook access」を有効化する手順。ラッパーは `os.environ` 経由で取得し、エンジンサブプロセスに引き継ぎます。
+3. <https://huggingface.co/settings/tokens> でアクセストークンを発行し、環境変数 `HF_TOKEN` に設定する。Colab のシークレットに登録しただけでは渡らないため、[Hugging Face のトークンが必要なエンジン](#hugging-face-のトークンが必要なエンジン)の手順に従ってください。
 
 ラッパーは `vllm==0.7.3` をピン（新しい 0.7.x で Orpheus のストリーミング生成を壊す regression あり）、Python 3.12 の venv を強制します（`xgrammar==0.1.11` は cp313 wheel 未提供のため）。GPU 必須、L4 / A100 推奨（3B 重み + vLLM KV キャッシュで VRAM ~10–12GB）。
 
@@ -2766,7 +2784,7 @@ voice cloning では、必ず権利を持つ参照音声（話者本人の同意
 
 1. `https://huggingface.co/sesame/csm-1b` で条件に同意。
 2. `https://huggingface.co/meta-llama/Llama-3.2-1B` で Llama 3.2 Community License に同意。
-3. Colab Secrets で `HF_TOKEN` を設定（notebook access 有効化）。
+3. [Hugging Face のトークンが必要なエンジン](#hugging-face-のトークンが必要なエンジン)の手順で、環境変数 `HF_TOKEN` を設定。
 
 `voice` パラメータ:
 
@@ -2783,7 +2801,7 @@ voice cloning では、必ず権利を持つ参照音声（話者本人の同意
 
 本ラッパーは CSM と同じ上流 pin（`torch==2.4.0`、`torchtune==0.4.0`、`torchao==0.9.0`、加えて `moshi` / `silentcipher`）に合わせて **Python 3.11 の venv** を強制し、上流 run スクリプトに従って `NO_TORCH_COMPILE=1` を設定します。**Colab A100 必須** — チェックポイントはディスク上 ~32GB（F32 の `model.safetensors`）で、bf16（~16GB）としてロードされ、Mimi codec と活性化を合わせると T4/L4 の VRAM を超えます（小型 Colab GPU では OOM の想定）。
 
-**トークナイザ（既定で HF gating 不要）** — `generator.py` はテキストトークナイザを `AutoTokenizer.from_pretrained("meta-llama/Llama-3.2-1B")` とハードコードしており、これは HF gated です（そのままだと初回リクエストで `OSError: gated repo ... 401`）。本ラッパーはこの読み込みを **バイト同一のトークナイザファイルを持つ ungated ミラー**にリダイレクトします（`MISOTTS_TOKENIZER_REPO`、既定は [`unsloth/Llama-3.2-1B`](https://huggingface.co/unsloth/Llama-3.2-1B) — 128k の Llama 3 語彙・特殊トークン ID とも同一なのでトークン ID は一致し、出力は変わりません）。そのため **`HF_TOKEN` もライセンス同意（クリック）も不要**で動きます。MisoTTS の重み自体も公開です。公式ソースを使いたい場合は、`https://huggingface.co/meta-llama/Llama-3.2-1B` で Llama 3.2 Community License に同意し `HF_TOKEN` を Colab Secrets に設定した上で `--misotts-tokenizer-repo meta-llama/Llama-3.2-1B` を指定してください。
+**トークナイザ（既定で HF gating 不要）** — `generator.py` はテキストトークナイザを `AutoTokenizer.from_pretrained("meta-llama/Llama-3.2-1B")` とハードコードしており、これは HF gated です（そのままだと初回リクエストで `OSError: gated repo ... 401`）。本ラッパーはこの読み込みを **バイト同一のトークナイザファイルを持つ ungated ミラー**にリダイレクトします（`MISOTTS_TOKENIZER_REPO`、既定は [`unsloth/Llama-3.2-1B`](https://huggingface.co/unsloth/Llama-3.2-1B) — 128k の Llama 3 語彙・特殊トークン ID とも同一なのでトークン ID は一致し、出力は変わりません）。そのため **`HF_TOKEN` もライセンス同意（クリック）も不要**で動きます。MisoTTS の重み自体も公開です。公式ソースを使いたい場合は、`https://huggingface.co/meta-llama/Llama-3.2-1B` で Llama 3.2 Community License に同意し、[Hugging Face のトークンが必要なエンジン](#hugging-face-のトークンが必要なエンジン)の手順で環境変数 `HF_TOKEN` を設定した上で `--misotts-tokenizer-repo meta-llama/Llama-3.2-1B` を指定してください。
 
 `voice` パラメータ:
 
@@ -3032,7 +3050,7 @@ Scenema AI による zero-shot な表現力豊か / 演技指向 TTS です（[S
 
 1. Hugging Face にサインインし、[google/gemma-3-12b-it](https://huggingface.co/google/gemma-3-12b-it) モデルカードの「Acknowledge license」で Gemma Terms of Use に同意。
 2. https://huggingface.co/settings/tokens で **Read** スコープのトークンを発行。
-3. Colab ノートブック左サイドバーの **🔑 Secrets** を開き、**名前 `HF_TOKEN`** で 2 のトークン値を保存、**ノートブックからのアクセスをオン**。
+3. [Hugging Face のトークンが必要なエンジン](#hugging-face-のトークンが必要なエンジン)の手順で、2 のトークンを環境変数 `HF_TOKEN` に設定。
 
 未設定で起動すると lifespan の `snapshot_download("google/gemma-3-12b-it")` が `401 Unauthorized` で失敗し、`AudioProcessor` が ready にならず `/v1/audio/speech` は 503 を返します。
 

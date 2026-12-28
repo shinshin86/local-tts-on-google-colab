@@ -772,7 +772,7 @@ def print_engine_voice_hints(settings: Settings):
         print("対応言語: 英語のみ。日本語テキストは正しく発音されません。")
         print("注意: GPU 推奨（VRAM ~6GB）。Python 3.11 venv を作成し torch==2.4.0 をインストールします。")
         print("HF gated: 初回利用時に sesame/csm-1b と meta-llama/Llama-3.2-1B 双方の同意が必要です。")
-        print("          Colab Secrets で HF_TOKEN を設定してください。")
+        print("          環境変数 HF_TOKEN が必要です（Colab Secrets への登録だけでは渡りません。手順は README を参照）。")
         print("ライセンス: コードと重みとも Apache 2.0（商用 OK）。Llama-3.2-1B は Llama 3.2 Community License。")
     elif settings.engine == "MisoTTS":
         print("MisoTTS は Miso Labs の対話特化 8B TTS です（Sesame CSM フォーク、Llama 8B backbone + 300M audio decoder + Mimi codec）。")
@@ -890,7 +890,7 @@ def print_engine_voice_hints(settings: Settings):
         print("対応言語: 英語中心。Scenema は主要世界言語にも対応（モデルカード参照）。")
         print("注意: A100 GPU 必須（40GB VRAM）。初回起動時に約 38GB のチェックポイントをダウンロードします。")
         print("      Gemma 3 12B IT は HF gated。https://huggingface.co/google/gemma-3-12b-it で同意し、")
-        print("      Colab Secrets で HF_TOKEN を設定してから起動してください。")
+        print("      環境変数 HF_TOKEN を設定してから起動してください（Colab Secrets への登録だけでは渡りません。手順は README を参照）。")
         print("ライセンス: コードは MIT。Scenema Audio の重み（ScenemaAI/scenema-audio）は LTX-2.3 から派生のため、")
         print("            **LTX-2 Community License Agreement**（Lightricks）が適用されます（DramaBox と同じ）。")
         print("            Gemma 3 12B IT は Gemma Terms of Use（Google）。")

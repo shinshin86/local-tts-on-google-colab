@@ -89,7 +89,7 @@ Supported engines:
 | Drama-3-Japanese-v2 | Verified on Colab L4 with PRQ2_G16 (~15.7 GiB VRAM, ~12 min first launch) | Japanese | Conditional |
 | drama3-small | Works on Colab L4 (verified through the public URL, default model and `--drama3-model japanese`; GPU required, ~10 GB VRAM resident; audio.cpp at a pinned commit + the model repo's patch is **built with CUDA on first launch (~10 min)**, later launches reuse the build; Fish Audio Drama 3 derivative, pruned + IQ3_XXS GGUF ~10.5 GB; `default` is a random speaker and sometimes leaves multi-second silences, use `clone` for a stable voice; **Fish Audio Community License — no Hosted Service for third parties**) | Japanese / English | Conditional (non-commercial, or under USD 500k annual revenue) |
 | DramaBox | Works on Colab A100 (GPU required, VRAM ~24GB peak, **LTX-2 Community License — non-compete clause**) | English | Conditional (commercial license for $10M+ revenue) |
-| Scenema | **Not verified on Colab** — text encoder is Gemma 3 12B IT (HF-gated), so running this engine requires accepting the Gemma Terms of Use on Hugging Face and providing `HF_TOKEN` via Colab Secrets. Code paths are in place but end-to-end Colab verification was deferred because `HF_TOKEN` setup is out of scope for this repo's default workflow. **Requires Colab A100 (40GB VRAM)**. First-run downloads ~38GB. Audio model derived from LTX-2.3 → **LTX-2 Community License** (same as DramaBox) | English-centric multilingual | Conditional (commercial license for $10M+ revenue; Gemma terms) |
+| Scenema | **Not verified on Colab** — text encoder is Gemma 3 12B IT (HF-gated), so running this engine requires accepting the Gemma Terms of Use on Hugging Face and setting the `HF_TOKEN` environment variable (see [Engines that need a Hugging Face token](#engines-that-need-a-hugging-face-token)). Code paths are in place but end-to-end Colab verification was deferred because `HF_TOKEN` setup is out of scope for this repo's default workflow. **Requires Colab A100 (40GB VRAM)**. First-run downloads ~38GB. Audio model derived from LTX-2.3 → **LTX-2 Community License** (same as DramaBox) | English-centric multilingual | Conditional (commercial license for $10M+ revenue; Gemma terms) |
 | MioTTS | Works on Colab L4 (verified; GPU required, **~4.6GB VRAM** resident — LLM ~3.2GB + codec ~1.4GB, so T4 16GB has ample headroom; LLM-based — a Qwen3-1.7B-Base GGUF hosted via a prebuilt llama-cpp-python CUDA wheel generates MioCodec tokens at 25 Hz → 44.1 kHz; **~4× faster than real time, RTF ≈ 0.25**; ungated weights, no `HF_TOKEN`; preset voices or zero-shot cloning. **Default presets are non-commercial** — clone your own voice for commercial use) | Japanese / English | Not with defaults (clone your own voice instead) |
 | Vyvo-Multilingual | Works on Colab T4 (verified end-to-end via the public URL; GPU recommended, ~2-4GB VRAM; 0.9B Qwen3-0.6B-backbone LLM-TTS that emits kyutai/mimi tokens → 24 kHz; runs in-process via plain transformers, no upstream repo; ungated weights, no `HF_TOKEN`). Three ungated checkpoints via `--vyvo-hf-model`: `Vyvo-Multilingual-v0.1` (EN/JA, Apache-2.0; Japanese quality is limited), `Vyvo-Multilingual-EN-FT-v0.1` (English-only fine-tune, MIT) and `Vyvo-Multilingual-JA-FT-v0.1` (Japanese-only fine-tune, MIT; ⚠️ we could not verify normal-quality Japanese generation on our side — prefer the base checkpoint for Japanese). **Zero-shot cloning only — no built-in speaker**: every request needs `--vyvo-prompt-wav` + `--vyvo-prompt-text` (otherwise 4xx). Code Apache-2.0; the kyutai/mimi codec is CC-BY-4.0 (attribution) | English / Japanese (base); English (EN-FT); Japanese (JA-FT) | Conditional (attribution required for the codec) |
 | speech.cpp | Works on Colab L4 via Vulkan (verified through the public URL; one prebuilt C++ executable — no Python / PyTorch / CUDA install; Vulkan on the GPU via NVIDIA's ICD, CPU fallback; Qwen3-TTS 0.6B / 1.7B and Irodori-TTS v4.1 MF / Small GGUF selectable; **the Irodori-TTS models here carry no SilentCipher watermark**) | Japanese / English / Chinese and 10 languages (Qwen3-TTS), Japanese (Irodori-TTS) | OK |
@@ -612,8 +612,8 @@ SPARK_PROMPT_TEXT = ""  #@param {type:"string"}
 #@markdown - Pinned to vllm==0.7.3 due to a known regression in newer vLLM 0.7.x.
 #@markdown - **Before running**: request access to canopylabs/orpheus-3b-0.1-ft AND
 #@markdown   meta-llama/Llama-3.2-3B-Instruct on HF, accept the Llama 3.2 license,
-#@markdown   then set `HF_TOKEN` (Colab Secrets → New secret with notebook access).
-#@markdown   See the README "Orpheus-TTS" section for the full setup.
+#@markdown   then set the `HF_TOKEN` environment variable before this cell (a Colab Secret alone is not enough).
+#@markdown   See "Engines that need a Hugging Face token" in the README.
 ORPHEUS_HF_MODEL = "canopylabs/orpheus-tts-0.1-finetune-prod"  #@param {type:"string"}
 ORPHEUS_DEFAULT_VOICE = "tara"  #@param ["tara", "leah", "jess", "leo", "dan", "mia", "zac", "zoe"]
 ORPHEUS_MAX_MODEL_LEN = 2048  #@param {type:"integer"}
@@ -693,7 +693,7 @@ CHATTTS_TEMPERATURE = 0.3  #@param {type:"number"}
 
 #@markdown ---
 #@markdown Sesame CSM-1B (GPU required, English-only, Apache 2.0)
-#@markdown - **HF gated**: accept terms for `sesame/csm-1b` AND `meta-llama/Llama-3.2-1B`, then set `HF_TOKEN`.
+#@markdown - **HF gated**: accept terms for `sesame/csm-1b` AND `meta-llama/Llama-3.2-1B`, then set the `HF_TOKEN` environment variable (see "Engines that need a Hugging Face token" in the README).
 #@markdown - License: CSM weights ([sesame/csm-1b](https://huggingface.co/sesame/csm-1b)) and code ([SesameAILabs/csm](https://github.com/SesameAILabs/csm)) are Apache 2.0, but the **effective stack is governed by the Llama 3.2 Community License** because of the meta-llama/Llama-3.2-1B backbone. Commercial use is OK below ~700M MAU and requires "Built with Llama" attribution + Meta's Acceptable Use Policy compliance.
 CSM_HF_MODEL = "sesame/csm-1b"  #@param {type:"string"}
 CSM_LLAMA_MODEL = "meta-llama/Llama-3.2-1B"  #@param {type:"string"}
@@ -882,7 +882,7 @@ DRAMABOX_NO_BNB_4BIT = False  #@param {type:"boolean"}
 #@markdown Scenema (A100 required, 40GB VRAM, English-centric multilingual, voice cloning)
 #@markdown - Zero-shot expressive voice cloning + speech generation (Scenema AI).
 #@markdown - Audio model is derived from LTX-2.3 → **LTX-2 Community License** (Lightricks, same as DramaBox).
-#@markdown - Uses Gemma 3 12B IT (gated): accept https://huggingface.co/google/gemma-3-12b-it and set `HF_TOKEN`.
+#@markdown - Uses Gemma 3 12B IT (gated): accept https://huggingface.co/google/gemma-3-12b-it and set the `HF_TOKEN` environment variable (see "Engines that need a Hugging Face token" in the README).
 #@markdown - First-run downloads ~38GB (audio transformer + pipeline + Gemma 3 12B + SeedVC + BigVGAN + Whisper).
 #@markdown - Pass plain text → wrapped in `<speak voice="..." gender="...">` automatically.
 #@markdown   Or write the full `<speak>...<action>...</action>...</speak>` XML yourself for emotion control.
@@ -1957,6 +1957,24 @@ def main():
 main()
 ```
 
+### Engines that need a Hugging Face token
+
+Orpheus-TTS, CSM-1B and Scenema download gated models. MisoTTS does too if you switch it to the official tokenizer. These engines read the token from the `HF_TOKEN` environment variable. Adding it to Colab Secrets does not set that variable by itself.
+
+1. Accept the terms on each model page listed in the engine's section.
+2. Create a read token at <https://huggingface.co/settings/tokens>.
+3. Add it to Colab Secrets as `HF_TOKEN` and enable notebook access.
+4. Run this in a separate cell before the launch cell. Run it again whenever the runtime restarts.
+
+```python
+import os
+from google.colab import userdata
+
+os.environ["HF_TOKEN"] = userdata.get("HF_TOKEN").strip()
+```
+
+Do not paste the token itself into a cell. This procedure is based on the code and has not been tested on Colab with these engines. NeuTTS-Mini-1 reads the Colab Secret directly, so it does not need step 4.
+
 ### After running
 
 On success, you will see the following in order:
@@ -2632,7 +2650,7 @@ Access to model canopylabs/orpheus-3b-0.1-ft is restricted. You must have access
    - <https://huggingface.co/canopylabs/orpheus-3b-0.1-ft>
    - <https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct>
 2. Read and **agree to the Llama 3.2 Community License** on the Meta repo. The license restricts use cases (e.g. no use against Meta's Acceptable Use Policy) and applies regardless of the Apache-2.0 tag on the Orpheus repo itself.
-3. Create a Hugging Face access token at <https://huggingface.co/settings/tokens> and expose it as `HF_TOKEN` in the Colab runtime — the simplest path is *Tools → Secrets → New secret*, key `HF_TOKEN`, value your token, then enable “Notebook access”. The wrapper picks it up via `os.environ` and forwards it to the engine subprocess.
+3. Create a Hugging Face access token at <https://huggingface.co/settings/tokens> and set it as the `HF_TOKEN` environment variable. A Colab Secret alone is not enough; follow [Engines that need a Hugging Face token](#engines-that-need-a-hugging-face-token).
 
 The wrapper pins `vllm==0.7.3` (newer 0.7.x has a regression that breaks Orpheus' streaming generator) and creates a Python 3.12 venv (`xgrammar==0.1.11` has no cp313 wheel). A GPU is required — L4 / A100 recommended (VRAM ~10–12GB for the 3B weights plus vLLM KV cache).
 
@@ -2765,7 +2783,7 @@ The wrapper forces a **Python 3.11 venv** because upstream pins `torch==2.4.0` /
 
 1. Visit `https://huggingface.co/sesame/csm-1b` and accept the conditions.
 2. Visit `https://huggingface.co/meta-llama/Llama-3.2-1B`, accept the Llama 3.2 Community License.
-3. Add `HF_TOKEN` to Colab Secrets (notebook access enabled).
+3. Set the `HF_TOKEN` environment variable as described in [Engines that need a Hugging Face token](#engines-that-need-a-hugging-face-token).
 
 The `voice` parameter exposes:
 
@@ -2782,7 +2800,7 @@ An 8B conversational speech model from Miso Labs using [MisoLabsAI/MisoTTS](http
 
 The wrapper forces a **Python 3.11 venv** because upstream reuses CSM's pinned stack (`torch==2.4.0` / `torchtune==0.4.0` / `torchao==0.9.0`, plus `moshi` and `silentcipher`). It sets `NO_TORCH_COMPILE=1` per the upstream run script. **Colab A100 is required** — the checkpoint is ~32 GB on disk (F32 `model.safetensors`) and loads as bf16 (~16 GB) which, together with the Mimi codec and activations, exceeds T4/L4 VRAM (the smaller Colab GPUs are expected to OOM).
 
-**Tokenizer (no HF gating by default)** — `generator.py` hardcodes its text tokenizer as `AutoTokenizer.from_pretrained("meta-llama/Llama-3.2-1B")`, which is HF-gated; left as-is the engine fails at the first request with `OSError: gated repo ... 401`. To avoid the access-request gate, the wrapper redirects that load to an **ungated mirror that ships byte-identical tokenizer files** (`MISOTTS_TOKENIZER_REPO`, default [`unsloth/Llama-3.2-1B`](https://huggingface.co/unsloth/Llama-3.2-1B) — same 128k Llama 3 vocab and special-token ids, so token ids are identical and output is unchanged). This means **no `HF_TOKEN` and no license click-through are needed** to run it. The MisoTTS weights themselves are public. If you prefer the official source, set `--misotts-tokenizer-repo meta-llama/Llama-3.2-1B` after accepting the Llama 3.2 Community License at `https://huggingface.co/meta-llama/Llama-3.2-1B` and adding `HF_TOKEN` to Colab Secrets.
+**Tokenizer (no HF gating by default)** — `generator.py` hardcodes its text tokenizer as `AutoTokenizer.from_pretrained("meta-llama/Llama-3.2-1B")`, which is HF-gated; left as-is the engine fails at the first request with `OSError: gated repo ... 401`. To avoid the access-request gate, the wrapper redirects that load to an **ungated mirror that ships byte-identical tokenizer files** (`MISOTTS_TOKENIZER_REPO`, default [`unsloth/Llama-3.2-1B`](https://huggingface.co/unsloth/Llama-3.2-1B) — same 128k Llama 3 vocab and special-token ids, so token ids are identical and output is unchanged). This means **no `HF_TOKEN` and no license click-through are needed** to run it. The MisoTTS weights themselves are public. If you prefer the official source, set `--misotts-tokenizer-repo meta-llama/Llama-3.2-1B` after accepting the Llama 3.2 Community License at `https://huggingface.co/meta-llama/Llama-3.2-1B` and setting the `HF_TOKEN` environment variable as described in [Engines that need a Hugging Face token](#engines-that-need-a-hugging-face-token).
 
 The `voice` parameter exposes:
 
@@ -3031,7 +3049,7 @@ A zero-shot expressive voice cloning / speech-generation engine from Scenema AI 
 
 1. Sign in to Hugging Face and accept the Gemma Terms of Use on the [google/gemma-3-12b-it](https://huggingface.co/google/gemma-3-12b-it) model card ("Acknowledge license").
 2. Create a Read-scoped Hugging Face token at https://huggingface.co/settings/tokens.
-3. In the Colab notebook, open the left sidebar **🔑 Secrets** panel, add a new secret named **`HF_TOKEN`** with the token value, and **enable notebook access**.
+3. Set the token as the `HF_TOKEN` environment variable as described in [Engines that need a Hugging Face token](#engines-that-need-a-hugging-face-token).
 
 Without this, the lifespan startup `snapshot_download("google/gemma-3-12b-it")` returns `401 Unauthorized` and `AudioProcessor` never becomes ready — `/v1/audio/speech` will return 503.
 
